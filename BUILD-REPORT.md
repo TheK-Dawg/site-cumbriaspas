@@ -249,3 +249,21 @@ Operator: "Quick Quote Online isn't vertically centred, and Cumbria's wasn't fix
 | Formlane submit `.lf-b` 17px | +1.56 / +1.56 / +1.56 | +0.06 / +0.06 / +0.06 |
 
 Live sweep of every visible button on all 32 routes at 1440 and 390 (layout model): before, worst +2.25 at both widths (494 of 522 button measurements over 1px); after, worst +0.39 at 1440 and +0.19 at 390, none over 1px. In-page pixel checks on the live worker after deploy: header pill +0.25, call and trade buttons +0.25 to +0.5, Formlane submit +1.0 at 1440 and -1.0 at 390 (whole-pixel text snapping at that page position). `npm run build` passed; `node scripts/qa.mjs`: 32 routes x 2 viewports, 0 failures.
+
+## PAGESPEED round (7 Dec 2026, Vince: no visible change)
+Lighthouse 13.5.0 (local install), live apex homepage, mobile = default Moto G Power / slow 4G simulated, desktop =
+`--preset=desktop`. Every run checked to have loaded this build.
+
+| | Before (3 runs) | After (5 runs) |
+|---|---|---|
+| Mobile performance | 75 / 77 / 77 (median 77) | 87-93 (median 90) |
+| Mobile LCP | 6.1-7.6 s (median 6.2 s) | 3.0-3.9 s (median 3.5 s) |
+| Desktop performance | 94 / 94 / 94 | 99 on all 5 |
+| Desktop CLS | 0.069 (Figtree swap) | 0 |
+| Lighthouse transfer | 2,754 KiB | 1,655 KiB mobile / 1,781 KiB desktop |
+| Accessibility / BP / SEO | 100 / 100 / 100 | 100 / 100 / 100 |
+
+Mobile 100 is not reachable without changing the hero: the first slide (254 KiB, already about q80 WebP) is the LCP
+element and is shown at or below its own resolution on phones; under simulated slow 4G it alone costs about 1.3 s.
+What changed and why: see DECISIONS.md "7 Dec 2026: page speed". Visual check: full-page screenshots of 7 routes at
+390px and 1440px, old vs new build, identical layout geometry; pixel differences are resampling noise inside photos.
