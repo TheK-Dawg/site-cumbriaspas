@@ -29,7 +29,10 @@ export const business = {
   region: 'Cumbria',
   postcode: 'LA17 7TT',
   address: 'Hight Bridge Lodge, Kirkby In Furness, Cumbria, LA17 7TT',
-  mapQuery: 'Hight Bridge Lodge, Kirkby In Furness, LA17 7TT',
+  // AREA map only (7 Dec 2026). Google rewrites the address query 'Hight Bridge Lodge, Kirkby In Furness, LA17 7TT'
+  // to 'High Bridge Lodge' and pins an unrelated homestay (High bridge haven, Tippin's Ln). Never map the street
+  // address, and never wire a guessed place ID/CID. Swap to David's own GBP pin only when he supplies the link.
+  mapAreaQuery: 'Kirkby-in-Furness, Cumbria',
 };
 
 /** The site-wide call to action, word for word (plan). */

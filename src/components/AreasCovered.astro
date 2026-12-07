@@ -1,7 +1,7 @@
 ---
 /**
  * AREAS COVERED (route). Identical on every page (content law): the real
- * embedded map of the showroom (auto-loads, no click-to-load facade, D-148),
+ * embedded AREA map of Kirkby-in-Furness (auto-loads, no click-to-load facade, D-148),
  * the coverage line and every town in the plan as plain text. No area pages
  * exist, so the towns are not links; the town articles link here later.
  */
@@ -17,7 +17,7 @@ import { business, serviceCoverage, customersLine } from '../data/site';
         <p class="ar__p">The showroom is at {business.address}. Repairs and servicing cover {serviceCoverage}, and hot tubs, spas, saunas and pools are supplied further afield. {customersLine}</p>
         <a href="#quote" class="btn btn-primary" data-cta="areas-quote">Quick Quote Online</a>
       </div>
-      <MapEmbed query={business.mapQuery} label={`the Cumbria Spas showroom, ${business.town}`} zoom={9} class="ar__map" />
+      <MapEmbed query={business.mapAreaQuery} label="Kirkby-in-Furness, Cumbria" zoom={9} class="ar__map" />
     </div>
     <div class="container">
       <ul class="ar__towns" aria-label="Towns served">
@@ -34,7 +34,7 @@ import { business, serviceCoverage, customersLine } from '../data/site';
   .ar__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
   .ar__h2 { font-size: var(--text-2xl); max-width: 20ch; text-wrap: balance; color: var(--teal-deep); }
   .ar__p { color: var(--muted-light); max-width: 52ch; }
-  .ar__inner :global(.ar__map) { aspect-ratio: 16 / 10; box-shadow: var(--shadow-float); }
+  .ar__inner :global(.ar__map .map) { aspect-ratio: 16 / 10; box-shadow: var(--shadow-float); }
   .ar__towns { list-style: none; margin: 0; padding: 0; columns: 5 160px; column-gap: 24px; font-size: 0.9375rem; color: var(--teal-deep); }
   .ar__towns li { break-inside: avoid; padding: 5px 0; border-bottom: 1px solid var(--line-light); }
   @media (max-width: 900px) { .ar__inner { grid-template-columns: 1fr; } .ar__copy .btn { width: 100%; } .ar__towns { columns: 2 140px; } }

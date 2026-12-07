@@ -20,7 +20,7 @@ import { business } from '../data/site';
     </ul>
     <h2>The showroom</h2>
     <p>{business.address}. Want to try a hot tub before you buy? Just ask when Cumbria Spas gets back to you.</p>
-    <MapEmbed query={business.mapQuery} label={`the Cumbria Spas showroom, ${business.town}`} zoom={12} />
+    <MapEmbed query={business.mapAreaQuery} label="Kirkby-in-Furness, Cumbria" zoom={12} />
     <p>Or go back to the <a href="/">Cumbria Spas home page</a>.</p>
   </LegalPage>
 </Base>

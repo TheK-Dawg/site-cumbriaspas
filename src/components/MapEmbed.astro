@@ -1,17 +1,24 @@
 ---
 /**
  * Real Google Maps embed, lazy iframe, no overlay. The plan has no Google
- * Business Profile, so every map is an AREA map of the page's locality.
+ * Business Profile, so every map is an AREA map of the locality, captioned
+ * as such. Never pass a street address: Google can resolve it to another
+ * business (7 Dec 2026: the showroom address pinned an unrelated homestay).
  */
 interface Props { query: string; label: string; zoom?: number; class?: string }
 const { query, label, zoom = 12, class: cls = '' } = Astro.props;
 const src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=${zoom}&output=embed`;
 ---
-<div class:list={['map', cls]} data-map-area>
-  <iframe src={src} title={`Map of ${label}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-</div>
+<figure class:list={['map-fig', cls]} data-map-area>
+  <div class="map">
+    <iframe src={src} title={`Area map of ${label}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+  <figcaption class="map__cap">Area map of {label}. It shows the area, not the showroom's exact location.</figcaption>
+</figure>
 
 <style>
+  .map-fig { margin: 0; display: flex; flex-direction: column; gap: 8px; }
   .map { border-radius: var(--radius-lg); overflow: hidden; background: var(--tint); aspect-ratio: 4 / 3; }
   .map iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .map__cap { font-size: 0.8125rem; line-height: 1.4; color: var(--muted-light); }
 </style>
