@@ -82,7 +82,9 @@ for (const [vp, size] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
     // Scroll through so every lazy image loads, then fail any image that did not decode.
     await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); });
     await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
-    const broken = await page.evaluate(() => [...document.images].filter((i) => !i.closest('dialog') && (!i.complete || i.naturalWidth === 0)).map((i) => i.currentSrc || i.src));
+    // Hero slides 2+ carry data-src and are fetched after load, never under reduced motion (this walk), so a hidden
+    // .hero__slide with no src is expected; any other image without a src still fails.
+    const broken = await page.evaluate(() => [...document.images].filter((i) => !i.closest('dialog') && !(i.matches('.hero__slide') && !i.getAttribute('src') && i.dataset.src) && (!i.complete || i.naturalWidth === 0)).map((i) => i.currentSrc || i.src));
     if (broken.length) fail(route, vp, `images not loaded: ${broken.slice(0, 3).join(', ')}`);
     await page.waitForTimeout(400);
     const r = await page.evaluate(({ CTA, MANUFACTURER }) => {

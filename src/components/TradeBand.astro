@@ -8,6 +8,7 @@
  */
 interface Props { heading: string; body: string[]; chips: string[]; image: string; imageAlt: string }
 const { heading, body, chips, image, imageAlt } = Astro.props;
+import { rimg, BOX } from '../lib/media';
 ---
 <section class="tb section-trade" id="trade" data-section="trade">
   <div class="tb__slab slab on-light">
@@ -23,7 +24,7 @@ const { heading, body, chips, image, imageAlt } = Astro.props;
         </div>
       </div>
       <figure class="tb__photo" data-motion="reveal" style="--reveal-delay: 80ms">
-        <img src={image} alt={imageAlt} width="1239" height="654" loading="lazy" decoding="async" />
+        <img {...rimg(image, BOX.trade)} alt={imageAlt} width="1239" height="654" loading="lazy" decoding="async" />
       </figure>
     </div>
   </div>

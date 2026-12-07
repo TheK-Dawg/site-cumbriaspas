@@ -6,7 +6,7 @@
  * text are not clickable.
  */
 import { hubs, hubHref } from '../data/site';
-import { pick } from '../lib/media';
+import { pick, rimg, BOX } from '../lib/media';
 interface Props { heading: string; lead: string; id?: string }
 const { heading, lead, id = 'services' } = Astro.props;
 ---
@@ -22,7 +22,7 @@ const { heading, lead, id = 'services' } = Astro.props;
         return (
           <li class="sv__card" data-motion="reveal" style={`--reveal-delay: ${(i % 3) * 70}ms`}>
             <div class="sv__media">
-              <img src={im.src} alt={im.alt} width={im.w ?? 1200} height={im.h ?? 900} loading="lazy" decoding="async" />
+              <img {...rimg(im.src, BOX.services)} alt={im.alt} width={im.w ?? 1200} height={im.h ?? 900} loading="lazy" decoding="async" />
             </div>
             <div class="sv__body">
               <h3 class="sv__title"><a href={hubHref(h.slug)}>{h.name}</a></h3>

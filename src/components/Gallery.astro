@@ -6,7 +6,7 @@
  * Captions describe what is shown; dealer-range photos are never called his
  * installs.
  */
-import { gallery } from '../lib/media';
+import { gallery, rimg, BOX } from '../lib/media';
 interface Props { id?: string; heading?: string; note?: string }
 const { id = 'gallery', heading = 'Hot tubs, spas and saunas from the Cumbria Spas range', note = 'Wood-fired and electric hot tubs, mosaic-tiled spas, swim spas and saunas. Tap any photo to see it full size.' } = Astro.props;
 const items = gallery();
@@ -21,7 +21,7 @@ const items = gallery();
       {items.map((g, i) => (
         <li class:list={[i === 0 && 'gl__lead']}>
           <button type="button" class="gl__item" data-lightbox aria-label={`Open larger: ${g.alt}`}>
-            <img src={g.src} data-full={g.full ?? g.src} alt={g.alt} width={g.w ?? 900} height={g.h ?? 900} loading="lazy" decoding="async" />
+            <img {...rimg(g.src, i === 0 ? BOX.galleryLead : BOX.gallery)} data-full={g.full ?? g.src} alt={g.alt} width={g.w ?? 900} height={g.h ?? 900} loading="lazy" decoding="async" />
           </button>
         </li>
       ))}

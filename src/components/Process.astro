@@ -8,6 +8,7 @@
 interface Step { title: string; body: string }
 interface Props { id?: string; heading: string; lead: string; steps: Step[]; image: string; imageAlt: string; facts?: string[]; cta?: string; service?: string }
 const { id = 'process', heading, lead, steps, image, imageAlt, facts = [], cta = 'Book a Service', service } = Astro.props;
+import { rimg, BOX } from '../lib/media';
 ---
 <section class="pr section-process" id={id} data-section={id}>
   <div class="pr__slab slab on-dark">
@@ -22,7 +23,7 @@ const { id = 'process', heading, lead, steps, image, imageAlt, facts = [], cta =
             </ul>
           )}
           <figure class="pr__photo" data-motion="reveal" style="--reveal-delay: 180ms">
-            <img src={image} alt={imageAlt} width="1600" height="1200" loading="lazy" decoding="async" />
+            <img {...rimg(image, BOX.process)} alt={imageAlt} width="1600" height="1200" loading="lazy" decoding="async" />
           </figure>
           <a href="#quote" class="btn btn-primary" data-cta={`${id}-quote`} data-service={service} data-motion="reveal" style="--reveal-delay: 240ms">{cta}</a>
         </div>

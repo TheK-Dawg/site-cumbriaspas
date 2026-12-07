@@ -137,3 +137,24 @@ made to read what they already produce.
 - **Deploys.** This repo is in claude-seo-engine's drip deploy registry (`scripts/drip-deploy-sites.json`): the
   VPS cron builds and deploys `site-cumbriaspires-preview2` whenever `main` moves. Push to `main`, and never deploy
   this Worker from another checkout: a deploy from an older checkout rolls the site back.
+
+## 7 Dec 2026: page speed (media delivery law for this site)
+- **Photos are served from the site's own origin.** Every R2 web copy the pages use is copied byte-identical to
+  `public/img/<folder>/<name>.webp` (same file, same pixels) and the pages point there; R2 stays the source of truth
+  and nothing on it was changed or deleted. Lightbox full-size originals (`data-full`) and `og:image` still point at R2.
+- **Smaller widths, never fewer pixels than shown.** `scripts/img-variants.mjs` writes 240/400/560/720/960px WebPs
+  (q82, resized from that same web copy, so crop and colour match) and `src/data/img-local.json`. Components use
+  `rimg(src, BOX.<component>)` from `src/lib/media.ts`, which adds `srcset` plus a `sizes` that allows for
+  object-fit: cover (a wide photo in a tall box needs more width). Checked: 1,498 picks across 8 viewports, none below
+  the pixels displayed. Hero slides, the CTA-band background and the article hero use the full web copy (`sameOrigin`)
+  because they are already shown at or above its resolution. WebP only, no AVIF.
+- **Hero slides 2-5 load after the page has loaded**, one at a time, and a slide only fades in once it has decoded.
+  Same order, same 5.5s timing, same fade and zoom. Reduced motion: only the first slide is ever fetched.
+- **Logo:** `public/img/square-{56,84,112,168,252}.webp` (from `square.jpg`, q90) with 1x/2x/3x srcsets. `square.jpg`
+  stays for schema and the favicons.
+- **Figtree latin** is preloaded (same hashed file as the stylesheet), which removed the desktop font-swap shift.
+- `/img/*` is cached for a year (immutable): **never re-encode a file in place; new pixels need a new name.**
+- New photos (e.g. a drip article's): `npm run build && node scripts/img-variants.mjs && npm run build`. A photo not
+  in the map keeps its R2 URL exactly as before, so nothing breaks if this step is skipped.
+- Not done: CSS inlining (about +1 mobile point locally, inside run-to-run noise, at +9 KiB on every page) and a
+  smaller hero file (the current one is already about q80; any smaller encode measurably loses detail).

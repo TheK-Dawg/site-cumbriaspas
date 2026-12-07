@@ -65,3 +65,48 @@ export function gallery(): Img[] {
 }
 
 export const hasR2Media = Boolean(media.hubs);
+
+/*
+ * Same-origin copies and smaller widths (PageSpeed round, 7 Dec 2026; scripts/img-variants.mjs).
+ * `sameOrigin(src)` swaps an R2 web copy for its byte-identical same-origin copy. `rimg(src, boxes)` adds a srcset of
+ * narrower WebPs plus a `sizes` worked out from the box the photo fills: each box is [media query | null, box width,
+ * box height / box width]. Under object-fit: cover a photo wider than its box must be wider than the box to fill it,
+ * so the size is scaled by that ratio; the browser therefore never picks a file smaller than the pixels it shows.
+ * Any src not in the map (a new drip photo, a public/images fallback) comes back unchanged.
+ */
+interface LocalImg { p: string; w: number; h: number; v: number[] }
+const localFound = import.meta.glob<{ default: Record<string, LocalImg> }>('../data/img-local.json', { eager: true });
+const localMap: Record<string, LocalImg> = Object.values(localFound)[0]?.default ?? {};
+export type Box = [string | null, string, number];
+
+export function sameOrigin(src: string): string {
+  const m = localMap[src];
+  return m ? `${m.p}.webp` : src;
+}
+
+export function rimg(src: string, boxes: Box[]): { src: string; srcset?: string; sizes?: string } {
+  const m = localMap[src];
+  if (!m || !m.v.length) return { src: sameOrigin(src) };
+  const ratio = m.w / m.h;
+  const sizes = boxes.map(([mq, w, aspect]) => {
+    const f = Math.max(1, aspect * ratio);
+    const len = f > 1.001 ? `calc(${w} * ${f.toFixed(3)})` : w;
+    return mq ? `${mq} ${len}` : len;
+  }).join(', ');
+  const srcset = [...m.v.map((v) => `${m.p}-${v}.webp ${v}w`), `${m.p}.webp ${m.w}w`].join(', ');
+  return { src: `${m.p}.webp`, srcset, sizes };
+}
+
+/** The boxes each component's photos fill (measured at 360-1920px; phone gutters are 20px a side or more; never under). */
+export const BOX = {
+  services: [['(max-width: 600px)', '104px', 1], ['(max-width: 980px)', '50vw', 0.75], [null, 'min(33vw, 360px)', 0.75]],
+  related: [['(max-width: 560px)', 'calc(100vw - 40px)', 0.75], ['(max-width: 1000px)', '50vw', 0.75], [null, 'min(25vw, 320px)', 0.75]],
+  feature: [['(max-width: 960px)', 'calc(100vw - 40px)', 0.75], [null, 'min(50vw, 640px)', 1.08]],
+  galleryLead: [['(max-width: 900px)', 'calc(100vw - 40px)', 0.75], ['(max-width: 1100px)', '50vw', 1], [null, 'min(33vw, 430px)', 1]],
+  gallery: [['(max-width: 900px)', 'calc(50vw - 20px)', 1], ['(max-width: 1100px)', '25vw', 1], [null, 'min(17vw, 215px)', 1]],
+  trade: [['(max-width: 960px)', 'calc(100vw - 40px)', 0.625], [null, 'min(50vw, 620px)', 0.75]],
+  about: [['(max-width: 700px)', 'calc(100vw - 40px)', 0.75], [null, '320px', 1.25]],
+  process: [['(max-width: 960px)', 'calc(100vw - 40px)', 0.625], [null, 'min(45vw, 600px)', 0.625]],
+  resources: [['(max-width: 640px)', 'calc(100vw - 40px)', 0.625], ['(max-width: 1000px)', '50vw', 0.625], [null, 'min(33vw, 420px)', 0.625]],
+  article: [['(max-width: 1000px)', '100vw', 0.5625], [null, 'min(72vw, 920px)', 0.5625]],
+} satisfies Record<string, Box[]>;

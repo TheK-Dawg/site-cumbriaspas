@@ -27,13 +27,14 @@ interface Props {
   tone?: 'page' | 'tint';
 }
 const { id, heading, body, image, imageAlt, full, imagePos = 'center', inset, insetAlt = '', insetKind = 'photo', points = [], note, cta = 'Quick Quote Online', service, flip = false, tone = 'page' } = Astro.props;
+import { rimg, BOX } from '../lib/media';
 ---
 <section class:list={['ft-row', `section-${id}`, 'on-light', tone === 'tint' && 'ft-row--tint']} id={id} data-section={id}>
   <div class:list={['ft-row__slab', tone === 'tint' && 'slab']}>
     <div class:list={['container', 'ft-row__grid', flip && 'ft-row__grid--flip']}>
       <div class="ft-row__media" data-motion="reveal">
         <figure class="ft-row__photo">
-          <img src={image} data-full={full ?? image} alt={imageAlt} width="1000" height="1100" loading="lazy" decoding="async" style={`object-position: ${imagePos}`} />
+          <img {...rimg(image, BOX.feature)} data-full={full ?? image} alt={imageAlt} width="1000" height="1100" loading="lazy" decoding="async" style={`object-position: ${imagePos}`} />
         </figure>
         {inset && (
           <div class:list={['ft-row__inset', `ft-row__inset--${insetKind}`]}>

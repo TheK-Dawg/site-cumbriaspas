@@ -4,7 +4,7 @@
  * on the title text only, the exact service name; the photo is not a link.
  */
 import { hubBySlug, hubHref } from '../data/site';
-import { pick } from '../lib/media';
+import { pick, rimg, BOX } from '../lib/media';
 interface Props { heading: string; slugs: string[] }
 const { heading, slugs } = Astro.props;
 const items = slugs.map((s) => hubBySlug[s]).filter(Boolean);
@@ -17,7 +17,7 @@ const items = slugs.map((s) => hubBySlug[s]).filter(Boolean);
         const im = pick(h.slug, 0);
         return (
           <li class="rh__card" data-motion="reveal" style={`--reveal-delay: ${(i % 4) * 60}ms`}>
-            <div class="rh__media"><img src={im.src} alt={im.alt} width={im.w ?? 1200} height={im.h ?? 900} loading="lazy" decoding="async" /></div>
+            <div class="rh__media"><img {...rimg(im.src, BOX.related)} alt={im.alt} width={im.w ?? 1200} height={im.h ?? 900} loading="lazy" decoding="async" /></div>
             <h3 class="rh__title"><a href={hubHref(h.slug)}>{h.name}</a></h3>
             <p class="rh__text">{h.blurb}</p>
           </li>
