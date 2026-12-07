@@ -1,10 +1,15 @@
-// Standard LMB static-assets Worker. Cumbria Spas: the preview2 worker the operator uses (workers.dev only until the domain moves from A2A).
+// Standard LMB static-assets Worker. Cumbria Spas: the preview2 worker the operator uses. From go-live
+// (7 Dec 2026) it serves cumbriaspas.co.uk + www as custom domains; worker/index.js decides indexing
+// per host (workers.dev stays noindex) and redirects www to the apex.
 {
   "name": "site-cumbriaspires-preview2",
   "account_id": "95d517ae0ca508fcbf5918233c713182",
   "compatibility_date": "2025-01-01",
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },

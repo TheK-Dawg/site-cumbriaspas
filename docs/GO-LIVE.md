@@ -70,3 +70,16 @@ Do not combine them.
   - no company number, GBP or `sameAs`;
   - the engine's "free quote" CTA conflict (B1054).
 - **Leads.** Only Vince submits a test lead, after go-live.
+
+## Go-live progress (Vince's second order, 7 Dec 2026)
+- Zone **active** since 2026-12-07T11:56:21Z (NS tegan/trace confirmed at the .uk registry).
+- **MX changed 2026-12-07T12:42:24Z** to `0 mail.cumbriaspas.co.uk` (A 195.8.196.104, DNS-only). Verified on tegan,
+  trace and 8.8.8.8. DKIM, the SRV records and the mail/webmail/autodiscover A records were not touched.
+- **Earliest Worker attach: 2026-12-07T14:00:00Z** (the old 3600 s MX TTL plus a buffer). Do not attach the apex sooner.
+- Source: `.env.production` (committed) sets `PUBLIC_INDEXABLE=1` for every build, including drip rebuilds.
+  `worker/index.js` (`run_worker_first`) decides by host: on the apex it serves the build as is; www returns a 301 to the
+  apex; any other host (workers.dev) gets `X-Robots-Tag` noindex, meta robots rewritten to noindex, and a robots.txt
+  that disallows everything. A 404 at `/<slug>/` redirects to `/resources/<slug>/` when that article exists.
+  `public/_headers` now applies noindex only to `/thank-you/*`.
+- Still to do in phase 2: attach Worker custom domains for the apex and www. This replaces the DNS-only apex A and the
+  www CNAME, and leaves every mail record alone.

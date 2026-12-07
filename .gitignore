@@ -10,6 +10,7 @@ scripts/_probe/
 .env
 .env.*
 !.env.example
+!.env.production
 .tmp-photos/
 media/raw/
 ref/*.png
