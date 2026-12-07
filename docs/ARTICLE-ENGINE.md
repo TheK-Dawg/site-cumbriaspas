@@ -27,8 +27,8 @@ Budget: 9 hubs x 100 towns = 900 articles (`plan/seed.json` `articleCap`). Mass 
 - Say in passing: "Cumbria Spas serves residential and commercial customers of all types, from hotels to spas to
   leisure centres."
 - Every call to action: "Contact by the quote form, call now, or by WhatsApp."
-- No prices, ever ("contact for prices" / "contact for a quote"). The repair hub's "from £250, depending on your
-  location" is allowed on the Repair & Servicing pages only.
+- No prices, ever, on any hub or article ("contact for prices" / "contact for a quote"; never "free quote"). The
+  repair hub's old "from £250" exception was withdrawn on 7 Dec 2026; no `£` figure may be published anywhere.
 - The manufacturer, word for word when named: "Cumbria Spas works in partnership with Kubilų pasaulis, the largest
   manufacturer in Lithuania of premium, luxury and custom hot tubs." Never "a Lithuanian manufacturer".
 - Never name the mosaic manufacturer (or its copyright notice), any supplier's contact details, Chill Gardens, a staff

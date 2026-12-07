@@ -58,8 +58,12 @@ build (247 Plumbers Norwich) and were replaced.
   times") and hides only while the form itself is on screen; the WhatsApp circle rides above it.
 
 ## Prices
-- None anywhere except the Repair & Servicing page: "Servicing from £250, depending on your location" (brief; plan
-  exception 2). Kept out of that page's meta description. The QA walk fails any `£` figure on any other page.
+- None anywhere, on any page, article or schema: "contact for prices" / "contact for a quote" (never "free quote").
+  The Repair & Servicing "Servicing from £250, depending on your location" exception (plan exception 2) was withdrawn
+  on 7 Dec 2026 (David, 11 Nov WhatsApp: visitors enquire rather than see prices). The QA walk and the dist check fail
+  any `£` figure on every page.
+- Chemicals and parts: the Google Sheet price-list link was a dead `#` placeholder and was removed on 7 Dec 2026; the
+  card now jumps to the quote form. Re-add it only with the real sheet URL from David. No checkout until scoped.
 
 ## Content
 - Every fact is from plan Section 1 or the seed's content notes. The manufacturer sentence is word for word, in the

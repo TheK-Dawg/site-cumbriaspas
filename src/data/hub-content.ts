@@ -2,9 +2,9 @@
  * The nine hub (service) pages' copy. Every fact is from plan/SITE-PLAN.md
  * Section 1 ("Product and service detail") or the seed's hub content notes;
  * nothing is invented. Rules carried on every hub: the residential and
- * commercial line in passing, the standard call to action, no prices (the
- * Repair & Servicing hub's "from £250, depending on your location" is the one
- * operator-approved exception), the approved manufacturer sentence word for
+ * commercial line in passing, the standard call to action, no prices at all
+ * (David, 11 Nov 2026: visitors enquire rather than see prices; the earlier
+ * Repair & Servicing "from £250" exception was withdrawn 7 Dec 2026), the approved manufacturer sentence word for
  * word, the mosaic manufacturer never named, no reviews, no staff team.
  *
  * Body strings may carry inline links (rendered with set:html); every anchor
@@ -121,8 +121,8 @@ export const hubContent: Record<string, HubContent> = {
     title: 'Hot Tub Repair & Servicing in Cumbria | Cumbria Spas',
     description: 'Hot tub repair, leak repair and full servicing for residential and commercial hot tubs and plant rooms across Cumbria, North Lancashire and North Yorkshire.',
     h1: 'Hot tub leaking, cloudy or not working? Hot tub repair and servicing from Cumbria Spas',
-    lead: `Residential and commercial hot tubs repaired and serviced across ${serviceCoverage}, plant rooms included. Servicing from £250, depending on your location.`,
-    trust: ['Residential and commercial', 'Plant rooms serviced and repaired', 'Nine-step full service', 'Servicing from £250, depending on your location'],
+    lead: `Residential and commercial hot tubs repaired and serviced across ${serviceCoverage}, plant rooms included. Contact for prices.`,
+    trust: ['Residential and commercial', 'Plant rooms serviced and repaired', 'Nine-step full service', 'Contact for prices'],
     intro: {
       heading: 'Why so many hot tubs need attention now',
       body: [
@@ -141,7 +141,7 @@ export const hubContent: Record<string, HubContent> = {
           { h: 'Hot tub leak repair', p: 'Tracing and fixing leaks in neglected and older tubs.' },
           { h: 'Pump and heater faults', p: 'Parts sourced, checked for availability and fitted.' },
           { h: 'Year-Round Maintenance Packages', p: 'Regular check-ups through the year. Contact for a quote.' },
-          { h: 'Servicing price', p: 'From £250, depending on your location. Repairs: contact for a quote.' },
+          { h: 'Servicing and repair prices', p: 'Priced to your tub and location: contact for a quote.' },
         ],
         cta: 'Book a Hot Tub Repair',
       },
@@ -168,7 +168,7 @@ export const hubContent: Record<string, HubContent> = {
     ],
     process: {
       heading: 'What a full hot tub service involves',
-      lead: 'The nine-step service takes up to three hours and leaves the tub clean, refilled and balanced. Servicing from £250, depending on your location.',
+      lead: 'The nine-step service takes up to three hours and leaves the tub clean, refilled and balanced. Contact for a servicing quote.',
       facts: ['Nine steps', 'Up to three hours', 'Jets flushed for 45 minutes'],
       steps: [
         { title: 'The old water stays in', body: 'The service starts with the tub still full.' },
@@ -185,14 +185,14 @@ export const hubContent: Record<string, HubContent> = {
     faqs: [
       { q: 'Why is my hot tub leaking?', a: 'Many tubs bought during the lockdown boom were never serviced, and six or seven years on a lot of them are leaking. Contact by the quote form, call now, or by WhatsApp to have yours looked at.' },
       { q: 'What does a hot tub service involve?', a: 'Nine steps: flush the lines with the jets on full power for 45 minutes, drain, vacuum the footwell and every jet line, clean the shell, lid and steps, inspect and clean the filters, refill and balance the chemicals. It takes up to three hours.' },
-      { q: 'How much does a hot tub service cost?', a: 'Servicing is from £250, depending on your location. Repairs are priced on the job: contact for a quote.' },
+      { q: 'How much does a hot tub service cost?', a: 'Servicing and repairs are priced to your tub and your location. Contact by the quote form, call now, or by WhatsApp for a quote.' },
       { q: 'Do you service commercial hot tubs and plant rooms?', a: 'Yes. Cumbria Spas services and repairs commercial spas and their plant rooms, and installs them too.' },
       { q: 'Which areas do you cover for repairs and servicing?', a: `${serviceCoverage}. Cumbria Spas also services a customer in Bedale.` },
       { q: 'Can my hot tub balance its own chemicals?', a: 'Standard domestic tubs need manual chemical balancing. Automated dosing comes with a commercial spa and plant room, and the domestic route is Arctic Spas\' Spa Boy saltwater system.' },
     ],
     related: ['hot-tub-installation', 'arctic-spas-dealer', 'commercial-and-mosaic-tiled-spas', 'trade-and-holiday-park-hot-tubs'],
     cta: { heading: 'Hot tub not right? Get it looked at', line: 'Tell us what it is doing and where it is, and Cumbria Spas will come back to you.' },
-    form: { heading: 'Book a hot tub repair or service', lead: 'Tell us the make if you know it, what is wrong and your postcode. Servicing from £250, depending on your location.' },
+    form: { heading: 'Book a hot tub repair or service', lead: 'Tell us the make if you know it, what is wrong and your postcode, and Cumbria Spas will come back to you with a quote.' },
     serviceType: 'Hot tub repair and servicing',
   },
 

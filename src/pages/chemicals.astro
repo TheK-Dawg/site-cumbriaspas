@@ -1,11 +1,12 @@
 ---
 /**
  * HOT TUB CHEMICALS (standalone page, no town articles). PLACEHOLDER (operator, 3 Nov
- * 2026; seed hubs[].contentNote): the sheet line at the top with a
- * placeholder link until David supplies the real Google Sheet URL and the
- * product list; the body is left blank; buying is by contact only, with the
- * standard call to action. No shop, basket, checkout, card payment or prices
- * on the page itself (the sheet is the one allowed price source).
+ * 2026; seed hubs[].contentNote). The Google Sheet price-list link was a dead
+ * '#' placeholder and was removed on 7 Dec 2026: no sheet URL exists yet, so the
+ * card now sends visitors to the quote form for prices and availability. Add
+ * the sheet link back only when David supplies the real URL. The body is
+ * left blank; buying is by contact only, with the standard call to action.
+ * No shop, basket, checkout, card payment or prices on the page itself.
  */
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
@@ -16,12 +17,10 @@ import Gallery from '../components/Gallery.astro';
 import { ctaLine } from '../data/site';
 import { picks } from '../lib/media';
 const imgs = picks('chemicals', 1);
-// TODO(David): the real Google Sheet URL replaces '#'.
-const SHEET_URL = '#';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }, { name: 'Hot Tub Chemicals', href: '/chemicals/' }];
 ---
 
-<Base title="Hot Tub Chemicals | Cumbria Spas" description="Hot tub chemicals from Cumbria Spas, ordered by contact and shipped to you. See the updated Google Sheet of chemicals availability and pricing." page="chemicals" crumbs={crumbs}>
+<Base title="Hot Tub Chemicals | Cumbria Spas" description="Hot tub chemicals from Cumbria Spas, ordered by contact and shipped to you. Contact for prices and availability." page="chemicals" crumbs={crumbs}>
   <Hero
     h1="Need hot tub chemicals? Order them from Cumbria Spas"
     lead="Chemicals are ordered by contacting Cumbria Spas and shipped to you. Every order is invoiced."
@@ -35,7 +34,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/service
   <section class="sheet on-light" data-section="sheet-link">
     <div class="container">
       <div class="sheet__card">
-        <a class="sheet__link" href={SHEET_URL} data-placeholder="sheet-url">Click here to see the updated Google Sheet of chemicals availability and pricing</a>
+        <a class="sheet__link" href="#quote">Ask Cumbria Spas for chemical prices and availability</a>
         <p class="sheet__p">To order, {ctaLine.charAt(0).toLowerCase() + ctaLine.slice(1)}</p>
       </div>
     </div>

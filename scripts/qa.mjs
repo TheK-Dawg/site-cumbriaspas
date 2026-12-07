@@ -178,8 +178,8 @@ for (const [vp, size] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
       if (m) fail(route, vp, `banned: ${label} ("${visible.slice(Math.max(0, m.index - 30), m.index + 30).replace(/\s+/g, ' ')}")`);
     }
     const price = visible.match(/£\s?\d[\d,]*/g) || [];
-    if (price.length && route !== '/hot-tub-repair-and-servicing/') fail(route, vp, `price shown: ${price.join(', ')}`);
-    if (route === '/hot-tub-repair-and-servicing/' && price.some((p) => !/250/.test(p))) fail(route, vp, `unexpected price ${price}`);
+    if (price.length) fail(route, vp, `price shown: ${price.join(', ')}`);
+    if (/free quote/i.test(visible)) fail(route, vp, 'says "free quote"');
     for (const a of r.anchors) {
       if (a.t && stopAnchor.test(a.t)) fail(route, vp, `anchor starts with a stop word: "${a.t}" -> ${a.h}`);
       if (a.h && a.h.startsWith('/') ) linkTargets.add(a.h.split('#')[0]);
