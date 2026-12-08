@@ -74,14 +74,14 @@ export const hasR2Media = Boolean(media.hubs);
  * so the size is scaled by that ratio; the browser therefore never picks a file smaller than the pixels it shows.
  * Any src not in the map (a new drip photo, a public/images fallback) comes back unchanged.
  */
-interface LocalImg { p: string; w: number; h: number; v: number[] }
+interface LocalImg { p: string; w: number; h: number; v: number[]; whole?: string }
 const localFound = import.meta.glob<{ default: Record<string, LocalImg> }>('../data/img-local.json', { eager: true });
 const localMap: Record<string, LocalImg> = Object.values(localFound)[0]?.default ?? {};
 export type Box = [string | null, string, number];
 
 export function sameOrigin(src: string): string {
   const m = localMap[src];
-  return m ? `${m.p}.webp` : src;
+  return m ? (m.whole ?? `${m.p}.webp`) : src;
 }
 
 export function rimg(src: string, boxes: Box[]): { src: string; srcset?: string; sizes?: string } {
@@ -110,3 +110,27 @@ export const BOX = {
   resources: [['(max-width: 640px)', 'calc(100vw - 40px)', 0.625], ['(max-width: 1000px)', '50vw', 0.625], [null, 'min(33vw, 420px)', 0.625]],
   article: [['(max-width: 1000px)', '100vw', 0.5625], [null, 'min(72vw, 920px)', 0.5625]],
 } satisfies Record<string, Box[]>;
+
+/*
+ * Full-bleed backgrounds (responsive-images round, 7 Dec 2026; scripts/img-variants.mjs step 5). `rbg(src, part)` gives
+ * a hero slide, CTA-band photo or article hero its <picture>: per width band a centred crop that still holds every box
+ * that band can show (so the visible frame is unchanged) or the whole photo (one file each, at the web copy's density), and a
+ * `sizes` worked out from the measured boxes (src/data/bg-bands.json). Until the generator has run for a photo, it
+ * keeps today's single file and carries `pending` (a data-bg-pending marker the generator looks for). A public/images
+ * fallback photo is handled the same way, with its own file as the whole frame.
+ */
+export type BgPart = 'hero' | 'cta' | 'ah';
+interface BgSet { sources: { media: string; srcset: string; sizes: string }[]; img: { src: string; srcset: string; sizes: string } }
+export interface BgPic { src: string; srcset?: string; sizes?: string; sources: BgSet['sources']; pending?: string }
+
+// A drip article names its hero by the R2 original; the original's web copy carries the derivatives.
+const webOfFull: Record<string, string> = {};
+for (const im of [...Object.values(media.hubs ?? {}).flat(), ...(media.pool ?? []), ...(media.gallery ?? [])]) if (im.full) webOfFull[im.full] = im.src;
+
+export function rbg(src: string, part: BgPart): BgPic {
+  const key = localMap[src] ? src : webOfFull[src];
+  const bg = (key ? (localMap[key] as LocalImg & { bg?: Partial<Record<BgPart, BgSet>> }) : undefined)?.bg?.[part];
+  if (bg) return { src: bg.img.src, srcset: bg.img.srcset, sizes: bg.img.sizes, sources: bg.sources };
+  const known = (media.base && src.startsWith(media.base)) || src.startsWith('/images/');
+  return { src: sameOrigin(src), sources: [], pending: known ? `${part}|${src}` : undefined };
+}

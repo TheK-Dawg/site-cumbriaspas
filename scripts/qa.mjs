@@ -97,7 +97,7 @@ for (const [vp, size] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
           if (s.backgroundImage && s.backgroundImage !== 'none') return null; // gradient or photo: skip
           const c = parse(s.backgroundColor);
           if (c && c.a > 0.85) return c;
-          if (e.querySelector(':scope > img.hero__slide, :scope > img.cb__bg, :scope > img.ah__bg')) return null;
+          if (e.querySelector(':scope > img.hero__slide, :scope > img.cb__bg, :scope > img.ah__bg, :scope > picture > img.hero__slide, :scope > picture > img.cb__bg, :scope > picture > img.ah__bg')) return null;
         }
         return { r: 244, g: 248, b: 251, a: 1 };
       };

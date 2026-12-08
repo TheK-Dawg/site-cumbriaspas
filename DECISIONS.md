@@ -158,3 +158,33 @@ made to read what they already produce.
   in the map keeps its R2 URL exactly as before, so nothing breaks if this step is skipped.
 - Not done: CSS inlining (about +1 mobile point locally, inside run-to-run noise, at +9 KiB on every page) and a
   smaller hero file (the current one is already about q80; any smaller encode measurably loses detail).
+
+## 7 Dec 2026: responsive backgrounds (hero, CTA band, article hero)
+- **Every full-bleed background photo is a `<picture>`** (`rbg(src, 'hero' | 'cta' | 'ah')` in `src/lib/media.ts`;
+  `picture.bgpic { display: contents }`, so the `<img>` lays out exactly as before). This replaces the single full
+  web copy these three parts kept in the PageSpeed round.
+- **Crops are centred and never cut into what can be seen.** `src/data/bg-bands.json` holds the measured box shapes of
+  each part over every route at 27 widths x 10 heights, in five width bands (<=430, <=600, <=900, <=1279, wider;
+  `scripts/bg-boxes.cjs`). A band gets a crop only when its boxes show clearly less than the whole photo (25%+ of the
+  pixels unseen), and the crop is made 10% wider (or taller) than the widest (or tallest) box measured over every
+  part the photo is used in, snapped to a 10%-step ratio grid, so one photo has one crop per band. Under 25% the
+  whole photo is kept: the same photo often also shows lower down at full size, and one file then serves both.
+  Every slide is `object-position: center`, so the visible window is the same pixels as before. Phones get a
+  narrow crop of a landscape photo; desktops get a letterbox crop of a portrait one.
+- **Density never goes above or below today's.** Crops are cut from the R2 original resized to the web copy's own size
+  (lanczos3: the web copy is exactly that, 37 dB), so a phone gets the same pixels per CSS px as before, minus the
+  unseen sides. Each crop is encoded at the lowest WebP quality (76-88) whose PSNR against that reference is at
+  least the web copy's at that size (public/images fallbacks, which have no web copy: 44 dB against the original).
+  `sizes` is cover-aware per band.
+- **No narrower desktop widths for backgrounds.** Measured: at the web copy's fidelity a 1320px home hero is 249.5 KiB
+  against 254 KiB for the 1600px file, and it visibly loses fine texture (grass; Laplacian energy -30% at a 1318px
+  box) next to the browser scaling the 1600px file down. So a landscape photo on desktop keeps the full web copy, and
+  Lighthouse's "1600 px for a 1303 px slot" note on desktop stays: it is cheaper in pixels than in bytes.
+- **Hero slides 2+ stay deferred:** their `<source>`s carry `media="not all"` (nothing fetched) and the real query in
+  `data-media`; the slide script switches the sources on, sets the srcset, then loads, so a phone fetches only its
+  phone crop. Order, timing, fade and zoom unchanged. Reduced motion still fetches slide 1 only.
+- A drip article's hero named by its R2 original (`hero_image`) now uses that original's web copy and derivatives.
+- **Regenerate** after new photos or a layout change: `npm run build && node scripts/img-variants.mjs && npm run build`
+  (a background without derivatives yet carries `data-bg-pending` and keeps its single file until then). Re-measure
+  with `scripts/bg-boxes.cjs` only if the hero, CTA band or article hero layout changes. Originals are cached
+  read-only in `media/_src/r2/` (gitignored); nothing on R2 is written or deleted. New pixels always get new names.

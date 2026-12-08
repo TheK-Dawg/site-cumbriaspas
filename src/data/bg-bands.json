@@ -1,0 +1,132 @@
+{
+ "measured": "2026-12-07",
+ "routes": 58,
+ "components": {
+  "hero": [
+   {
+    "mq": "(max-width: 430px)",
+    "w": "100vw",
+    "aMin": 0.286,
+    "aMax": 0.706,
+    "hMax": 1119,
+    "n": 960
+   },
+   {
+    "mq": "(max-width: 600px)",
+    "w": "100vw",
+    "aMin": 0.538,
+    "aMax": 1.13,
+    "hMax": 892,
+    "n": 480
+   },
+   {
+    "mq": "(max-width: 900px)",
+    "w": "100vw",
+    "aMin": 0.77,
+    "aMax": 1.82,
+    "hMax": 831,
+    "n": 1160
+   },
+   {
+    "mq": "(max-width: 1279px)",
+    "w": "calc(100vw - 32px)",
+    "aMin": 1.06,
+    "aMax": 2.111,
+    "hMax": 830,
+    "n": 800
+   },
+   {
+    "mq": null,
+    "w": "calc(100vw - 32px)",
+    "aMin": 1.385,
+    "aMax": 4.725,
+    "hMax": 922,
+    "n": 1400
+   }
+  ],
+  "cta": [
+   {
+    "mq": "(max-width: 430px)",
+    "w": "100vw",
+    "aMin": 0.45,
+    "aMax": 0.721,
+    "hMax": 711,
+    "n": 480
+   },
+   {
+    "mq": "(max-width: 600px)",
+    "w": "100vw",
+    "aMin": 0.759,
+    "aMax": 1.04,
+    "hMax": 632,
+    "n": 240
+   },
+   {
+    "mq": "(max-width: 900px)",
+    "w": "100vw",
+    "aMin": 1.058,
+    "aMax": 1.4,
+    "hMax": 620,
+    "n": 580
+   },
+   {
+    "mq": "(max-width: 1279px)",
+    "w": "calc(100vw - 32px)",
+    "aMin": 1.402,
+    "aMax": 1.723,
+    "hMax": 620,
+    "n": 400
+   },
+   {
+    "mq": null,
+    "w": "calc(100vw - 32px)",
+    "aMin": 2.013,
+    "aMax": 4.077,
+    "hMax": 620,
+    "n": 700
+   }
+  ],
+  "ah": [
+   {
+    "mq": "(max-width: 430px)",
+    "w": "100vw",
+    "aMin": 0.392,
+    "aMax": 0.729,
+    "hMax": 817,
+    "n": 1440
+   },
+   {
+    "mq": "(max-width: 600px)",
+    "w": "100vw",
+    "aMin": 0.699,
+    "aMax": 1.113,
+    "hMax": 687,
+    "n": 720
+   },
+   {
+    "mq": "(max-width: 900px)",
+    "w": "100vw",
+    "aMin": 1.005,
+    "aMax": 1.899,
+    "hMax": 637,
+    "n": 1740
+   },
+   {
+    "mq": "(max-width: 1279px)",
+    "w": "calc(100vw - 32px)",
+    "aMin": 1.633,
+    "aMax": 2.297,
+    "hMax": 546,
+    "n": 1200
+   },
+   {
+    "mq": null,
+    "w": "calc(100vw - 32px)",
+    "aMin": 2.241,
+    "aMax": 5.345,
+    "hMax": 561,
+    "n": 2100
+   }
+  ]
+ }
+}

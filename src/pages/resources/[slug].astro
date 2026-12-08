@@ -16,7 +16,7 @@ import QuoteForm from '../../components/QuoteForm.astro';
 import FaqList from '../../components/FaqList.astro';
 import { publishedArticles, articleSlug, articleHref, type SiteArticle } from '../../lib/articles';
 import { business, hubBySlug, hubHref, ctaLine, customersLine } from '../../data/site';
-import { pick, picks, sameOrigin, rimg, BOX } from '../../lib/media';
+import { pick, picks, rimg, rbg, BOX } from '../../lib/media';
 
 export async function getStaticPaths() {
   const all = await publishedArticles();
@@ -69,6 +69,7 @@ if (article.kind === 'town') {
   });
 }
 const hero = d.images[0] ?? pick(poolKey, 0);
+const heroBg = rbg(hero.src, 'ah');
 // Law: an image above every H2, rotating through the article's own picks and then the hub's. A drip body that
 // already carries the worker's own <figure>s keeps them, and gets no second set.
 const pool = [...d.images, ...picks(poolKey, 4)];
@@ -102,7 +103,10 @@ const schema = [
 <Base title={d.seoTitle ?? `${d.title} | ${business.name}`} description={d.description} page="article" crumbs={crumbs} schema={schema} ogImage={hero.full ?? hero.src}>
   <section class="ah on-dark" data-section="article-hero">
     <div class="ah__slab slab" data-hero-watch>
-      <img class="ah__bg" src={sameOrigin(hero.src)} alt="" width="1600" height="900" fetchpriority="high" />
+      <picture class="bgpic">
+        {heroBg.sources.map((so) => <source media={so.media} srcset={so.srcset} sizes={so.sizes} />)}
+        <img class="ah__bg" src={heroBg.src} srcset={heroBg.srcset} sizes={heroBg.sizes} data-bg-pending={heroBg.pending} alt="" width="1600" height="900" fetchpriority="high" />
+      </picture>
       <div class="container ah__inner">
         <nav class="ah__crumbs" aria-label="Breadcrumb">
           <ol>{crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol>

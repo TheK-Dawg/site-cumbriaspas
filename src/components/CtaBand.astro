@@ -8,11 +8,15 @@
 import { business, ctaLine } from '../data/site';
 interface Props { heading: string; line: string; image: string; imageAlt: string; imagePos?: string }
 const { heading, line, image, imageAlt, imagePos = 'center' } = Astro.props;
-import { sameOrigin } from '../lib/media';
+import { rbg } from '../lib/media';
+const b = rbg(image, 'cta');
 ---
 <section class="cb section-cta" data-section="cta">
   <div class="cb__slab slab" data-motion="scrub">
-    <img class="cb__bg" src={sameOrigin(image)} alt={imageAlt} width="896" height="1003" loading="lazy" decoding="async" style={`object-position: ${imagePos}`} />
+    <picture class="bgpic">
+      {b.sources.map((so) => <source media={so.media} srcset={so.srcset} sizes={so.sizes} />)}
+      <img class="cb__bg" src={b.src} srcset={b.srcset} sizes={b.sizes} data-bg-pending={b.pending} alt={imageAlt} width="896" height="1003" loading="lazy" decoding="async" style={`object-position: ${imagePos}`} />
+    </picture>
     <div class="cb__scrim" aria-hidden="true"></div>
     <div class="container cb__inner">
       <div class="cb__card on-light" data-motion="reveal">

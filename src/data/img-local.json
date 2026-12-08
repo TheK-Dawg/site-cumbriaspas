@@ -1,4 +1,57 @@
 {
+ "/images/arctic-artic-20spa-1-.jpg": {
+  "p": "/img/local/arctic-artic-20spa-1-",
+  "w": 1239,
+  "h": 654,
+  "v": [],
+  "whole": "/images/arctic-artic-20spa-1-.jpg",
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/local/arctic-artic-20spa-1--c509x654.webp 509w",
+      "sizes": "915px"
+     },
+     {
+      "media": "(max-width: 600px)",
+      "srcset": "/img/local/arctic-artic-20spa-1--c821x654.webp 821w",
+      "sizes": "1177px"
+     }
+    ],
+    "img": {
+     "src": "/images/arctic-artic-20spa-1-.jpg",
+     "srcset": "/images/arctic-artic-20spa-1-.jpg 1239w",
+     "sizes": "(max-width: 900px) 1654px, (max-width: 1279px) max(calc(100vw - 32px), 1652px), max(calc(100vw - 32px), 1836px)"
+    },
+    "ref": "local original"
+   }
+  }
+ },
+ "/images/small-IMG-20260611-WA0004.jpg": {
+  "p": "/img/local/small-IMG-20260611-WA0004",
+  "w": 1600,
+  "h": 1200,
+  "v": [],
+  "whole": "/images/small-IMG-20260611-WA0004.jpg",
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/local/small-IMG-20260611-WA0004-c936x1200.webp 936w",
+      "sizes": "917px"
+     }
+    ],
+    "img": {
+     "src": "/images/small-IMG-20260611-WA0004.jpg",
+     "srcset": "/images/small-IMG-20260611-WA0004.jpg 1600w",
+     "sizes": "(max-width: 600px) 1250px, (max-width: 900px) max(100vw, 1164px), (max-width: 1279px) max(calc(100vw - 32px), 1163px), calc(100vw - 32px)"
+    },
+    "ref": "local original"
+   }
+  }
+ },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/arctic/web/live-site-arctic-spa-acrylic-hot-tub-garden.webp": {
   "p": "/img/arctic/live-site-arctic-spa-acrylic-hot-tub-garden",
   "w": 1239,
@@ -9,7 +62,69 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "ah": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/arctic/live-site-arctic-spa-acrylic-hot-tub-garden-c561x654.webp 561w",
+      "sizes": "736px"
+     },
+     {
+      "media": "(max-width: 600px)",
+      "srcset": "/img/arctic/live-site-arctic-spa-acrylic-hot-tub-garden-c821x654.webp 821w",
+      "sizes": "907px"
+     }
+    ],
+    "img": {
+     "src": "/img/arctic/live-site-arctic-spa-acrylic-hot-tub-garden.webp",
+     "srcset": "/img/arctic/live-site-arctic-spa-acrylic-hot-tub-garden.webp 1239w",
+     "sizes": "(max-width: 900px) max(100vw, 1268px), (max-width: 1279px) max(calc(100vw - 32px), 1088px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "cta": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/arctic/live-site-arctic-spa-acrylic-hot-tub-garden-c561x654.webp 561w",
+      "sizes": "641px"
+     },
+     {
+      "media": "(max-width: 600px)",
+      "srcset": "/img/arctic/live-site-arctic-spa-acrylic-hot-tub-garden-c821x654.webp 821w",
+      "sizes": "834px"
+     }
+    ],
+    "img": {
+     "src": "/img/arctic/live-site-arctic-spa-acrylic-hot-tub-garden.webp",
+     "srcset": "/img/arctic/live-site-arctic-spa-acrylic-hot-tub-garden.webp 1239w",
+     "sizes": "(max-width: 900px) 1234px, (max-width: 1279px) 1234px, calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/arctic/live-site-arctic-spa-acrylic-hot-tub-garden-c561x654.webp 561w",
+      "sizes": "1008px"
+     },
+     {
+      "media": "(max-width: 600px)",
+      "srcset": "/img/arctic/live-site-arctic-spa-acrylic-hot-tub-garden-c821x654.webp 821w",
+      "sizes": "1177px"
+     }
+    ],
+    "img": {
+     "src": "/img/arctic/live-site-arctic-spa-acrylic-hot-tub-garden.webp",
+     "srcset": "/img/arctic/live-site-arctic-spa-acrylic-hot-tub-garden.webp 1239w",
+     "sizes": "(max-width: 900px) 1654px, (max-width: 1279px) max(calc(100vw - 32px), 1652px), max(calc(100vw - 32px), 1836px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/brochure/web/brochure-green-mosaic-round-spa-seats-jets.webp": {
   "p": "/img/brochure/brochure-green-mosaic-round-spa-seats-jets",
@@ -44,7 +159,29 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/brochure/brochure-spa-crane-lift-into-garden-mono-c704x903.webp 704w",
+      "sizes": "917px"
+     },
+     {
+      "media": "(max-width: 600px)",
+      "srcset": "/img/brochure/brochure-spa-crane-lift-into-garden-mono-c1134x903.webp 1134w",
+      "sizes": "1177px"
+     }
+    ],
+    "img": {
+     "src": "/img/brochure/brochure-spa-crane-lift-into-garden-mono.webp",
+     "srcset": "/img/brochure/brochure-spa-crane-lift-into-garden-mono.webp 1600w",
+     "sizes": "(max-width: 900px) max(100vw, 1547px), (max-width: 1279px) max(calc(100vw - 32px), 1546px), max(calc(100vw - 32px), 1717px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/brochure/web/brochure-square-mosaic-spa-garden-terrace-handrail.webp": {
   "p": "/img/brochure/brochure-square-mosaic-spa-garden-terrace-handrail",
@@ -80,7 +217,54 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "ah": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/general/2026-10-20-011-dealer-range-mosaic-swim-spa-swimmer-indoor-timber-room-c732x854.webp 732w",
+      "sizes": "736px"
+     }
+    ],
+    "img": {
+     "src": "/img/general/2026-10-20-011-dealer-range-mosaic-swim-spa-swimmer-indoor-timber-room.webp",
+     "srcset": "/img/general/2026-10-20-011-dealer-range-mosaic-swim-spa-swimmer-indoor-timber-room.webp 1280w",
+     "sizes": "(max-width: 600px) 1083px, (max-width: 900px) max(100vw, 1003px), (max-width: 1279px) calc(100vw - 32px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "cta": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/general/2026-10-20-011-dealer-range-mosaic-swim-spa-swimmer-indoor-timber-room-c732x854.webp 732w",
+      "sizes": "641px"
+     }
+    ],
+    "img": {
+     "src": "/img/general/2026-10-20-011-dealer-range-mosaic-swim-spa-swimmer-indoor-timber-room.webp",
+     "srcset": "/img/general/2026-10-20-011-dealer-range-mosaic-swim-spa-swimmer-indoor-timber-room.webp 1280w",
+     "sizes": "(max-width: 600px) 996px, (max-width: 900px) 976px, (max-width: 1279px) max(calc(100vw - 32px), 976px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/general/2026-10-20-011-dealer-range-mosaic-swim-spa-swimmer-indoor-timber-room-c732x854.webp 732w",
+      "sizes": "1008px"
+     }
+    ],
+    "img": {
+     "src": "/img/general/2026-10-20-011-dealer-range-mosaic-swim-spa-swimmer-indoor-timber-room.webp",
+     "srcset": "/img/general/2026-10-20-011-dealer-range-mosaic-swim-spa-swimmer-indoor-timber-room.webp 1280w",
+     "sizes": "(max-width: 600px) 1405px, (max-width: 900px) max(100vw, 1309px), (max-width: 1279px) max(calc(100vw - 32px), 1307px), max(calc(100vw - 32px), 1453px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/general/web/2026-10-20-021-dealer-range-oval-mosaic-spa-outdoor-deck-night.webp": {
   "p": "/img/general/2026-10-20-021-dealer-range-oval-mosaic-spa-outdoor-deck-night",
@@ -92,7 +276,18 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [],
+    "img": {
+     "src": "/img/general/2026-10-20-021-dealer-range-oval-mosaic-spa-outdoor-deck-night.webp",
+     "srcset": "/img/general/2026-10-20-021-dealer-range-oval-mosaic-spa-outdoor-deck-night.webp 1417w",
+     "sizes": "(max-width: 430px) 1175px, (max-width: 600px) max(100vw, 937px), (max-width: 900px) max(100vw, 873px), (max-width: 1279px) calc(100vw - 32px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/general/web/2026-10-20-026-dealer-range-oval-spa-timber-surround-indoor-led-room.webp": {
   "p": "/img/general/2026-10-20-026-dealer-range-oval-spa-timber-surround-indoor-led-room",
@@ -104,7 +299,18 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [],
+    "img": {
+     "src": "/img/general/2026-10-20-026-dealer-range-oval-spa-timber-surround-indoor-led-room.webp",
+     "srcset": "/img/general/2026-10-20-026-dealer-range-oval-spa-timber-surround-indoor-led-room.webp 1600w",
+     "sizes": "(max-width: 430px) 1175px, (max-width: 600px) max(100vw, 937px), (max-width: 900px) max(100vw, 873px), (max-width: 1279px) calc(100vw - 32px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/general/web/2026-10-20-031-dealer-range-oval-spa-pool-indoor.webp": {
   "p": "/img/general/2026-10-20-031-dealer-range-oval-spa-pool-indoor",
@@ -116,7 +322,24 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/general/2026-10-20-031-dealer-range-oval-spa-pool-indoor-c936x1200.webp 936w",
+      "sizes": "917px"
+     }
+    ],
+    "img": {
+     "src": "/img/general/2026-10-20-031-dealer-range-oval-spa-pool-indoor.webp",
+     "srcset": "/img/general/2026-10-20-031-dealer-range-oval-spa-pool-indoor.webp 1600w",
+     "sizes": "(max-width: 600px) 1250px, (max-width: 900px) max(100vw, 1164px), (max-width: 1279px) max(calc(100vw - 32px), 1163px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/general/web/2026-10-20-041-dealer-range-mosaic-tile-detail.webp": {
   "p": "/img/general/2026-10-20-041-dealer-range-mosaic-tile-detail",
@@ -128,7 +351,29 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 900px)",
+      "srcset": "/img/general/2026-10-20-041-dealer-range-mosaic-tile-detail.webp 1067w",
+      "sizes": "(max-width: 430px) max(100vw, 784px), (max-width: 600px) max(100vw, 625px), 100vw"
+     },
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/general/2026-10-20-041-dealer-range-mosaic-tile-detail-c1067x1132.webp 1067w",
+      "sizes": "calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/general/2026-10-20-041-dealer-range-mosaic-tile-detail-c1067x850.webp",
+     "srcset": "/img/general/2026-10-20-041-dealer-range-mosaic-tile-detail-c1067x850.webp 1067w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/general/web/2026-10-20-043-dealer-range-round-mosaic-spa-garden-pergola.webp": {
   "p": "/img/general/2026-10-20-043-dealer-range-round-mosaic-spa-garden-pergola",
@@ -152,7 +397,54 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "ah": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/general/2026-10-20-054-dealer-range-round-mosaic-spa-indoor-chandelier-c1028x1200.webp 1028w",
+      "sizes": "736px"
+     }
+    ],
+    "img": {
+     "src": "/img/general/2026-10-20-054-dealer-range-round-mosaic-spa-indoor-chandelier.webp",
+     "srcset": "/img/general/2026-10-20-054-dealer-range-round-mosaic-spa-indoor-chandelier.webp 1600w",
+     "sizes": "(max-width: 600px) 963px, (max-width: 900px) max(100vw, 892px), (max-width: 1279px) calc(100vw - 32px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "cta": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/general/2026-10-20-054-dealer-range-round-mosaic-spa-indoor-chandelier-c1028x1200.webp 1028w",
+      "sizes": "640px"
+     }
+    ],
+    "img": {
+     "src": "/img/general/2026-10-20-054-dealer-range-round-mosaic-spa-indoor-chandelier.webp",
+     "srcset": "/img/general/2026-10-20-054-dealer-range-round-mosaic-spa-indoor-chandelier.webp 1600w",
+     "sizes": "(max-width: 600px) 886px, (max-width: 900px) max(100vw, 868px), (max-width: 1279px) calc(100vw - 32px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/general/2026-10-20-054-dealer-range-round-mosaic-spa-indoor-chandelier-c1028x1200.webp 1028w",
+      "sizes": "1007px"
+     }
+    ],
+    "img": {
+     "src": "/img/general/2026-10-20-054-dealer-range-round-mosaic-spa-indoor-chandelier.webp",
+     "srcset": "/img/general/2026-10-20-054-dealer-range-round-mosaic-spa-indoor-chandelier.webp 1600w",
+     "sizes": "(max-width: 600px) 1250px, (max-width: 900px) max(100vw, 1164px), (max-width: 1279px) max(calc(100vw - 32px), 1163px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/general/web/2026-10-20-060-dealer-range-round-spa-deck-countryside-view.webp": {
   "p": "/img/general/2026-10-20-060-dealer-range-round-spa-deck-countryside-view",
@@ -164,7 +456,24 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/general/2026-10-20-060-dealer-range-round-spa-deck-countryside-view-c767x985.webp 767w",
+      "sizes": "915px"
+     }
+    ],
+    "img": {
+     "src": "/img/general/2026-10-20-060-dealer-range-round-spa-deck-countryside-view.webp",
+     "srcset": "/img/general/2026-10-20-060-dealer-range-round-spa-deck-countryside-view.webp 1477w",
+     "sizes": "(max-width: 600px) 1406px, (max-width: 900px) max(100vw, 1310px), (max-width: 1279px) max(calc(100vw - 32px), 1308px), max(calc(100vw - 32px), 1454px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/web/live-site-barrel-sauna-on-decking.webp": {
   "p": "/img/saunas/live-site-barrel-sauna-on-decking",
@@ -176,7 +485,58 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/saunas/live-site-barrel-sauna-on-decking.webp 1200w",
+      "sizes": "(max-width: 430px) 882px, (max-width: 600px) max(100vw, 703px), (max-width: 900px) 100vw, calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/saunas/live-site-barrel-sauna-on-decking-c1200x956.webp",
+     "srcset": "/img/saunas/live-site-barrel-sauna-on-decking-c1200x956.webp 1200w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
+ },
+ "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/web/live-site-cube-sauna-glass-door-workshop.webp": {
+  "p": "/img/saunas/live-site-cube-sauna-glass-door-workshop",
+  "w": 1200,
+  "h": 1600,
+  "v": [
+   240,
+   400,
+   560,
+   720,
+   960
+  ],
+  "bg": {
+   "ah": {
+    "sources": [
+     {
+      "media": "(max-width: 900px)",
+      "srcset": "/img/saunas/live-site-cube-sauna-glass-door-workshop.webp 1200w",
+      "sizes": "(max-width: 430px) 644px, (max-width: 600px) max(100vw, 542px), 100vw"
+     },
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/saunas/live-site-cube-sauna-glass-door-workshop-c1200x870.webp 1200w",
+      "sizes": "calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/saunas/live-site-cube-sauna-glass-door-workshop-c1200x594.webp",
+     "srcset": "/img/saunas/live-site-cube-sauna-glass-door-workshop-c1200x594.webp 1200w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/web/live-site-cube-sauna-lit-glass-front.webp": {
   "p": "/img/saunas/live-site-cube-sauna-lit-glass-front",
@@ -187,7 +547,39 @@
    400,
    560,
    720
-  ]
+  ],
+  "bg": {
+   "cta": {
+    "sources": [
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/saunas/live-site-cube-sauna-lit-glass-front.webp 1024w",
+      "sizes": "(max-width: 430px) 653px, (max-width: 600px) max(100vw, 581px), (max-width: 900px) 100vw, calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/saunas/live-site-cube-sauna-lit-glass-front-c1024x816.webp",
+     "srcset": "/img/saunas/live-site-cube-sauna-lit-glass-front-c1024x816.webp 1024w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/saunas/live-site-cube-sauna-lit-glass-front.webp 1024w",
+      "sizes": "(max-width: 430px) 1027px, (max-width: 600px) max(100vw, 819px), (max-width: 900px) max(100vw, 763px), calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/saunas/live-site-cube-sauna-lit-glass-front-c1024x816.webp",
+     "srcset": "/img/saunas/live-site-cube-sauna-lit-glass-front-c1024x816.webp 1024w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/web/live-site-hot-tub-and-cube-sauna-on-decking.webp": {
   "p": "/img/saunas/live-site-hot-tub-and-cube-sauna-on-decking",
@@ -199,7 +591,24 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/saunas/live-site-hot-tub-and-cube-sauna-on-decking-c936x1200.webp 936w",
+      "sizes": "917px"
+     }
+    ],
+    "img": {
+     "src": "/img/saunas/live-site-hot-tub-and-cube-sauna-on-decking.webp",
+     "srcset": "/img/saunas/live-site-hot-tub-and-cube-sauna-on-decking.webp 1600w",
+     "sizes": "(max-width: 600px) 1250px, (max-width: 900px) max(100vw, 1164px), (max-width: 1279px) max(calc(100vw - 32px), 1163px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/web/live-site-sauna-curved-glass-led-detail.webp": {
   "p": "/img/saunas/live-site-sauna-curved-glass-led-detail",
@@ -235,7 +644,29 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "ah": {
+    "sources": [
+     {
+      "media": "(max-width: 900px)",
+      "srcset": "/img/saunas/live-site-sauna-glass-door-interior-benches.webp 1200w",
+      "sizes": "(max-width: 430px) 644px, (max-width: 600px) max(100vw, 542px), 100vw"
+     },
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/saunas/live-site-sauna-glass-door-interior-benches-c1200x870.webp 1200w",
+      "sizes": "calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/saunas/live-site-sauna-glass-door-interior-benches-c1200x594.webp",
+     "srcset": "/img/saunas/live-site-sauna-glass-door-interior-benches-c1200x594.webp 1200w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/web/live-site-sauna-interior-benches-heater.webp": {
   "p": "/img/saunas/live-site-sauna-interior-benches-heater",
@@ -247,7 +678,24 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/saunas/live-site-sauna-interior-benches-heater-c936x1200.webp 936w",
+      "sizes": "917px"
+     }
+    ],
+    "img": {
+     "src": "/img/saunas/live-site-sauna-interior-benches-heater.webp",
+     "srcset": "/img/saunas/live-site-sauna-interior-benches-heater.webp 1600w",
+     "sizes": "(max-width: 600px) 1250px, (max-width: 900px) max(100vw, 1164px), (max-width: 1279px) max(calc(100vw - 32px), 1163px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-round-wood-fired-tub-night-blue-lighting.webp": {
   "p": "/img/wood-fired/live-site-round-wood-fired-tub-night-blue-lighting",
@@ -259,7 +707,29 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/live-site-round-wood-fired-tub-night-blue-lighting-c509x654.webp 509w",
+      "sizes": "915px"
+     },
+     {
+      "media": "(max-width: 600px)",
+      "srcset": "/img/wood-fired/live-site-round-wood-fired-tub-night-blue-lighting-c821x654.webp 821w",
+      "sizes": "1177px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/live-site-round-wood-fired-tub-night-blue-lighting.webp",
+     "srcset": "/img/wood-fired/live-site-round-wood-fired-tub-night-blue-lighting.webp 1239w",
+     "sizes": "(max-width: 900px) 1654px, (max-width: 1279px) max(calc(100vw - 32px), 1652px), max(calc(100vw - 32px), 1836px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-round-wood-fired-tub-steps-chimney-garden.webp": {
   "p": "/img/wood-fired/live-site-round-wood-fired-tub-steps-chimney-garden",
@@ -279,7 +749,29 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/live-site-square-wood-fired-tub-external-stove-courtyard-c509x654.webp 509w",
+      "sizes": "915px"
+     },
+     {
+      "media": "(max-width: 600px)",
+      "srcset": "/img/wood-fired/live-site-square-wood-fired-tub-external-stove-courtyard-c821x654.webp 821w",
+      "sizes": "1177px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/live-site-square-wood-fired-tub-external-stove-courtyard.webp",
+     "srcset": "/img/wood-fired/live-site-square-wood-fired-tub-external-stove-courtyard.webp 1239w",
+     "sizes": "(max-width: 900px) 1654px, (max-width: 1279px) max(calc(100vw - 32px), 1652px), max(calc(100vw - 32px), 1836px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-square-wood-fired-tub-integrated-stove-lakeside-deck.webp": {
   "p": "/img/wood-fired/live-site-square-wood-fired-tub-integrated-stove-lakeside-deck",
@@ -287,7 +779,29 @@
   "h": 463,
   "v": [
    240
-  ]
+  ],
+  "bg": {
+   "ah": {
+    "sources": [
+     {
+      "media": "(max-width: 900px)",
+      "srcset": "/img/wood-fired/live-site-square-wood-fired-tub-integrated-stove-lakeside-deck.webp 389w",
+      "sizes": "(max-width: 430px) 721px, (max-width: 600px) max(100vw, 607px), 100vw"
+     },
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/wood-fired/live-site-square-wood-fired-tub-integrated-stove-lakeside-deck-c389x283.webp 389w",
+      "sizes": "calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/live-site-square-wood-fired-tub-integrated-stove-lakeside-deck-c389x193.webp",
+     "srcset": "/img/wood-fired/live-site-square-wood-fired-tub-integrated-stove-lakeside-deck-c389x193.webp 389w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-digital-temp-thermometer--rCVvBS9nx8gz7Nk3lJ4EMw-hQj1AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-digital-temp-thermometer--rCVvBS9nx8gz7Nk3lJ4EMw-hQj1AAIAsJs",
@@ -323,7 +837,54 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "ah": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/wood-fired-jets-running-close-up-controls--rNgnzD4RmCwTI7ksgWI9Ig-hdH1AAIAsJs-c1028x1200.webp 1028w",
+      "sizes": "736px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-jets-running-close-up-controls--rNgnzD4RmCwTI7ksgWI9Ig-hdH1AAIAsJs.webp",
+     "srcset": "/img/wood-fired/wood-fired-jets-running-close-up-controls--rNgnzD4RmCwTI7ksgWI9Ig-hdH1AAIAsJs.webp 1600w",
+     "sizes": "(max-width: 600px) 963px, (max-width: 900px) max(100vw, 892px), (max-width: 1279px) calc(100vw - 32px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "cta": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/wood-fired-jets-running-close-up-controls--rNgnzD4RmCwTI7ksgWI9Ig-hdH1AAIAsJs-c1028x1200.webp 1028w",
+      "sizes": "640px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-jets-running-close-up-controls--rNgnzD4RmCwTI7ksgWI9Ig-hdH1AAIAsJs.webp",
+     "srcset": "/img/wood-fired/wood-fired-jets-running-close-up-controls--rNgnzD4RmCwTI7ksgWI9Ig-hdH1AAIAsJs.webp 1600w",
+     "sizes": "(max-width: 600px) 886px, (max-width: 900px) max(100vw, 868px), (max-width: 1279px) calc(100vw - 32px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/wood-fired-jets-running-close-up-controls--rNgnzD4RmCwTI7ksgWI9Ig-hdH1AAIAsJs-c1028x1200.webp 1028w",
+      "sizes": "1007px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-jets-running-close-up-controls--rNgnzD4RmCwTI7ksgWI9Ig-hdH1AAIAsJs.webp",
+     "srcset": "/img/wood-fired/wood-fired-jets-running-close-up-controls--rNgnzD4RmCwTI7ksgWI9Ig-hdH1AAIAsJs.webp 1600w",
+     "sizes": "(max-width: 600px) 1250px, (max-width: 900px) max(100vw, 1164px), (max-width: 1279px) max(calc(100vw - 32px), 1163px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-led-air-hydro-control-buttons--rO0KSTXCrlH9jPNFMoZlIw-hbb1AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-led-air-hydro-control-buttons--rO0KSTXCrlH9jPNFMoZlIw-hbb1AAIAsJs",
@@ -335,7 +896,24 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/wood-fired-led-air-hydro-control-buttons--rO0KSTXCrlH9jPNFMoZlIw-hbb1AAIAsJs-c936x1200.webp 936w",
+      "sizes": "917px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-led-air-hydro-control-buttons--rO0KSTXCrlH9jPNFMoZlIw-hbb1AAIAsJs.webp",
+     "srcset": "/img/wood-fired/wood-fired-led-air-hydro-control-buttons--rO0KSTXCrlH9jPNFMoZlIw-hbb1AAIAsJs.webp 1600w",
+     "sizes": "(max-width: 600px) 1250px, (max-width: 900px) max(100vw, 1164px), (max-width: 1279px) max(calc(100vw - 32px), 1163px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-round-charcoal-tub-chimney-steps-garden--rN1cpXK8v3ScO0LptFGW7w-hYL1AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-round-charcoal-tub-chimney-steps-garden--rN1cpXK8v3ScO0LptFGW7w-hYL1AAIAsJs",
@@ -347,7 +925,54 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "ah": {
+    "sources": [
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/wood-fired/wood-fired-round-charcoal-tub-chimney-steps-garden--rN1cpXK8v3ScO0LptFGW7w-hYL1AAIAsJs.webp 1200w",
+      "sizes": "(max-width: 430px) 644px, (max-width: 600px) max(100vw, 542px), (max-width: 900px) 100vw, calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-round-charcoal-tub-chimney-steps-garden--rN1cpXK8v3ScO0LptFGW7w-hYL1AAIAsJs-c1200x956.webp",
+     "srcset": "/img/wood-fired/wood-fired-round-charcoal-tub-chimney-steps-garden--rN1cpXK8v3ScO0LptFGW7w-hYL1AAIAsJs-c1200x956.webp 1200w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "cta": {
+    "sources": [
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/wood-fired/wood-fired-round-charcoal-tub-chimney-steps-garden--rN1cpXK8v3ScO0LptFGW7w-hYL1AAIAsJs.webp 1200w",
+      "sizes": "(max-width: 430px) 561px, (max-width: 600px) 100vw, (max-width: 900px) 100vw, calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-round-charcoal-tub-chimney-steps-garden--rN1cpXK8v3ScO0LptFGW7w-hYL1AAIAsJs-c1200x956.webp",
+     "srcset": "/img/wood-fired/wood-fired-round-charcoal-tub-chimney-steps-garden--rN1cpXK8v3ScO0LptFGW7w-hYL1AAIAsJs-c1200x956.webp 1200w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/wood-fired/wood-fired-round-charcoal-tub-chimney-steps-garden--rN1cpXK8v3ScO0LptFGW7w-hYL1AAIAsJs.webp 1200w",
+      "sizes": "(max-width: 430px) 882px, (max-width: 600px) max(100vw, 703px), (max-width: 900px) 100vw, calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-round-charcoal-tub-chimney-steps-garden--rN1cpXK8v3ScO0LptFGW7w-hYL1AAIAsJs-c1200x956.webp",
+     "srcset": "/img/wood-fired/wood-fired-round-charcoal-tub-chimney-steps-garden--rN1cpXK8v3ScO0LptFGW7w-hYL1AAIAsJs-c1200x956.webp 1200w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-round-charcoal-tub-chimney-steps-garden-2--rH_NHORMDn185F1Euy2zyQ-hSv1AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-round-charcoal-tub-chimney-steps-garden-2--rH_NHORMDn185F1Euy2zyQ-hSv1AAIAsJs",
@@ -359,7 +984,24 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/wood-fired/wood-fired-round-charcoal-tub-chimney-steps-garden-2--rH_NHORMDn185F1Euy2zyQ-hSv1AAIAsJs.webp 1200w",
+      "sizes": "(max-width: 430px) 882px, (max-width: 600px) max(100vw, 703px), (max-width: 900px) 100vw, calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-round-charcoal-tub-chimney-steps-garden-2--rH_NHORMDn185F1Euy2zyQ-hSv1AAIAsJs-c1200x956.webp",
+     "srcset": "/img/wood-fired/wood-fired-round-charcoal-tub-chimney-steps-garden-2--rH_NHORMDn185F1Euy2zyQ-hSv1AAIAsJs-c1200x956.webp 1200w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-round-charcoal-tub-chimney-steps-patio--rP9rjnZZ7u9T_gdq2c2MMw-hXv1AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-round-charcoal-tub-chimney-steps-patio--rP9rjnZZ7u9T_gdq2c2MMw-hXv1AAIAsJs",
@@ -383,7 +1025,24 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/wood-fired/wood-fired-round-charcoal-tub-control-knobs--rJLbMuzrLYJvEit8ICIl0w-hb_1AAIAsJs.webp 1200w",
+      "sizes": "(max-width: 430px) 882px, (max-width: 600px) max(100vw, 703px), (max-width: 900px) 100vw, calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-round-charcoal-tub-control-knobs--rJLbMuzrLYJvEit8ICIl0w-hb_1AAIAsJs-c1200x956.webp",
+     "srcset": "/img/wood-fired/wood-fired-round-charcoal-tub-control-knobs--rJLbMuzrLYJvEit8ICIl0w-hb_1AAIAsJs-c1200x956.webp 1200w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-round-thermowood-tub-air-hydro-controls--rFWSL47.rtpdqDwRszOrIA-hcT1AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-round-thermowood-tub-air-hydro-controls--rFWSL47.rtpdqDwRszOrIA-hcT1AAIAsJs",
@@ -395,7 +1054,24 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/wood-fired-round-thermowood-tub-air-hydro-controls--rFWSL47.rtpdqDwRszOrIA-hcT1AAIAsJs-c936x1200.webp 936w",
+      "sizes": "917px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-round-thermowood-tub-air-hydro-controls--rFWSL47.rtpdqDwRszOrIA-hcT1AAIAsJs.webp",
+     "srcset": "/img/wood-fired/wood-fired-round-thermowood-tub-air-hydro-controls--rFWSL47.rtpdqDwRszOrIA-hcT1AAIAsJs.webp 1600w",
+     "sizes": "(max-width: 600px) 1250px, (max-width: 900px) max(100vw, 1164px), (max-width: 1279px) max(calc(100vw - 32px), 1163px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-round-tub-integrated-stove-bottle-holder--rOyVay5LMDvo23DR7IW75Q-hS31AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-round-tub-integrated-stove-bottle-holder--rOyVay5LMDvo23DR7IW75Q-hS31AAIAsJs",
@@ -407,7 +1083,24 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/wood-fired-round-tub-integrated-stove-bottle-holder--rOyVay5LMDvo23DR7IW75Q-hS31AAIAsJs-c936x1200.webp 936w",
+      "sizes": "917px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-round-tub-integrated-stove-bottle-holder--rOyVay5LMDvo23DR7IW75Q-hS31AAIAsJs.webp",
+     "srcset": "/img/wood-fired/wood-fired-round-tub-integrated-stove-bottle-holder--rOyVay5LMDvo23DR7IW75Q-hS31AAIAsJs.webp 1600w",
+     "sizes": "(max-width: 600px) 1250px, (max-width: 900px) max(100vw, 1164px), (max-width: 1279px) max(calc(100vw - 32px), 1163px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-round-tub-jets-starburst-overhead--rOWp5S9wVoyYAm0DzlCLlQ-hdL1AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-round-tub-jets-starburst-overhead--rOWp5S9wVoyYAm0DzlCLlQ-hdL1AAIAsJs",
@@ -419,7 +1112,24 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/wood-fired-round-tub-jets-starburst-overhead--rOWp5S9wVoyYAm0DzlCLlQ-hdL1AAIAsJs-c936x1200.webp 936w",
+      "sizes": "917px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-round-tub-jets-starburst-overhead--rOWp5S9wVoyYAm0DzlCLlQ-hdL1AAIAsJs.webp",
+     "srcset": "/img/wood-fired/wood-fired-round-tub-jets-starburst-overhead--rOWp5S9wVoyYAm0DzlCLlQ-hdL1AAIAsJs.webp 1600w",
+     "sizes": "(max-width: 600px) 1250px, (max-width: 900px) max(100vw, 1164px), (max-width: 1279px) max(calc(100vw - 32px), 1163px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-round-white-shell-jets-running-overhead--rC2xyNm6v4t_3Cxaxnqb7A-hVX1AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-round-white-shell-jets-running-overhead--rC2xyNm6v4t_3Cxaxnqb7A-hVX1AAIAsJs",
@@ -455,7 +1165,24 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/wood-fired-shell-control-buttons-and-filter-cover-close-up--rOEoQS828kQmGVlBwOk42g-hcb1AAIAsJs-c936x1200.webp 936w",
+      "sizes": "917px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-shell-control-buttons-and-filter-cover-close-up--rOEoQS828kQmGVlBwOk42g-hcb1AAIAsJs.webp",
+     "srcset": "/img/wood-fired/wood-fired-shell-control-buttons-and-filter-cover-close-up--rOEoQS828kQmGVlBwOk42g-hcb1AAIAsJs.webp 1600w",
+     "sizes": "(max-width: 600px) 1250px, (max-width: 900px) max(100vw, 1164px), (max-width: 1279px) max(calc(100vw - 32px), 1163px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-square-thermowood-tub-by-house-jets-running--rIRTz9biqTIUEeX9SQjoqg-he_1AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-square-thermowood-tub-by-house-jets-running--rIRTz9biqTIUEeX9SQjoqg-he_1AAIAsJs",
@@ -467,7 +1194,24 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/wood-fired/wood-fired-square-thermowood-tub-by-house-jets-running--rIRTz9biqTIUEeX9SQjoqg-he_1AAIAsJs.webp 1200w",
+      "sizes": "(max-width: 430px) 882px, (max-width: 600px) max(100vw, 703px), (max-width: 900px) 100vw, calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-square-thermowood-tub-by-house-jets-running--rIRTz9biqTIUEeX9SQjoqg-he_1AAIAsJs-c1200x956.webp",
+     "srcset": "/img/wood-fired/wood-fired-square-thermowood-tub-by-house-jets-running--rIRTz9biqTIUEeX9SQjoqg-he_1AAIAsJs-c1200x956.webp 1200w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-square-thermowood-tub-chimney-patio-lawn--rJg8Pr5JC_6BL8zYJJicqg-hf31AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-square-thermowood-tub-chimney-patio-lawn--rJg8Pr5JC_6BL8zYJJicqg-hf31AAIAsJs",
@@ -479,7 +1223,24 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/wood-fired-square-thermowood-tub-chimney-patio-lawn--rJg8Pr5JC_6BL8zYJJicqg-hf31AAIAsJs-c936x1200.webp 936w",
+      "sizes": "917px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-square-thermowood-tub-chimney-patio-lawn--rJg8Pr5JC_6BL8zYJJicqg-hf31AAIAsJs.webp",
+     "srcset": "/img/wood-fired/wood-fired-square-thermowood-tub-chimney-patio-lawn--rJg8Pr5JC_6BL8zYJJicqg-hf31AAIAsJs.webp 1600w",
+     "sizes": "(max-width: 600px) 1250px, (max-width: 900px) max(100vw, 1164px), (max-width: 1279px) max(calc(100vw - 32px), 1163px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-square-thermowood-tub-external-stove-chimney-patio--rD1vCw0wjUxB.s5rDkEVvw-hfr1AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-square-thermowood-tub-external-stove-chimney-patio--rD1vCw0wjUxB.s5rDkEVvw-hfr1AAIAsJs",
@@ -491,7 +1252,39 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "cta": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/wood-fired-square-thermowood-tub-external-stove-chimney-patio--rD1vCw0wjUxB.s5rDkEVvw-hfr1AAIAsJs-c1028x1200.webp 1028w",
+      "sizes": "640px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-square-thermowood-tub-external-stove-chimney-patio--rD1vCw0wjUxB.s5rDkEVvw-hfr1AAIAsJs.webp",
+     "srcset": "/img/wood-fired/wood-fired-square-thermowood-tub-external-stove-chimney-patio--rD1vCw0wjUxB.s5rDkEVvw-hfr1AAIAsJs.webp 1600w",
+     "sizes": "(max-width: 600px) 886px, (max-width: 900px) max(100vw, 868px), (max-width: 1279px) calc(100vw - 32px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/wood-fired-square-thermowood-tub-external-stove-chimney-patio--rD1vCw0wjUxB.s5rDkEVvw-hfr1AAIAsJs-c1028x1200.webp 1028w",
+      "sizes": "1007px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-square-thermowood-tub-external-stove-chimney-patio--rD1vCw0wjUxB.s5rDkEVvw-hfr1AAIAsJs.webp",
+     "srcset": "/img/wood-fired/wood-fired-square-thermowood-tub-external-stove-chimney-patio--rD1vCw0wjUxB.s5rDkEVvw-hfr1AAIAsJs.webp 1600w",
+     "sizes": "(max-width: 600px) 1250px, (max-width: 900px) max(100vw, 1164px), (max-width: 1279px) max(calc(100vw - 32px), 1163px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-square-tub-clear-water-tree-reflection--rG8JD0uCgicAJCtqg7ES5A-hYX1AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-square-tub-clear-water-tree-reflection--rG8JD0uCgicAJCtqg7ES5A-hYX1AAIAsJs",
@@ -539,7 +1332,24 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/wood-fired-square-tub-jets-running-wide-garden--rJ1c09j2FWZaa2pGr21KHg-hWn1AAIAsJs-c936x1200.webp 936w",
+      "sizes": "917px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-square-tub-jets-running-wide-garden--rJ1c09j2FWZaa2pGr21KHg-hWn1AAIAsJs.webp",
+     "srcset": "/img/wood-fired/wood-fired-square-tub-jets-running-wide-garden--rJ1c09j2FWZaa2pGr21KHg-hWn1AAIAsJs.webp 1600w",
+     "sizes": "(max-width: 600px) 1250px, (max-width: 900px) max(100vw, 1164px), (max-width: 1279px) max(calc(100vw - 32px), 1163px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-square-tub-rear-view-tall-chimney-patio--rBPphsw4aK4BhsWfyI4rCw-hcP1AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-square-tub-rear-view-tall-chimney-patio--rBPphsw4aK4BhsWfyI4rCw-hcP1AAIAsJs",
@@ -563,7 +1373,54 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "ah": {
+    "sources": [
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/wood-fired/wood-fired-square-tub-sited-beside-house-patio--rDg_dIZZmv1Il16_a7KRxw-hXj1AAIAsJs.webp 1200w",
+      "sizes": "(max-width: 430px) 644px, (max-width: 600px) max(100vw, 542px), (max-width: 900px) 100vw, calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-square-tub-sited-beside-house-patio--rDg_dIZZmv1Il16_a7KRxw-hXj1AAIAsJs-c1200x956.webp",
+     "srcset": "/img/wood-fired/wood-fired-square-tub-sited-beside-house-patio--rDg_dIZZmv1Il16_a7KRxw-hXj1AAIAsJs-c1200x956.webp 1200w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "cta": {
+    "sources": [
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/wood-fired/wood-fired-square-tub-sited-beside-house-patio--rDg_dIZZmv1Il16_a7KRxw-hXj1AAIAsJs.webp 1200w",
+      "sizes": "(max-width: 430px) 561px, (max-width: 600px) 100vw, (max-width: 900px) 100vw, calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-square-tub-sited-beside-house-patio--rDg_dIZZmv1Il16_a7KRxw-hXj1AAIAsJs-c1200x956.webp",
+     "srcset": "/img/wood-fired/wood-fired-square-tub-sited-beside-house-patio--rDg_dIZZmv1Il16_a7KRxw-hXj1AAIAsJs-c1200x956.webp 1200w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/wood-fired/wood-fired-square-tub-sited-beside-house-patio--rDg_dIZZmv1Il16_a7KRxw-hXj1AAIAsJs.webp 1200w",
+      "sizes": "(max-width: 430px) 882px, (max-width: 600px) max(100vw, 703px), (max-width: 900px) 100vw, calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-square-tub-sited-beside-house-patio--rDg_dIZZmv1Il16_a7KRxw-hXj1AAIAsJs-c1200x956.webp",
+     "srcset": "/img/wood-fired/wood-fired-square-tub-sited-beside-house-patio--rDg_dIZZmv1Il16_a7KRxw-hXj1AAIAsJs-c1200x956.webp 1200w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-three-tubs-side-by-side-round-tub-steps--rEYGDiE4H99bb2Lmtdn4cg-hY_1AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-three-tubs-side-by-side-round-tub-steps--rEYGDiE4H99bb2Lmtdn4cg-hY_1AAIAsJs",
@@ -575,7 +1432,24 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 1279px)",
+      "srcset": "/img/wood-fired/wood-fired-three-tubs-side-by-side-round-tub-steps--rEYGDiE4H99bb2Lmtdn4cg-hY_1AAIAsJs.webp 1200w",
+      "sizes": "(max-width: 430px) 882px, (max-width: 600px) max(100vw, 703px), (max-width: 900px) 100vw, calc(100vw - 32px)"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-three-tubs-side-by-side-round-tub-steps--rEYGDiE4H99bb2Lmtdn4cg-hY_1AAIAsJs-c1200x956.webp",
+     "srcset": "/img/wood-fired/wood-fired-three-tubs-side-by-side-round-tub-steps--rEYGDiE4H99bb2Lmtdn4cg-hY_1AAIAsJs-c1200x956.webp 1200w",
+     "sizes": "calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-tubs-lined-up-paved-yard--rDqz78dGzRmZSbEmnEKQIA-hWf1AAIAsJs.webp": {
   "p": "/img/wood-fired/wood-fired-tubs-lined-up-paved-yard--rDqz78dGzRmZSbEmnEKQIA-hWf1AAIAsJs",
@@ -587,6 +1461,53 @@
    560,
    720,
    960
-  ]
+  ],
+  "bg": {
+   "ah": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/wood-fired-tubs-lined-up-paved-yard--rDqz78dGzRmZSbEmnEKQIA-hWf1AAIAsJs-c1028x1200.webp 1028w",
+      "sizes": "736px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-tubs-lined-up-paved-yard--rDqz78dGzRmZSbEmnEKQIA-hWf1AAIAsJs.webp",
+     "srcset": "/img/wood-fired/wood-fired-tubs-lined-up-paved-yard--rDqz78dGzRmZSbEmnEKQIA-hWf1AAIAsJs.webp 1600w",
+     "sizes": "(max-width: 600px) 963px, (max-width: 900px) max(100vw, 892px), (max-width: 1279px) calc(100vw - 32px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "cta": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/wood-fired-tubs-lined-up-paved-yard--rDqz78dGzRmZSbEmnEKQIA-hWf1AAIAsJs-c1028x1200.webp 1028w",
+      "sizes": "640px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-tubs-lined-up-paved-yard--rDqz78dGzRmZSbEmnEKQIA-hWf1AAIAsJs.webp",
+     "srcset": "/img/wood-fired/wood-fired-tubs-lined-up-paved-yard--rDqz78dGzRmZSbEmnEKQIA-hWf1AAIAsJs.webp 1600w",
+     "sizes": "(max-width: 600px) 886px, (max-width: 900px) max(100vw, 868px), (max-width: 1279px) calc(100vw - 32px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   },
+   "hero": {
+    "sources": [
+     {
+      "media": "(max-width: 430px)",
+      "srcset": "/img/wood-fired/wood-fired-tubs-lined-up-paved-yard--rDqz78dGzRmZSbEmnEKQIA-hWf1AAIAsJs-c1028x1200.webp 1028w",
+      "sizes": "1007px"
+     }
+    ],
+    "img": {
+     "src": "/img/wood-fired/wood-fired-tubs-lined-up-paved-yard--rDqz78dGzRmZSbEmnEKQIA-hWf1AAIAsJs.webp",
+     "srcset": "/img/wood-fired/wood-fired-tubs-lined-up-paved-yard--rDqz78dGzRmZSbEmnEKQIA-hWf1AAIAsJs.webp 1600w",
+     "sizes": "(max-width: 600px) 1250px, (max-width: 900px) max(100vw, 1164px), (max-width: 1279px) max(calc(100vw - 32px), 1163px), calc(100vw - 32px)"
+    },
+    "ref": "original"
+   }
+  }
  }
 }

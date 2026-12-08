@@ -11,7 +11,7 @@
  * and every hero carries the site's call-to-action line under the buttons.
  */
 import { business, ctaLine } from '../data/site';
-import { sameOrigin } from '../lib/media';
+import { rbg } from '../lib/media';
 interface Slide { src: string; alt: string; pos?: string }
 interface Crumb { name: string; href?: string }
 interface Props {
@@ -27,17 +27,32 @@ const { h1, lead, slides, trust = [], crumbs = [] } = Astro.props;
 <section class:list={['hero section-hero on-dark', crumbs.length > 0 && 'hero--inner']} data-section="hero">
   <div class="hero__slab slab" data-hero-watch>
     <div class="hero__bg" data-hero-slides>
-      {slides.map((s, i) => (
-        <img
-          src={i === 0 ? sameOrigin(s.src) : undefined}
-          data-src={i === 0 ? undefined : sameOrigin(s.src)}
-          alt={i === 0 ? s.alt : ''}
-          class:list={['hero__slide', { 'is-active': i === 0 }]}
-          width="1239" height="654" decoding="async"
-          fetchpriority={i === 0 ? 'high' : 'low'}
-          style={`object-position: ${s.pos ?? 'center'}`}
-        />
-      ))}
+      {slides.map((s, i) => {
+        // Slide 1 loads from the HTML (it is the LCP image). Slides 2+ are deferred: their sources carry
+        // media="not all" (so nothing is fetched) and the real query in data-media until the script loads them.
+        const b = rbg(s.src, 'hero');
+        const later = i > 0;
+        return (
+          <picture class="bgpic">
+            {b.sources.map((so) => (
+              <source media={later ? 'not all' : so.media} data-media={later ? so.media : undefined} srcset={so.srcset} sizes={so.sizes} />
+            ))}
+            <img
+              src={later ? undefined : b.src}
+              srcset={later ? undefined : b.srcset}
+              sizes={b.sizes}
+              data-src={later ? b.src : undefined}
+              data-srcset={later ? b.srcset : undefined}
+              data-bg-pending={b.pending}
+              alt={i === 0 ? s.alt : ''}
+              class:list={['hero__slide', { 'is-active': i === 0 }]}
+              width="1239" height="654" decoding="async"
+              fetchpriority={i === 0 ? 'high' : 'low'}
+              style={`object-position: ${s.pos ?? 'center'}`}
+            />
+          </picture>
+        );
+      })}
     </div>
     <div class="hero__inner container">
       <div class="hero__copy">
@@ -84,7 +99,8 @@ const { h1, lead, slides, trust = [], crumbs = [] } = Astro.props;
   // carry data-src and load one after another once the page has loaded, so they
   // never compete with the first slide; a slide is only faded in once it has
   // decoded, so a slow connection holds the current slide instead of fading to
-  // a blank or half-drawn one. Order, timing and the fade are unchanged.
+  // a blank or half-drawn one. Order, timing and the fade are unchanged. Each slide is a <picture> whose
+  // sources pick a crop for the screen's width band (see rbg in src/lib/media.ts).
   const wrap = document.querySelector<HTMLElement>('[data-hero-slides]');
   const slides = wrap ? Array.from(wrap.querySelectorAll<HTMLImageElement>('.hero__slide')) : [];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -96,6 +112,9 @@ const { h1, lead, slides, trust = [], crumbs = [] } = Astro.props;
       const done = () => { ready.add(img); loadFrom(k + 1); };
       img.addEventListener('load', () => { img.decode().catch(() => {}).then(done); }, { once: true });
       img.addEventListener('error', () => loadFrom(k + 1), { once: true });
+      // Its band's crop is chosen like slide 1's: switch the sources on, then the srcset, then load.
+      img.parentElement?.querySelectorAll<HTMLSourceElement>('source[data-media]').forEach((so) => { so.media = so.dataset.media ?? ''; });
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
       img.src = img.dataset.src ?? '';
     };
     const start = () => ('requestIdleCallback' in window ? window.requestIdleCallback(() => loadFrom(1), { timeout: 1500 }) : window.setTimeout(() => loadFrom(1), 200));
