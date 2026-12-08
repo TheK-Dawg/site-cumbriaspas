@@ -213,3 +213,21 @@ made to read what they already produce.
   `scripts/guard-supplier.mjs` (`npm run build` fails on any built file naming it or referencing a withdrawn photo) and
   `scripts/qa.mjs` (visible text + raw HTML). The drip source rows (kv-control-tower D1 `articles`) were corrected to the
   same text so the worker cannot re-commit the old wording.
+
+## Outdoor kitchen pod media and chemicals notice (8 Dec 2026, Vince)
+
+- Vince confirmed David works with the outdoor kitchen pod maker and approved the 7 Dec 16:52 album (9 brochure pages) and
+  both promo clips for the home page and /gallery/ only. This supersedes the earlier rights hold for those 11 assets
+  ONLY. The other 10 assets of that batch (Workspace, payment, credentials, correction screenshots) stay private. It does
+  not restore the withdrawn manufacturer association, and it does not commission an outdoor kitchen page, shop or
+  article programme.
+- Public files are price-free crops of brochure pages 01, 02, 04, 05 and 06. Pages 03, 07, 08 and 09 are excluded
+  (thumbnails too small, prices next to the images, or no photo at all). The raw pages stay in the private archive. Both
+  MP4s are published byte-for-byte unchanged.
+- R2: `site-images/cumbriaspas/outdoor-kitchens/` holds the crops plus `web/` WebPs, and `video/` holds the clips.
+  Per-asset provenance is in `media/OUTDOOR-KITCHENS-MEDIA.json`.
+- The media sits in `src/data/outdoor-kitchens.json`, never in media.json, so no hot-tub or sauna picker and no shared
+  gallery can use it. It is always labelled as the maker's media, never as Cumbria Spas installs.
+- `src/components/OutdoorKitchens.astro` gives click-to-play facades. There is no `<video>` element and no video
+  request until the visitor presses play. Posters are lazy same-origin WebPs.
+- /chemicals/ shows "List coming soon." above the existing enquiry link. There is still no shop or checkout.

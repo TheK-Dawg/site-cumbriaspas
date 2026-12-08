@@ -1,0 +1,310 @@
+{
+ "approved": "2026-12-08 (Vince, superseding the 8 Dec rights hold for these 11 assets only)",
+ "scope": "7 Dec 16:52 album (9 brochure pages) + 2 standalone promo MP4s from David; the other 10 assets of the 7-8 Dec batch stay withheld (private).",
+ "bucket": "site-images",
+ "publicBase": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/",
+ "prefix": "cumbriaspas/outdoor-kitchens/",
+ "pickerNote": "No article category maps to outdoor-kitchens/ today: the drip worker routes by slugify(category) and only \"Saunas\" matches a folder; there is no outdoor-kitchen category or article program. The 5 stills are clean (no text, prices, logos) and ready if one is ever commissioned. Videos and posters are not stills for pickers. None of these are in media.json (hubs, pool or shared gallery).",
+ "counts": {
+  "sourceAssets": 11,
+  "photosPublished": 5,
+  "brochurePagesExcluded": 4,
+  "videosPublished": 2,
+  "r2ObjectsCreated": 12,
+  "duplicateBytes": 0
+ },
+ "items": [
+  {
+   "messageId": "rDZqEfZDw.4xFOuphqqVcQ-hd71AAIAsJs",
+   "receivedAt": "2026-12-07T16:52:24.000Z",
+   "kind": "video",
+   "albumEnvelope": null,
+   "sourceBytes": 1532839,
+   "sourceSha256": "6c65b13e91e9cce3d2c5f1f6d8ed60e68fbf68239388af53b8d38863fc6edfef",
+   "refetchedSha256Match": true,
+   "sourceOriginalPublished": false,
+   "use": "video, original bytes unchanged",
+   "detail": "8 s 1024x576 H.264 Baseline+AAC, faststart; canopy-opening animation; no text, logo, price or excluded supplier in frames",
+   "public": [
+    {
+     "key": "cumbriaspas/outdoor-kitchens/video/outdoor-kitchen-pod-canopy-opening-8s.mp4",
+     "sha256": "6c65b13e91e9cce3d2c5f1f6d8ed60e68fbf68239388af53b8d38863fc6edfef",
+     "bytes": 1532839
+    }
+   ],
+   "onSite": [
+    "/",
+    "/gallery/"
+   ],
+   "pickerEligible": false
+  },
+  {
+   "messageId": "rAj2lNLQjbyUmkoKCeN2zg-hf_1AAIAsJs",
+   "receivedAt": "2026-12-07T16:52:24.000Z",
+   "kind": "image",
+   "albumEnvelope": "rL3WgiKKFDwum4F4uoRYxg-hRj1AAIAsJs",
+   "sourceBytes": 174307,
+   "sourceSha256": "99664a33cb08acc63a0dc18755627703bafb0ed2d2862597b63016dbf8df4587",
+   "refetchedSha256Match": true,
+   "sourceOriginalPublished": false,
+   "brochurePage": "01 (cover)",
+   "use": "price-free crop",
+   "cropBox": [
+    0,
+    322,
+    1080,
+    700
+   ],
+   "public": [
+    {
+     "key": "cumbriaspas/outdoor-kitchens/outdoor-kitchen-pod-lit-canopy-garden-dusk.jpg",
+     "sha256": "082b80e17868544facbb139ebfad9a5753e27cf2e3077c41ec708c754b14e5e3",
+     "bytes": 100712
+    },
+    {
+     "key": "cumbriaspas/outdoor-kitchens/web/outdoor-kitchen-pod-lit-canopy-garden-dusk.webp",
+     "sha256": "a71880e4d727e3a96a791663ac3dc2f82ca682de91fb190c61ed76e4f89e5a51",
+     "bytes": 48278
+    }
+   ],
+   "onSite": [
+    "/",
+    "/gallery/"
+   ],
+   "pickerEligible": true,
+   "pickerMappedToday": false
+  },
+  {
+   "messageId": "rCoN_YanAEgTBO66CgMjbA-hU31AAIAsJs",
+   "receivedAt": "2026-12-07T16:52:24.000Z",
+   "kind": "image",
+   "albumEnvelope": "rL3WgiKKFDwum4F4uoRYxg-hRj1AAIAsJs",
+   "sourceBytes": 192996,
+   "sourceSha256": "2964765208b89acb92e97f4e09833274143ccd09612dcb1e2fec20fc843da2c3",
+   "refetchedSha256Match": true,
+   "sourceOriginalPublished": false,
+   "brochurePage": "02",
+   "use": "price-free crop",
+   "cropBox": [
+    88,
+    364,
+    992,
+    790
+   ],
+   "public": [
+    {
+     "key": "cumbriaspas/outdoor-kitchens/outdoor-kitchen-pod-family-cooking-poolside-day.jpg",
+     "sha256": "dde9f682a0275f64ba40d254945f3fddf28adaca85d3ed3d5567eb76a1fbe4fe",
+     "bytes": 118801
+    },
+    {
+     "key": "cumbriaspas/outdoor-kitchens/web/outdoor-kitchen-pod-family-cooking-poolside-day.webp",
+     "sha256": "324f2293d08aae6706856b6ae1fe4607dad64b5959f7b6312d849cd19475a097",
+     "bytes": 60632
+    }
+   ],
+   "onSite": [
+    "/",
+    "/gallery/"
+   ],
+   "pickerEligible": true,
+   "pickerMappedToday": false
+  },
+  {
+   "messageId": "rCOCENpPtG5uTQAcWl0fuQ-hSH1AAIAsJs",
+   "receivedAt": "2026-12-07T16:52:24.000Z",
+   "kind": "video",
+   "albumEnvelope": null,
+   "sourceBytes": 6133772,
+   "sourceSha256": "2a479c40eea83e87fc21933e79ebfff97d692eb6181f6e00cf0470cf41cc3830",
+   "refetchedSha256Match": true,
+   "sourceOriginalPublished": false,
+   "use": "video, original bytes unchanged",
+   "detail": "35.6 s 576x1024 H.264 Baseline+AAC, faststart; crane install in a garden; maker logo on presenter shirt, \"Installing the BBQ pod\" overlay, maker logo end card; no price, no plates/house numbers, no excluded supplier; audio (music/voice) not transcribed",
+   "public": [
+    {
+     "key": "cumbriaspas/outdoor-kitchens/video/outdoor-kitchen-pod-crane-install-35s.mp4",
+     "sha256": "2a479c40eea83e87fc21933e79ebfff97d692eb6181f6e00cf0470cf41cc3830",
+     "bytes": 6133772
+    }
+   ],
+   "onSite": [
+    "/",
+    "/gallery/"
+   ],
+   "pickerEligible": false
+  },
+  {
+   "messageId": "rCGTYMZ4D4NTFnrNiX6FVA-hTb1AAIAsJs",
+   "receivedAt": "2026-12-07T16:52:25.000Z",
+   "kind": "image",
+   "albumEnvelope": "rL3WgiKKFDwum4F4uoRYxg-hRj1AAIAsJs",
+   "sourceBytes": 152580,
+   "sourceSha256": "c1efe608110dc45c9567340896e9c0bddff7698831316f7ae04164e9cab3eb14",
+   "refetchedSha256Match": true,
+   "sourceOriginalPublished": false,
+   "brochurePage": "04",
+   "use": "price-free crop",
+   "cropBox": [
+    88,
+    149,
+    992,
+    614
+   ],
+   "public": [
+    {
+     "key": "cumbriaspas/outdoor-kitchens/outdoor-kitchen-pod-compact-roof-terrace-evening.jpg",
+     "sha256": "9c2fc9bad7178b0985516fe5f6a3cf0bee07792efd8c26e45e068930b705a2e4",
+     "bytes": 101960
+    },
+    {
+     "key": "cumbriaspas/outdoor-kitchens/web/outdoor-kitchen-pod-compact-roof-terrace-evening.webp",
+     "sha256": "1ad370502007bd41fb75919608b832535bb373c92e825e3035d0d315709927fb",
+     "bytes": 44178
+    }
+   ],
+   "onSite": [
+    "/",
+    "/gallery/"
+   ],
+   "pickerEligible": true,
+   "pickerMappedToday": false
+  },
+  {
+   "messageId": "rLVZq6FO8jDdDjibQXBVfg-haX1AAIAsJs",
+   "receivedAt": "2026-12-07T16:52:25.000Z",
+   "kind": "image",
+   "albumEnvelope": "rL3WgiKKFDwum4F4uoRYxg-hRj1AAIAsJs",
+   "sourceBytes": 143920,
+   "sourceSha256": "86ac06bc926398cbace29f63d3321f1c3fdd4937a778ad6582804de2388a7d42",
+   "refetchedSha256Match": true,
+   "sourceOriginalPublished": false,
+   "brochurePage": "05",
+   "use": "price-free crop",
+   "cropBox": [
+    88,
+    149,
+    992,
+    614
+   ],
+   "public": [
+    {
+     "key": "cumbriaspas/outdoor-kitchens/outdoor-kitchen-pod-classic-canopy-open-town-garden-dusk.jpg",
+     "sha256": "baba951d07fdf892741ba7c92b7dc1d738bbe2c1592b0f387e440e9c8950ff93",
+     "bytes": 91451
+    },
+    {
+     "key": "cumbriaspas/outdoor-kitchens/web/outdoor-kitchen-pod-classic-canopy-open-town-garden-dusk.webp",
+     "sha256": "9f5b26a45c60a1a61546a954daf5c15f217ed90b5d4461bf07b0b9a1246b47f0",
+     "bytes": 38160
+    }
+   ],
+   "onSite": [
+    "/",
+    "/gallery/"
+   ],
+   "pickerEligible": true,
+   "pickerMappedToday": false
+  },
+  {
+   "messageId": "rBjF6xWyvsrzB7mxehfwNw-hen1AAIAsJs",
+   "receivedAt": "2026-12-07T16:52:25.000Z",
+   "kind": "image",
+   "albumEnvelope": "rL3WgiKKFDwum4F4uoRYxg-hRj1AAIAsJs",
+   "sourceBytes": 138343,
+   "sourceSha256": "b1a3b440ed5f8f6e54e4fab5b4ca2ae3d3e1d05e06726faebc42cc7c52ae5e81",
+   "refetchedSha256Match": true,
+   "sourceOriginalPublished": false,
+   "brochurePage": "03",
+   "use": "excluded",
+   "reason": "range comparison page: only three 253x203 thumbnails, each directly above a price; the same three pods are covered at full size by pages 04-06",
+   "public": [],
+   "onSite": [],
+   "pickerEligible": false
+  },
+  {
+   "messageId": "rFurxLPKkdrIU6MrC7AM2A-hcz1AAIAsJs",
+   "receivedAt": "2026-12-07T16:52:25.000Z",
+   "kind": "image",
+   "albumEnvelope": "rL3WgiKKFDwum4F4uoRYxg-hRj1AAIAsJs",
+   "sourceBytes": 123928,
+   "sourceSha256": "dd754e52db72efcced050bb71ef4e493c2cc43c87540a5c03959965f7d7a9ceb",
+   "refetchedSha256Match": true,
+   "sourceOriginalPublished": false,
+   "brochurePage": "07",
+   "use": "excluded",
+   "reason": "details page: four 219x219 detail thumbnails (controls, tap, drawer, kamado), too small for a useful public photo; no price on page but guarantee table",
+   "public": [],
+   "onSite": [],
+   "pickerEligible": false
+  },
+  {
+   "messageId": "rDYQcrl7V11Ia1c1qbjvww-hdn1AAIAsJs",
+   "receivedAt": "2026-12-07T16:52:25.000Z",
+   "kind": "image",
+   "albumEnvelope": "rL3WgiKKFDwum4F4uoRYxg-hRj1AAIAsJs",
+   "sourceBytes": 178975,
+   "sourceSha256": "b330c8f8cb78311d4de781ff1141b985fb7955a32775d1be551cca327fe00f8b",
+   "refetchedSha256Match": true,
+   "sourceOriginalPublished": false,
+   "brochurePage": "06",
+   "use": "price-free crop",
+   "cropBox": [
+    88,
+    149,
+    992,
+    614
+   ],
+   "public": [
+    {
+     "key": "cumbriaspas/outdoor-kitchens/outdoor-kitchen-pod-grande-poolside-terrace-night.jpg",
+     "sha256": "b5396d28be0f3093c166e8b6ef48dec52644227984acf41c4e11a779b5991ee3",
+     "bytes": 128357
+    },
+    {
+     "key": "cumbriaspas/outdoor-kitchens/web/outdoor-kitchen-pod-grande-poolside-terrace-night.webp",
+     "sha256": "d99016da07fa646980a3f5bcafd73e7f66db7622ed8f1ec0ef7421077f9e4691",
+     "bytes": 67562
+    }
+   ],
+   "onSite": [
+    "/",
+    "/gallery/"
+   ],
+   "pickerEligible": true,
+   "pickerMappedToday": false
+  },
+  {
+   "messageId": "rIur1NC4XysbV9BTd26y6A-hf71AAIAsJs",
+   "receivedAt": "2026-12-07T16:52:26.000Z",
+   "kind": "image",
+   "albumEnvelope": "rL3WgiKKFDwum4F4uoRYxg-hRj1AAIAsJs",
+   "sourceBytes": 120754,
+   "sourceSha256": "8b7206004e716ccac902106ba91cac0583a80b46b343c05c4990636aae03fb86",
+   "refetchedSha256Match": true,
+   "sourceOriginalPublished": false,
+   "brochurePage": "08",
+   "use": "excluded",
+   "reason": "two-ways-to-build page: text and price tables only, no photograph",
+   "public": [],
+   "onSite": [],
+   "pickerEligible": false
+  },
+  {
+   "messageId": "rK2Z0t2fgVr705cLjySEXA-hZz1AAIAsJs",
+   "receivedAt": "2026-12-07T16:52:26.000Z",
+   "kind": "image",
+   "albumEnvelope": "rL3WgiKKFDwum4F4uoRYxg-hRj1AAIAsJs",
+   "sourceBytes": 155619,
+   "sourceSha256": "60aea969665e32536ef57c5e82d3f95dfd3d63eee6386f68d8b608f622615691",
+   "refetchedSha256Match": true,
+   "sourceOriginalPublished": false,
+   "brochurePage": "09",
+   "use": "excluded",
+   "reason": "delivery page: one 321x321 photo and one 245x163 photo only (too small), page carries a delivery charge and the maker's address/phone",
+   "public": [],
+   "onSite": [],
+   "pickerEligible": false
+  }
+ ]
+}

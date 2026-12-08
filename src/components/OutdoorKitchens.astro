@@ -1,0 +1,122 @@
+---
+/**
+ * OUTDOOR KITCHEN PODS (Vince, 8 Dec 2026). Home page and /gallery/ only. Photos and two short clips from the pod
+ * maker David works with, labelled as the maker's media, never as Cumbria Spas installs. No prices, no product page,
+ * no shop: the only action is the quote form.
+ *
+ * Videos are click-to-play facades: a link to the MP4 with a lazy WebP poster. No <video> element (and so no video
+ * bytes, not even metadata) exists until the visitor presses play; then a native <video controls> replaces the link and
+ * starts. Without JavaScript the link opens the MP4 itself. Photos open the shared Lightbox within this section only.
+ */
+import data from '../data/outdoor-kitchens.json';
+import { rimg, type Box } from '../lib/media';
+interface Props { id?: string }
+const { id = 'outdoor-kitchens' } = Astro.props;
+const [land, port] = data.videos;
+// Tile boxes: desktop five across inside the 1280px container; phones two across, the first tile full width.
+const BOX_FIRST: Box[] = [['(max-width: 900px)', 'calc(100vw - 40px)', 0.6667], [null, 'min(19vw, 240px)', 0.6667]];
+const BOX_TILE: Box[] = [['(max-width: 900px)', 'calc(50vw - 25px)', 0.6667], [null, 'min(19vw, 240px)', 0.6667]];
+const posterSet = (v: (typeof data.videos)[number]) => v.posterWidths.map((w) => `${v.poster}-${w}.webp ${w}w`).join(', ');
+---
+<section class="ok on-light" id={id} data-section={id} aria-labelledby={`${id}-h`}>
+  <div class="container">
+    <div class="sh" data-motion="reveal">
+      <div><h2 class="sh__h2" id={`${id}-h`}>Outdoor kitchen pods</h2></div>
+      <p class="sh__lead">Cumbria Spas works with an outdoor kitchen pod maker. These photos and short videos are the maker's own, not Cumbria Spas installs. Play a video, or tap a photo to see it larger.</p>
+    </div>
+
+    <div class="ok__vids">
+      {[land, port].map((v, i) => (
+        <figure class:list={['ok__vid', i === 0 ? 'ok__vid--land' : 'ok__vid--port']}>
+          <div class="ok__frame" style={`aspect-ratio: ${v.w} / ${v.h}`}>
+            <a class="ok__play" href={v.src} data-video data-w={v.w} data-h={v.h} aria-label={`Play video: ${v.title} (${v.meta})`}>
+              <img
+                src={`${v.poster}-${v.posterWidths[v.posterWidths.length - 1]}.webp`}
+                srcset={posterSet(v)}
+                sizes={i === 0 ? '(max-width: 900px) calc(100vw - 40px), min(70vw, 900px)' : '(max-width: 900px) min(calc(100vw - 40px), 280px), min(22vw, 290px)'}
+                alt="" width={v.w} height={v.h} loading="lazy" decoding="async"
+              />
+              <span class="ok__btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+              </span>
+            </a>
+          </div>
+          <figcaption class="ok__cap"><strong>{v.title}</strong> <span>{v.meta}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <ul class="ok__grid" data-gallery aria-label="Outdoor kitchen pod photos">
+      {data.photos.map((p, i) => (
+        <li>
+          <button type="button" class="ok__item" data-lightbox aria-label={`Open larger: ${p.alt}`}>
+            <img {...rimg(p.src, i === 0 ? BOX_FIRST : BOX_TILE)} data-full={p.full} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    <div class="ok__foot" data-motion="reveal">
+      <a href="#quote" class="btn btn-primary" data-cta={`${id}-quote`}>Ask About Outdoor Kitchen Pods</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ok { background: var(--page); padding: 0 0 var(--pad-med); }
+  .ok__vids { display: grid; grid-template-columns: minmax(0, 3.16fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 16px; }
+  .ok__vid { margin: 0; }
+  .ok__frame { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--teal-ink); box-shadow: var(--shadow-card); }
+  .ok__play { position: absolute; inset: 0; display: block; cursor: pointer; }
+  .ok__play img, .ok__frame :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ok__frame :global(video) { object-fit: contain; background: #000; }
+  .ok__btn {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 72px; height: 72px; border-radius: 999px; display: grid; place-items: center;
+    background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+    transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
+  }
+  .ok__btn svg { margin-left: 4px; }
+  .ok__play:hover .ok__btn, .ok__play:focus-visible .ok__btn { transform: translate(-50%, -50%) scale(1.08); background: var(--accent-hover); }
+  .ok__play:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; border-radius: var(--radius-lg); }
+  .ok__cap { margin-top: 10px; font-size: var(--text-sm); color: var(--muted-light); line-height: 1.45; }
+  .ok__cap strong { color: var(--teal-deep); font-weight: 800; }
+  .ok__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .ok__item { display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; border: 0; overflow: hidden; border-radius: var(--radius); background: var(--tint); cursor: zoom-in; }
+  .ok__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
+  .ok__item:hover img { transform: scale(1.05); }
+  .ok__foot { display: flex; justify-content: center; margin-top: 32px; }
+  @media (max-width: 900px) {
+    .ok__vids { grid-template-columns: 1fr; gap: 24px; }
+    .ok__vid--port { width: 100%; max-width: 280px; justify-self: center; }
+    .ok__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .ok__grid li:first-child { grid-column: span 2; }
+    .ok__btn { width: 64px; height: 64px; }
+    .ok__foot .btn { width: 100%; }
+  }
+</style>
+
+<script>
+  // Click-to-play: swap the poster link for a native player only when asked. One clip plays at a time.
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-video]')) {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const v = document.createElement('video');
+      v.controls = true;
+      v.playsInline = true;
+      v.preload = 'auto';
+      v.width = Number(a.dataset.w);
+      v.height = Number(a.dataset.h);
+      const poster = a.querySelector('img');
+      if (poster?.currentSrc) v.poster = poster.currentSrc;
+      v.setAttribute('aria-label', (a.getAttribute('aria-label') ?? '').replace(/^Play video: /, 'Video: '));
+      v.src = a.href;
+      v.addEventListener('play', () => {
+        for (const other of document.querySelectorAll('video')) if (other !== v) other.pause();
+      });
+      a.replaceWith(v);
+      v.focus();
+      v.play().catch(() => {});
+    });
+  }
+</script>

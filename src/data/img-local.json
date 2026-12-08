@@ -475,6 +475,62 @@
    }
   }
  },
+ "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/web/outdoor-kitchen-pod-classic-canopy-open-town-garden-dusk.webp": {
+  "p": "/img/outdoor-kitchens/outdoor-kitchen-pod-classic-canopy-open-town-garden-dusk",
+  "w": 904,
+  "h": 465,
+  "v": [
+   240,
+   400,
+   560,
+   720
+  ]
+ },
+ "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/web/outdoor-kitchen-pod-compact-roof-terrace-evening.webp": {
+  "p": "/img/outdoor-kitchens/outdoor-kitchen-pod-compact-roof-terrace-evening",
+  "w": 904,
+  "h": 465,
+  "v": [
+   240,
+   400,
+   560,
+   720
+  ]
+ },
+ "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/web/outdoor-kitchen-pod-family-cooking-poolside-day.webp": {
+  "p": "/img/outdoor-kitchens/outdoor-kitchen-pod-family-cooking-poolside-day",
+  "w": 904,
+  "h": 426,
+  "v": [
+   240,
+   400,
+   560,
+   720
+  ]
+ },
+ "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/web/outdoor-kitchen-pod-grande-poolside-terrace-night.webp": {
+  "p": "/img/outdoor-kitchens/outdoor-kitchen-pod-grande-poolside-terrace-night",
+  "w": 904,
+  "h": 465,
+  "v": [
+   240,
+   400,
+   560,
+   720
+  ]
+ },
+ "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/web/outdoor-kitchen-pod-lit-canopy-garden-dusk.webp": {
+  "p": "/img/outdoor-kitchens/outdoor-kitchen-pod-lit-canopy-garden-dusk",
+  "w": 1080,
+  "h": 378,
+  "v": [
+   240,
+   400,
+   560,
+   720,
+   960
+  ]
+ },
  "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/web/live-site-barrel-sauna-on-decking.webp": {
   "p": "/img/saunas/live-site-barrel-sauna-on-decking",
   "w": 1200,

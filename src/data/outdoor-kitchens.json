@@ -1,0 +1,28 @@
+{
+  "_note": "Outdoor kitchen pod media (Vince, 8 Dec 2026): David works with this pod maker and Vince approved its 7 Dec album and two promo clips for the home page and /gallery/ ONLY. These are the maker's images, never Cumbria Spas installs. Photos are price-free crops of the brochure pages (the pages themselves, with prices, stay in the private archive). Kept out of media.json on purpose so no hot-tub/sauna picker or the shared gallery ever draws on them. Provenance: media/OUTDOOR-KITCHENS-MEDIA.json.",
+  "photos": [
+    { "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/web/outdoor-kitchen-pod-grande-poolside-terrace-night.webp", "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/outdoor-kitchen-pod-grande-poolside-terrace-night.jpg", "alt": "Large outdoor kitchen pod by a pool at night, people cooking and eating under the lit canopy", "w": 904, "h": 465 },
+    { "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/web/outdoor-kitchen-pod-family-cooking-poolside-day.webp", "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/outdoor-kitchen-pod-family-cooking-poolside-day.jpg", "alt": "Outdoor kitchen pod by a pool in the daytime, a family cooking and eating at a high table", "w": 904, "h": 426 },
+    { "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/web/outdoor-kitchen-pod-classic-canopy-open-town-garden-dusk.webp", "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/outdoor-kitchen-pod-classic-canopy-open-town-garden-dusk.jpg", "alt": "Outdoor kitchen pod with its lit canopy open in a town garden at dusk, beside a dining table", "w": 904, "h": 465 },
+    { "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/web/outdoor-kitchen-pod-compact-roof-terrace-evening.webp", "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/outdoor-kitchen-pod-compact-roof-terrace-evening.jpg", "alt": "Compact outdoor kitchen pod on a city roof terrace in the evening, with a grill, sink and drinks fridge", "w": 904, "h": 465 },
+    { "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/web/outdoor-kitchen-pod-lit-canopy-garden-dusk.webp", "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/outdoor-kitchen-pod-lit-canopy-garden-dusk.jpg", "alt": "Outdoor kitchen pod with a lit canopy, gas grill, sink and glass-door fridge in a garden at dusk", "w": 1080, "h": 378 }
+  ],
+  "videos": [
+    {
+      "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/video/outdoor-kitchen-pod-canopy-opening-8s.mp4",
+      "title": "A pod's canopy opening",
+      "meta": "8 seconds, from the pod maker",
+      "w": 1024, "h": 576,
+      "poster": "/img/outdoor-kitchens/posters/outdoor-kitchen-pod-canopy-opening-poster",
+      "posterWidths": [400, 640, 1024]
+    },
+    {
+      "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/outdoor-kitchens/video/outdoor-kitchen-pod-crane-install-35s.mp4",
+      "title": "A pod lifted into a garden by crane",
+      "meta": "35 seconds, with sound, from the pod maker",
+      "w": 576, "h": 1024,
+      "poster": "/img/outdoor-kitchens/posters/outdoor-kitchen-pod-crane-install-poster",
+      "posterWidths": [360, 576]
+    }
+  ]
+}
