@@ -9,7 +9,7 @@ takeaways:
   - "From cold, a wood-fired hot tub reaches around 38°C in about 2 to 4 hours. An electric tub takes 14 to 16 hours."
   - "The stove does the heating, so a standard 13-amp socket runs only the jets and the LED lights."
   - "A vent on the stove and a digital thermometer on the outside let you hold the water at the temperature you want."
-  - "Buyers choose the tub shape and size, liner colour, stove type, wood type and where the jets go."
+  - "Before you buy, you get photos and videos of the actual tub on WhatsApp, or you can try one at the showroom."
   - "You can try a tub at Cumbria Spas' showroom before you buy. Contact for prices."
 faqs:
   - q: "How long does a wood-fired hot tub take to heat up?"
@@ -21,8 +21,6 @@ faqs:
   - q: "How much does a wood-fired hot tub cost?"
     a: "It depends on the size, the shape and what you choose for it: contact for prices."
 images:
-  - src: "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-square-wood-fired-tub-integrated-stove-lakeside-deck.webp"
-    alt: "Square wood-fired hot tub with integrated stove and chimney on a deck by a lake"
   - src: "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-integrated-stove-door-close-up--rDB_ZCR55d65SiMJTfkghA-hSP1AAIAsJs.webp"
     alt: "Close-up of a stainless integrated stove door on a wood-fired hot tub"
   - src: "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-digital-temp-thermometer--rCVvBS9nx8gz7Nk3lJ4EMw-hQj1AAIAsJs.webp"
@@ -61,8 +59,6 @@ It also gives you more range than an electric tub. Standard electric tubs are go
 
 Most buyers choose the model with 10 to 12 hydrotherapy jets and a couple of LED lights. Because the stove does the heating, a standard 13-amp socket runs only the jets and the lights. No special electrical supply is needed.
 
-Buyers choose where the water and air massage jets go and how strong they are. Filtration is by a sand filter and a UV lamp.
-
 A completely off-grid starter model is also made, with no electricity at all. It is popular with lodge parks and glamping sites, but it is a small share of what sells: most people want the jets and the lights.
 
 The reasons owners give for choosing wood stay the same:
@@ -72,18 +68,9 @@ The reasons owners give for choosing wood stay the same:
 - the traditional bathing experience, with the natural aroma of burning wood;
 - lower running costs if you have your own wood.
 
-## How the tubs are built
+## Sizes and specification
 
-Cumbria Spas works in partnership with Kubilų pasaulis, the largest manufacturer in Lithuania of premium, luxury and custom hot tubs. David, who owns Cumbria Spas, deals with the manufacturer directly, and chose it for its quality and because it puts quality ahead of volume.
-
-The manufacturer makes the acrylic inserts and the stainless steel stoves in-house. Every tub is filled with water and tested before it leaves, with every system checked working and watertight, and each order is inspected by a quality specialist before it ships.
-
-Buyers choose, through the manufacturer's online configurator:
-
-- the tub shape and size: sizes include a two-person tub, a 172 × 202 cm tub and the 2.2 m model David has himself;
-- the liner colour;
-- the stove type;
-- the wood type for the cladding.
+Sizes include a two-person tub, a 172 × 202 cm tub and the 2.2 m model David has himself.
 
 The small spa shows the level of detail: a grey metallic acrylic insert, an external AISI 304 stainless steel heater, a chimney with a burn-protection shield, 8 hydro-massage jets, a 50 mm LED light, a digital thermometer, a drainage valve and overflow fitting, an impregnated C24 structural frame, foam insulation, 90 mm thermowood cladding and a step.
 

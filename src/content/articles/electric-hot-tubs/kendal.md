@@ -6,7 +6,7 @@ town: "Kendal"
 townSlug: kendal
 publishDate: 2026-11-05
 takeaways:
-  - "The same tub shapes come in electric and wood-fired versions from Kubilų pasaulis."
+  - "Electric is the convenient choice: no stove to light, and the tub kept at temperature."
   - "An electric hot tub takes 14 to 16 hours to heat from cold. A wood-fired tub takes about 2 to 4 hours."
   - "Standard electric tubs are governed to 40°C, which suits most people most of the year."
   - "Cumbria Spas is also an Arctic Spas dealer, and each Arctic Spa is installed with one of Arctic's own engineers."
@@ -17,7 +17,7 @@ faqs:
   - q: "How hot does an electric hot tub get?"
     a: "Standard electric tubs are governed to about 40°C."
   - q: "Should I choose electric or wood-fired?"
-    a: "Electric is the convenient choice: no stove to light. Wood-fired heats far faster and runs on your own wood. The same tub shapes come in both versions, so you can compare like for like."
+    a: "Electric is the convenient choice: no stove to light. Wood-fired heats far faster and runs on your own wood. Try both at the showroom to compare."
   - q: "Do you install electric hot tubs in Kendal?"
     a: "Yes. Cumbria Spas installs the tubs it sells, and every Arctic Spa is installed with one of Arctic's own engineers."
 images:
@@ -35,15 +35,13 @@ images:
     alt: "Overhead view of a round white acrylic hot tub shell with jets running"
 ---
 
-An electric hot tub is the convenient choice: no stove to light, and the tub kept at temperature. For homes and businesses in Kendal, Cumbria Spas supplies, installs and services electric hot tubs from two ranges, Kubilų pasaulis and Arctic Spas. This resource covers how electric compares with wood-fired, what to expect on heat-up and temperature, and how buying one works.
+An electric hot tub is the convenient choice: no stove to light, and the tub kept at temperature. For homes and businesses in Kendal, Cumbria Spas supplies, installs and services electric hot tubs, including the Arctic Spas range. This resource covers how electric compares with wood-fired, what to expect on heat-up and temperature, and how buying one works.
 
 Cumbria Spas serves residential and commercial customers of all types, from hotels to spas to leisure centres.
 
-## Electric or wood-fired: the same tub shapes
+## Electric or wood-fired
 
-Cumbria Spas works in partnership with Kubilų pasaulis, the largest manufacturer in Lithuania of premium, luxury and custom hot tubs. It makes the electric tubs, the [wood-fired hot tubs](/wood-fired-hot-tubs/) and the saunas, and the same tub shapes come in electric and wood-fired versions.
-
-That makes the choice a straight one. You are not picking between two different tubs, only between two ways of heating the same one:
+Cumbria Spas sells electric hot tubs and [wood-fired hot tubs](/wood-fired-hot-tubs/), so the choice comes down to how you want to heat the water:
 
 - **Electric** is about convenience. The heater keeps the water at temperature, so the tub is ready when you are.
 - **Wood-fired** is about speed and fuel. A stove heats the water far faster, and it runs on your own wood.
@@ -54,11 +52,9 @@ From cold, an electric hot tub takes 14 to 16 hours to heat. A wood-fired tub ta
 
 Standard electric tubs are governed to 40°C. For most people that is plenty: body temperature is 36.7°C, and most people like the water at about 38°C in autumn and about 40°C in hard winter. If you want more control than that, a wood-fired tub lets you choose.
 
-## How the Kubilų pasaulis tubs are built
+## Seeing the tub before you buy
 
-The manufacturer makes its acrylic inserts in-house. Every tub is filled with water and tested before it leaves, with every system checked working and watertight, and each order is inspected by a quality specialist before it ships.
-
-Buyers choose the tub shape and size, the liner colour and the wood type for the cladding, and where the water and air massage jets go and how strong they are. Ask on WhatsApp and you will be sent videos and photos of the actual tub, its buttons and its lights, so you know exactly what you are getting.
+Ask on WhatsApp and you will be sent videos and photos of the actual tub, its buttons and its lights, so you know exactly what you are getting.
 
 ## Arctic Spas: the other electric range
 
@@ -66,7 +62,7 @@ Cumbria Spas is an [Arctic Spas dealer](/arctic-spas-dealer/), able to sell, sup
 
 Arctic Spas also offer the one domestic route to automated water care, the Spa Boy saltwater system: medical-grade sensors continuously analyse the water, sanitisation adjusts automatically, and pH alerts reach the control panel and the app. Standard domestic tubs otherwise need manual chemical balancing.
 
-The two ranges are not rivals. Kubilų pasaulis gives you the choice of electric or wood-fired in the same shapes; Arctic Spas is a separate high-end electric range. Seeing both is the quickest way to decide.
+Arctic Spas is a separate high-end electric range. Seeing the options side by side at the showroom is the quickest way to decide.
 
 ## Buying an electric hot tub in Kendal
 

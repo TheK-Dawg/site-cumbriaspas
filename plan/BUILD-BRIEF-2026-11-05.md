@@ -1,5 +1,12 @@
 # CUMBRIA SPAS — BUILD BRIEF (approved plan f604099b93602bfa, operator GO 5 Nov 2026)
 
+> **SUPERSEDED IN PART (8 Dec 2026, David via Vince):** every instruction below to name the wood-fired / electric /
+> sauna manufacturer, use the 4 Nov "works in partnership with ..." sentence, call the ranges or saunas "from the same
+> manufacturer", repeat that company's build/testing claims, or show the old site's photos from its section is
+> WITHDRAWN. That company is not David's manufacturer. Name no manufacturer for those ranges. The banned names and photos
+> are in `src/data/withdrawn.json`; the guards are listed in `docs/ARTICLE-ENGINE.md`. Kept unedited below as history.
+
+
 Read first:
 1. The plan: /root/projects/lead-gen-websites/site-planner — `git show FETCH_HEAD:sites/cumbriaspas.co.uk/site-plan/SITE-PLAN.md` (FETCH_HEAD is master e1d1d959; a copy is at /tmp/cs-plan.md). 981 lines. The plan file is LAW. seed.json/nap.json decide hubs/towns/sections; the plan decides order/form/wording.
 2. Build laws in the repo (CLAUDE.md + .claude/rules/).

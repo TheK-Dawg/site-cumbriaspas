@@ -34,7 +34,7 @@ interface Props {
   crumbs?: Crumb[];
   ogImage?: string;
 }
-const { title = seo.title, description = seo.description, page = 'page', utility = false, noindex = false, noSchema = false, schema = [], crumbs = [], ogImage = '/images/new-20top-20image.jpg' } = Astro.props;
+const { title = seo.title, description = seo.description, page = 'page', utility = false, noindex = false, noSchema = false, schema = [], crumbs = [], ogImage = '/images/saunas-IMG-20260529-WA0087.jpg' } = Astro.props;
 const indexable = import.meta.env.PUBLIC_INDEXABLE === '1' && !noindex;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const ogImageUrl = /^https?:/.test(ogImage) ? ogImage : new URL(ogImage, Astro.site).href;

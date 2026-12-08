@@ -1,7 +1,7 @@
 ---
 /**
  * FOOTER (route, rest). The v3 deep-blue slab. Brand (LAW: his logo image,
- * never a text wordmark) + the approved manufacturer line + NAP; every hub;
+ * never a text wordmark) + the business line + NAP; every hub;
  * every other built page (Resources included: operator, 5 Nov 2026); a
  * "Legal" group (sitemap and the legal and policy pages). The standard page
  * set (operator, 5 Nov 2026): About, Contact, Reviews, Gallery, FAQ,
@@ -17,7 +17,7 @@
  * until the operator supplies the name and the URL.
  */
 import FooterCredit from './FooterCredit.astro';
-import { business, hubs, hubHref, pages, manufacturerLine } from '../data/site';
+import { business, hubs, hubHref, pages } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="ft">
@@ -28,7 +28,7 @@ const year = new Date().getFullYear();
           <a href="/" class="ft__logo" aria-label={`${business.name}, home`}>
             <img src="/img/square-84.webp" srcset="/img/square-84.webp 1x, /img/square-168.webp 2x, /img/square-252.webp 3x" alt={business.name} width="96" height="96" loading="lazy" decoding="async" />
           </a>
-          <p class="ft__tag">Hot tubs, spas, saunas, pools and hot tub servicing, established in {business.founded}. {manufacturerLine}</p>
+          <p class="ft__tag">Hot tubs, spas, saunas, pools and hot tub servicing, established in {business.founded}.</p>
           <ul class="ft__nap">
             <li><span class="ft__k">Address</span><span>{business.address}</span></li>
             <li><span class="ft__k">Phone</span><a href={business.phoneHref}>{business.phone}</a></li>

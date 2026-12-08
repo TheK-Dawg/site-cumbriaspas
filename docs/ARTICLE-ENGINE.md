@@ -29,14 +29,20 @@ Budget: 9 hubs x 100 towns = 900 articles (`plan/seed.json` `articleCap`). Mass 
 - Every call to action: "Contact by the quote form, call now, or by WhatsApp."
 - No prices, ever, on any hub or article ("contact for prices" / "contact for a quote"; never "free quote"). The
   repair hub's old "from £250" exception was withdrawn on 7 Dec 2026; no `£` figure may be published anywhere.
-- The manufacturer, word for word when named: "Cumbria Spas works in partnership with Kubilų pasaulis, the largest
-  manufacturer in Lithuania of premium, luxury and custom hot tubs." Never "a Lithuanian manufacturer".
+- **No manufacturer is named for the wood-fired, electric or sauna ranges, and no partnership is claimed** (8 Dec 2026,
+  David via Vince: the company the 4 Nov 2026 "works in partnership with" sentence named is NOT his manufacturer). The
+  old sentence, the company's name (with or without diacritics), the country claim, its build/testing/configurator
+  claims, "same manufacturer / same maker / same shapes" relationship lines and the old site's photos from its section
+  are banned. `src/data/withdrawn.json` is the list; `src/lib/articles.ts` fails the build on a published article that
+  names it (drip or hand-written), `scripts/guard-supplier.mjs` fails `npm run build` on any built file, and
+  `scripts/qa.mjs` checks text and raw HTML. Fix a hit in the article's SOURCE (the drip D1 row in kv-control-tower
+  `articles`, then the repo file), never by rewording at render time.
 - Never name the mosaic manufacturer (or its copyright notice), any supplier's contact details, Chill Gardens, a staff
   team, reviews/ratings/testimonials, a Google listing, company or VAT numbers, warranties, hours, response times,
   qualifications, checkout, or "the only Arctic dealer".
 - The showroom is "Cumbria Spas' showroom", never the article's location (standing prohibition 10). Articles state
   the area served.
-- No unsubstantiated superlatives in articles (best, leading, number one...). The manufacturer sentence is approved.
+- No unsubstantiated superlatives in articles (best, leading, number one...).
 - "Arctic has no Yorkshire dealer" is not affirmed: use in Yorkshire articles with care, never "the only dealer".
 - The trade VAT mechanism needs checking by David or an accountant before it is published as advice.
 - Word bans: no "guide(s)" (say "resources"), "advice", "free quote", em dashes, "directory".

@@ -188,3 +188,28 @@ made to read what they already produce.
   (a background without derivatives yet carries `data-bg-pending` and keeps its single file until then). Re-measure
   with `scripts/bg-boxes.cjs` only if the hero, CTA band or article hero layout changes. Originals are cached
   read-only in `media/_src/r2/` (gitignored); nothing on R2 is written or deleted. New pixels always get new names.
+
+## Withdrawn supplier (8 Dec 2026, David via Vince; supersedes the 4 Nov manufacturer sentence)
+- David: the company named as the wood-fired range's maker is NOT his manufacturer. Its name, the partnership sentence
+  (`manufacturerLine` is deleted from `src/data/site.ts`), the country claim, its build/testing/configurator claims and
+  the "same manufacturer / same maker / same shapes" lines are removed from every page, hub, article (hand-written and
+  drip), meta description, FAQ, llms.txt and the footer. No manufacturer is named for the wood-fired, electric or sauna
+  ranges. Facts David gave himself (heat-up, 13-amp jets and lights, sizes, sauna specification from his own old site,
+  trade terms, try before you buy) stay.
+- Photos withdrawn: the old site's wood-fired marketing photos from `UserFiles/Image/2026/` (the folder that held that
+  company's logo) and `newhome.png`, plus the `sauna1.jpg` cube-sauna render: R2 stems `live-site-square-wood-fired-tub-
+  external-stove-courtyard`, `-round-wood-fired-tub-night-blue-lighting`, `-square-wood-fired-tub-integrated-stove-
+  lakeside-deck`, `-round-wood-fired-tub-steps-chimney-garden`, `-wood-fired-tub-patio-palm`, `live-site-cube-sauna-lit-
+  glass-front`, and `public/images/` `new-20top-20image.jpg`, `wood-tub.jpg`, `newhome.png`, `saunas-sauna1.jpg`. Their
+  same-origin copies and derivatives are deleted from `public/`; R2 originals and Git history are kept (not served by the
+  site; the r2.dev URLs still resolve, see the result report). The default og:image is now David's own tub-and-sauna
+  photo (`saunas-IMG-20260529-WA0087.jpg`).
+- Kept, with evidence: the 18 Oct 2026 WhatsApp batch (David, 15 Oct: "My manufacturer will send more pics over the
+  weekend"), i.e. photos from his real, unnamed manufacturer, with no third-party branding found on inspection; the old
+  site's `IMG-2026*-WA*` photos (David's own WhatsApp images); the mosaic dealer range and brochure (a different
+  manufacturer, unaffected); the Arctic Spas photo.
+- Guards: `src/data/withdrawn.json` (names + photo stems) read by `src/lib/articles.ts` (build fails on a published
+  article naming it; withdrawn photos dropped from picks), `src/lib/media.ts` (picks/gallery filter),
+  `scripts/guard-supplier.mjs` (`npm run build` fails on any built file naming it or referencing a withdrawn photo) and
+  `scripts/qa.mjs` (visible text + raw HTML). The drip source rows (kv-control-tower D1 `articles`) were corrected to the
+  same text so the worker cannot re-commit the old wording.

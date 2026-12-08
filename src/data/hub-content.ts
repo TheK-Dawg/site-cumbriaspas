@@ -4,13 +4,13 @@
  * nothing is invented. Rules carried on every hub: the residential and
  * commercial line in passing, the standard call to action, no prices at all
  * (David, 11 Nov 2026: visitors enquire rather than see prices; the earlier
- * Repair & Servicing "from £250" exception was withdrawn 7 Dec 2026), the approved manufacturer sentence word for
- * word, the mosaic manufacturer never named, no reviews, no staff team.
+ * Repair & Servicing "from £250" exception was withdrawn 7 Dec 2026), no manufacturer named for the wood-fired,
+ * electric or sauna ranges (8 Dec 2026), the mosaic manufacturer never named, no reviews, no staff team.
  *
  * Body strings may carry inline links (rendered with set:html); every anchor
  * is a full meaningful phrase that names its target.
  */
-import { manufacturerLine, customersLine, serviceCoverage } from './site';
+import { customersLine, serviceCoverage } from './site';
 
 export interface Point { h: string; p: string }
 export interface Row { heading: string; body: string[]; points?: Point[]; note?: string; cta?: string }
@@ -37,14 +37,13 @@ const a = (href: string, text: string) => `<a href="${href}">${text}</a>`;
 export const hubContent: Record<string, HubContent> = {
   'wood-fired-hot-tubs': {
     title: 'Wood-Fired Hot Tubs in Cumbria | Cumbria Spas',
-    description: 'Wood-fired hot tubs with hydrotherapy jets and LED lights, heated by the stove in about 2 to 4 hours. The Kubilų pasaulis range, try before you buy at Kirkby In Furness.',
+    description: 'Wood-fired hot tubs with hydrotherapy jets and LED lights, heated by the stove in about 2 to 4 hours. Try before you buy at the Kirkby In Furness showroom.',
     h1: 'Want a hot tub that is hot in hours, not a day? Wood-fired hot tubs from Cumbria Spas',
     lead: 'A stainless steel stove takes the water to around 38°C in about 2 to 4 hours, and the jets and LED lights run from a standard 13-amp socket. Try one at the showroom before you buy.',
-    trust: ['Heats in about 2 to 4 hours', 'Jets and LED lights on a 13-amp socket', 'The Kubilų pasaulis range', 'Try before you buy'],
+    trust: ['Heats in about 2 to 4 hours', 'Jets and LED lights on a 13-amp socket', 'Photos and videos on WhatsApp', 'Try before you buy'],
     intro: {
       heading: 'The wood-fired hot tub most buyers choose',
       body: [
-        `${manufacturerLine} David deals with the manufacturer directly, for its quality and for a manufacturer that puts quality ahead of volume.`,
         'Most buyers choose the model with 10 to 12 hydrotherapy jets and a couple of LED lights. The stove does the heating, so a standard 13-amp socket runs only the jets and the lights and no special electrical supply is needed.',
         customersLine,
       ],
@@ -63,10 +62,9 @@ export const hubContent: Record<string, HubContent> = {
         cta: 'Ask About Wood-Fired Hot Tubs',
       },
       {
-        heading: 'Built and tested before it leaves the factory',
+        heading: 'Sizes, jets and controls',
         body: [
-          'Kubilų pasaulis makes the acrylic inserts and the stainless steel stoves in-house. Every tub is filled with water and tested before it leaves, with every system checked working and watertight, and each order is inspected by a quality specialist before it ships.',
-          'You choose the shape and size, the liner colour, the stove type and the wood type, and where the water and air massage jets go and how strong they are. Filtration is by sand filter and UV lamp.',
+          'Before you buy, Cumbria Spas sends photos and videos of the actual tub on WhatsApp, so you see exactly what arrives, and you can try a hot tub at the showroom.',
         ],
         points: [
           { h: 'Sizes', p: 'A 172 × 202 cm tub, a two-person tub and a 2.2 m model, among others.' },
@@ -198,14 +196,13 @@ export const hubContent: Record<string, HubContent> = {
 
   'electric-hot-tubs': {
     title: 'Electric Hot Tubs in Cumbria | Cumbria Spas',
-    description: 'Electric hot tubs from Kubilų pasaulis in the same shapes as the wood-fired range, and the Arctic Spas range. Contact for prices. Showroom at Kirkby In Furness.',
+    description: 'Electric hot tubs that heat themselves, with no stove to light, and the Arctic Spas range. Contact for prices. Showroom at Kirkby In Furness.',
     h1: 'Want a hot tub without lighting a stove? Electric hot tubs from Cumbria Spas',
-    lead: 'The same tub shapes as the Kubilų pasaulis wood-fired range, heated electrically, and the Arctic Spas range from an Arctic Spas dealer.',
-    trust: ['Same shapes as the wood-fired range', 'Arctic Spas dealer', 'Try before you buy', 'Contact for prices'],
+    lead: 'Electric hot tubs that keep themselves at temperature, with no stove to light, and the Arctic Spas range from an Arctic Spas dealer.',
+    trust: ['No stove to light', 'Arctic Spas dealer', 'Try before you buy', 'Contact for prices'],
     intro: {
-      heading: 'The same tubs, a different way to heat them',
+      heading: 'Convenience against heat-up time',
       body: [
-        `${manufacturerLine} The same tub shapes come in electric and wood-fired versions.`,
         'The choice is convenience against heat-up time. An electric tub takes 14 to 16 hours to heat from cold and standard electric tubs are governed to about 40°C. A wood-fired tub heats in about 2 to 4 hours, with the temperature set by the stove.',
         customersLine,
       ],
@@ -234,7 +231,7 @@ export const hubContent: Record<string, HubContent> = {
     process: {
       heading: 'Choosing an electric hot tub',
       lead: 'Prices depend on the tub and its specification, so every quote is for the tub you choose.',
-      facts: ['Kubilų pasaulis and Arctic Spas', 'Contact for prices'],
+      facts: ['Electric tubs and Arctic Spas', 'Contact for prices'],
       steps: [
         { title: 'Tell us what you need', body: 'How many people, where it will go and how you will use it, by the quote form, a call or WhatsApp.' },
         { title: 'See the tub', body: 'Photos and videos on WhatsApp, or try a tub at the showroom at Kirkby In Furness.' },
@@ -246,7 +243,7 @@ export const hubContent: Record<string, HubContent> = {
     faqs: [
       { q: 'How long does an electric hot tub take to heat up?', a: '14 to 16 hours from cold. A wood-fired tub takes about 2 to 4 hours.' },
       { q: 'How hot does an electric hot tub get?', a: 'Standard electric tubs are governed to about 40°C.' },
-      { q: 'Should I choose electric or wood-fired?', a: 'Electric is the convenient choice: no stove to light. Wood-fired heats far faster, in about 2 to 4 hours, and runs on your own wood. The same tub shapes come in both versions.' },
+      { q: 'Should I choose electric or wood-fired?', a: 'Electric is the convenient choice: no stove to light. Wood-fired heats far faster, in about 2 to 4 hours, and runs on your own wood. Try both at the showroom to compare.' },
       { q: 'How much does an electric hot tub cost?', a: 'It depends on the tub and its specification: contact for prices.' },
       { q: 'Do you install electric hot tubs?', a: 'Yes. Cumbria Spas installs the tubs it sells, and every Arctic Spa is installed with one of Arctic\'s own engineers.' },
     ],
@@ -393,14 +390,13 @@ export const hubContent: Record<string, HubContent> = {
 
   saunas: {
     title: 'Outdoor Saunas in Cumbria | Cumbria Spas',
-    description: 'Outdoor saunas from Kubilų pasaulis: spruce exterior, alder benches, tinted 8 mm glass, Harvia chimney and LED lighting. Contact for prices.',
+    description: 'Outdoor saunas from Cumbria Spas: spruce exterior, alder benches, tinted 8 mm glass, Harvia chimney and LED lighting. Contact for prices.',
     h1: 'Want a proper sauna at home or on site? Outdoor saunas from Cumbria Spas',
-    lead: 'Outdoor saunas from Kubilų pasaulis, the maker of the wood-fired hot tub range: spruce outside, alder benches inside, tinted glass fronts and LED lighting.',
+    lead: 'Outdoor saunas with spruce outside, alder benches inside, tinted glass fronts and LED lighting, supplied and installed by Cumbria Spas.',
     trust: ['Spruce exterior, alder benches', 'Tempered 8 mm tinted glass', 'LED lights inside and out', 'Count towards trade orders'],
     intro: {
-      heading: 'Saunas from the maker of the wood-fired range',
+      heading: 'Saunas for gardens, decks and holiday parks',
       body: [
-        `${manufacturerLine} The same manufacturer makes the saunas.`,
         `${customersLine} Saunas count towards the three-unit minimum for trade orders, so a holiday park can mix hot tubs and saunas.`,
       ],
     },
@@ -428,7 +424,7 @@ export const hubContent: Record<string, HubContent> = {
       {
         heading: 'A sauna and a hot tub together',
         body: [
-          `A sauna sits well beside a hot tub on a deck. See ${a('/wood-fired-hot-tubs/', 'wood-fired hot tubs')} from the same manufacturer, and ${a('/trade-and-holiday-park-hot-tubs/', 'trade prices for holiday parks')} where hot tubs and saunas can be mixed in one order.`,
+          `A sauna sits well beside a hot tub on a deck. See ${a('/wood-fired-hot-tubs/', 'wood-fired hot tubs')}, and ${a('/trade-and-holiday-park-hot-tubs/', 'trade prices for holiday parks')} where hot tubs and saunas can be mixed in one order.`,
         ],
         cta: 'Ask About a Sauna and Hot Tub',
       },
@@ -436,7 +432,7 @@ export const hubContent: Record<string, HubContent> = {
     process: {
       heading: 'From choosing to using your sauna',
       lead: 'Each sauna is quoted for the model you choose: contact for prices.',
-      facts: ['Kubilų pasaulis', 'Contact for prices'],
+      facts: ['Built to a set specification', 'Contact for prices'],
       steps: [
         { title: 'Tell us the space', body: 'Garden, deck or site, by the quote form, a call or WhatsApp.' },
         { title: 'See the sauna', body: 'Photos and videos on WhatsApp of the sauna, the benches and the heater.' },
@@ -609,15 +605,15 @@ export const hubContent: Record<string, HubContent> = {
 
   'trade-and-holiday-park-hot-tubs': {
     title: 'Trade and Holiday Park Hot Tubs | Cumbria Spas',
-    description: 'Trade prices on Kubilų pasaulis wood-fired hot tubs and saunas for holiday parks, lodge and glamping sites: three units or more, British VAT-registered companies.',
+    description: 'Trade prices on wood-fired hot tubs and saunas for holiday parks, lodge and glamping sites: three units or more, British VAT-registered companies.',
     h1: 'Kitting out a holiday park or lodge site? Trade prices on hot tubs and saunas',
-    lead: 'Cumbria Spas has supplied and serviced many holiday parks. Qualifying businesses ordering three or more hot tubs and saunas buy the Kubilų pasaulis range at trade prices, delivered to site.',
+    lead: 'Cumbria Spas has supplied and serviced many holiday parks. Qualifying businesses ordering three or more hot tubs and saunas buy them at trade prices, delivered to site.',
     trust: ['Three units or more, mixable', 'British company, VAT registered', 'Delivered to your site', 'Servicing afterwards'],
     intro: {
       heading: 'A hassle free, economic way for parks and small sites to buy',
       body: [
         'The trade terms are a hassle free and economic way for holiday parks and small sites to buy wood-fired hot tubs at trade prices. They are for businesses, not individual buyers.',
-        `${manufacturerLine} The trade terms cover its hot tubs and saunas. ${customersLine}`,
+        `The trade terms cover the wood-fired hot tubs and the saunas. ${customersLine}`,
       ],
     },
     rows: [
@@ -662,7 +658,7 @@ export const hubContent: Record<string, HubContent> = {
       steps: [
         { title: 'Tell us about the site', body: 'The park or site, the number of units and the mix of hot tubs and saunas.' },
         { title: 'Check the terms', body: 'A British company registered at Companies House and VAT registered.' },
-        { title: 'Choose the models', body: 'Jets-and-lights tubs, off-grid tubs and saunas from the Kubilų pasaulis range.' },
+        { title: 'Choose the models', body: 'Jets-and-lights tubs, off-grid tubs and saunas.' },
         { title: 'Delivered to your site', body: 'You arrange lifting off; trade orders are not installed.' },
         { title: 'Servicing', body: 'Ongoing servicing from Cumbria Spas if you want it.' },
       ],

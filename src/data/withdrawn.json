@@ -1,0 +1,22 @@
+{
+ "_note": "8 Dec 2026 (David via Vince): the wood-fired/electric/sauna ranges' maker named on the old site and in the 4 Nov plan is NOT David's manufacturer. Its name, any partnership or 'largest manufacturer in Lithuania' claim, and the old site's marketing photos from its section must never be published again. Enforced by src/lib/articles.ts (build), scripts/guard-supplier.mjs (dist, runs in npm run build) and scripts/qa.mjs (rendered). Patterns match with or without diacritics; the stems match the R2 originals, their web copies and every same-origin derivative.",
+ "textPatterns": [
+  "kubil",
+  "pasaul",
+  "lithuania"
+ ],
+ "imageStems": [
+  "live-site-square-wood-fired-tub-external-stove-courtyard",
+  "live-site-round-wood-fired-tub-night-blue-lighting",
+  "live-site-square-wood-fired-tub-integrated-stove-lakeside-deck",
+  "live-site-round-wood-fired-tub-steps-chimney-garden",
+  "live-site-wood-fired-tub-patio-palm",
+  "live-site-cube-sauna-lit-glass-front",
+  "new-20top-20image",
+  "newhome.png",
+  "wood-tub.jpg",
+  "saunas-sauna1",
+  "big-20logo",
+  "wood-big-20logo"
+ ]
+}

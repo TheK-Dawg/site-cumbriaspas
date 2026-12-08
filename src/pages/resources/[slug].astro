@@ -14,7 +14,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
 import FaqList from '../../components/FaqList.astro';
-import { publishedArticles, articleSlug, articleHref, type SiteArticle } from '../../lib/articles';
+import { publishedArticles, articleSlug, articleHref, isWithdrawnImage, type SiteArticle } from '../../lib/articles';
 import { business, hubBySlug, hubHref, ctaLine, customersLine } from '../../data/site';
 import { pick, picks, rimg, rbg, BOX } from '../../lib/media';
 
@@ -55,7 +55,9 @@ if (article.kind === 'town') {
       const seg = path.match(/^\/([^/?#]+)\/?(?=[?#]|$)/)?.[1];
       return `${a}${seg && known.has(seg) ? `/resources${path}` : path}${z}`;
     })
-    .replace(new RegExp(`(href=["'])(?:(?:/resources)?/${own}/)?#(?:contact|quote)(["'])`, 'g'), '$1#quote$2');
+    .replace(new RegExp(`(href=["'])(?:(?:/resources)?/${own}/)?#(?:contact|quote)(["'])`, 'g'), '$1#quote$2')
+    // A worker <figure> showing a withdrawn photo (src/data/withdrawn.json) is dropped, never shown.
+    .replace(/<figure\b[\s\S]*?<\/figure>/gi, (f: string) => (/<img\b[^>]*\bsrc=["']([^"']+)/i.exec(f)?.[1] && isWithdrawnImage(/<img\b[^>]*\bsrc=["']([^"']+)/i.exec(f)![1]) ? '' : f));
   // Contents list: every <h2> gets an id (the engine writes none).
   toc = [];
   const used = new Set<string>();

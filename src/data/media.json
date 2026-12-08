@@ -111,11 +111,18 @@
   ],
   "saunas": [
    {
-    "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/web/live-site-cube-sauna-lit-glass-front.webp",
-    "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/live-site-cube-sauna-lit-glass-front.jpg",
-    "alt": "Cube garden sauna with a lit glass front and timber benches inside",
-    "w": 1024,
-    "h": 1172
+    "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/web/live-site-hot-tub-and-cube-sauna-on-decking.webp",
+    "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/live-site-hot-tub-and-cube-sauna-on-decking.jpg",
+    "alt": "Wood-fired hot tub and a cube sauna side by side on timber decking",
+    "w": 1600,
+    "h": 1200,
+    "folder": "saunas",
+    "tags": [
+     "live-site",
+     "sauna",
+     "saunas"
+    ],
+    "provenance": "client-own"
    },
    {
     "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/web/live-site-barrel-sauna-on-decking.webp",
@@ -217,20 +224,40 @@
     "h": 1200
    },
    {
-    "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-square-wood-fired-tub-external-stove-courtyard.webp",
-    "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/live-site-square-wood-fired-tub-external-stove-courtyard.jpg",
-    "alt": "Square wood-fired hot tub with a separate stainless stove in a brick courtyard",
-    "w": 1239,
-    "h": 654
+    "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-square-tub-jets-running-chimney-patio--rDo7wEX5a1.0oiA6tanreg-hdL1AAIAsJs.webp",
+    "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/wood-fired-square-tub-jets-running-chimney-patio--rDo7wEX5a1.0oiA6tanreg-hdL1AAIAsJs.jpg",
+    "alt": "Square thermowood hot tub with chimney, jets running, on a patio",
+    "w": 1600,
+    "h": 1200,
+    "folder": "wood-fired",
+    "tags": [
+     "chimney",
+     "hot-tub",
+     "jets",
+     "patio",
+     "square",
+     "wood-fired"
+    ],
+    "provenance": "client-own"
    }
   ],
   "about": [
    {
-    "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-round-wood-fired-tub-night-blue-lighting.webp",
-    "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/live-site-round-wood-fired-tub-night-blue-lighting.jpg",
-    "alt": "Round wood-fired hot tub with the stove fire lit, at night under blue lighting",
-    "w": 1239,
-    "h": 654
+    "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-square-tub-jets-running-chimney-garden--rMeMWyDxr5pr13X4i9RuTg-hcT1AAIAsJs.webp",
+    "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/wood-fired-square-tub-jets-running-chimney-garden--rMeMWyDxr5pr13X4i9RuTg-hcT1AAIAsJs.jpg",
+    "alt": "Square wood-fired hot tub with jets running and chimney, in a garden",
+    "w": 1600,
+    "h": 1200,
+    "folder": "wood-fired",
+    "tags": [
+     "chimney",
+     "garden",
+     "hot-tub",
+     "jets",
+     "square",
+     "wood-fired"
+    ],
+    "provenance": "client-own"
    },
    {
     "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-three-tubs-side-by-side-round-tub-steps--rEYGDiE4H99bb2Lmtdn4cg-hY_1AAIAsJs.webp",
@@ -1001,81 +1028,6 @@
    "provenance": "client-own"
   },
   {
-   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-square-wood-fired-tub-external-stove-courtyard.webp",
-   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/live-site-square-wood-fired-tub-external-stove-courtyard.jpg",
-   "alt": "Square wood-fired hot tub with a separate stainless stove in a brick courtyard",
-   "w": 1239,
-   "h": 654,
-   "folder": "wood-fired",
-   "tags": [
-    "live-site",
-    "square",
-    "stove",
-    "wood-fired"
-   ],
-   "provenance": "dealer-range"
-  },
-  {
-   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-round-wood-fired-tub-night-blue-lighting.webp",
-   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/live-site-round-wood-fired-tub-night-blue-lighting.jpg",
-   "alt": "Round wood-fired hot tub with the stove fire lit, at night under blue lighting",
-   "w": 1239,
-   "h": 654,
-   "folder": "wood-fired",
-   "tags": [
-    "live-site",
-    "night",
-    "round",
-    "wood-fired"
-   ],
-   "provenance": "dealer-range"
-  },
-  {
-   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-square-wood-fired-tub-integrated-stove-lakeside-deck.webp",
-   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/live-site-square-wood-fired-tub-integrated-stove-lakeside-deck.jpg",
-   "alt": "Square wood-fired hot tub with integrated stove and chimney on a deck by a lake",
-   "w": 389,
-   "h": 463,
-   "folder": "wood-fired",
-   "tags": [
-    "live-site",
-    "square",
-    "stove",
-    "wood-fired"
-   ],
-   "provenance": "dealer-range"
-  },
-  {
-   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-round-wood-fired-tub-steps-chimney-garden.webp",
-   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/live-site-round-wood-fired-tub-steps-chimney-garden.jpg",
-   "alt": "Round grey wood-fired hot tub with cover, steps and chimney in a garden",
-   "w": 416,
-   "h": 553,
-   "folder": "wood-fired",
-   "tags": [
-    "chimney",
-    "live-site",
-    "round",
-    "steps",
-    "wood-fired"
-   ],
-   "provenance": "dealer-range"
-  },
-  {
-   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-wood-fired-tub-patio-palm.webp",
-   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/live-site-wood-fired-tub-patio-palm.png",
-   "alt": "Wood-fired hot tub with steps and chimney on a paved patio, with a potted palm",
-   "w": 896,
-   "h": 1003,
-   "folder": "wood-fired",
-   "tags": [
-    "live-site",
-    "patio",
-    "wood-fired"
-   ],
-   "provenance": "dealer-range"
-  },
-  {
    "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-small-thermowood-hot-tub.webp",
    "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/live-site-small-thermowood-hot-tub.jpg",
    "alt": "Small round hot tub clad in thermowood",
@@ -1112,20 +1064,6 @@
     "arctic",
     "live-site",
     "spa"
-   ],
-   "provenance": "dealer-range"
-  },
-  {
-   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/web/live-site-cube-sauna-lit-glass-front.webp",
-   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/live-site-cube-sauna-lit-glass-front.jpg",
-   "alt": "Cube garden sauna with a lit glass front and timber benches inside",
-   "w": 1024,
-   "h": 1172,
-   "folder": "saunas",
-   "tags": [
-    "live-site",
-    "sauna",
-    "saunas"
    ],
    "provenance": "dealer-range"
   },
@@ -3024,32 +2962,65 @@
    "h": 1600
   },
   {
-   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-round-wood-fired-tub-night-blue-lighting.webp",
-   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/live-site-round-wood-fired-tub-night-blue-lighting.jpg",
-   "alt": "Round wood-fired hot tub with the stove fire lit, at night under blue lighting",
-   "w": 1239,
-   "h": 654
+   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-square-tub-jets-running-chimney-patio--rDo7wEX5a1.0oiA6tanreg-hdL1AAIAsJs.webp",
+   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/wood-fired-square-tub-jets-running-chimney-patio--rDo7wEX5a1.0oiA6tanreg-hdL1AAIAsJs.jpg",
+   "alt": "Square thermowood hot tub with chimney, jets running, on a patio",
+   "w": 1600,
+   "h": 1200,
+   "folder": "wood-fired",
+   "tags": [
+    "chimney",
+    "hot-tub",
+    "jets",
+    "patio",
+    "square",
+    "wood-fired"
+   ],
+   "provenance": "client-own"
   },
   {
-   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-square-wood-fired-tub-external-stove-courtyard.webp",
-   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/live-site-square-wood-fired-tub-external-stove-courtyard.jpg",
-   "alt": "Square wood-fired hot tub with a separate stainless stove in a brick courtyard",
-   "w": 1239,
-   "h": 654
+   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-round-marbled-shell-water-reflection--rMNQv.3JPidsfeiIz2mhnw-hen1AAIAsJs.webp",
+   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/wood-fired-round-marbled-shell-water-reflection--rMNQv.3JPidsfeiIz2mhnw-hen1AAIAsJs.jpg",
+   "alt": "Marbled acrylic shell of a round hot tub, trees reflected in the water",
+   "w": 1600,
+   "h": 1200,
+   "folder": "wood-fired",
+   "tags": [
+    "hot-tub",
+    "round",
+    "shell",
+    "wood-fired"
+   ],
+   "provenance": "client-own"
   },
   {
-   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-square-wood-fired-tub-integrated-stove-lakeside-deck.webp",
-   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/live-site-square-wood-fired-tub-integrated-stove-lakeside-deck.jpg",
-   "alt": "Square wood-fired hot tub with integrated stove and chimney on a deck by a lake",
-   "w": 389,
-   "h": 463
+   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-stove-chimney-spark-guard-close-up--rEV9Ff0VYfHXJ41qHDl7uQ-hXH1AAIAsJs.webp",
+   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/wood-fired-stove-chimney-spark-guard-close-up--rEV9Ff0VYfHXJ41qHDl7uQ-hXH1AAIAsJs.jpg",
+   "alt": "Close-up of a stainless stove chimney and spark guard on a hot tub",
+   "w": 1600,
+   "h": 1200,
+   "folder": "wood-fired",
+   "tags": [
+    "chimney",
+    "close",
+    "hot-tub",
+    "stove",
+    "wood-fired"
+   ],
+   "provenance": "client-own"
   },
   {
-   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-round-wood-fired-tub-steps-chimney-garden.webp",
-   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/live-site-round-wood-fired-tub-steps-chimney-garden.jpg",
-   "alt": "Round grey wood-fired hot tub with cover, steps and chimney in a garden",
-   "w": 416,
-   "h": 553
+   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-small-thermowood-hot-tub.webp",
+   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/live-site-small-thermowood-hot-tub.jpg",
+   "alt": "Small round hot tub clad in thermowood",
+   "w": 1600,
+   "h": 1200,
+   "folder": "wood-fired",
+   "tags": [
+    "live-site",
+    "wood-fired"
+   ],
+   "provenance": "client-own"
   },
   {
    "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/arctic/web/live-site-arctic-spa-acrylic-hot-tub-garden.webp",
@@ -3059,11 +3030,20 @@
    "h": 654
   },
   {
-   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/web/live-site-cube-sauna-lit-glass-front.webp",
-   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/live-site-cube-sauna-lit-glass-front.jpg",
-   "alt": "Cube garden sauna with a lit glass front and timber benches inside",
-   "w": 1024,
-   "h": 1172
+   "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/web/live-site-sauna-interior-benches-heater-wide.webp",
+   "full": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/live-site-sauna-interior-benches-heater-wide.jpg",
+   "alt": "Wide view of a sauna interior with slatted benches and a heater",
+   "w": 1600,
+   "h": 1200,
+   "folder": "saunas",
+   "tags": [
+    "heater",
+    "interior",
+    "live-site",
+    "sauna",
+    "saunas"
+   ],
+   "provenance": "client-own"
   },
   {
    "src": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/web/live-site-barrel-sauna-on-decking.webp",

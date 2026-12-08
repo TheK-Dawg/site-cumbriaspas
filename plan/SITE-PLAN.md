@@ -1,5 +1,12 @@
 # SITE PLAN — Cumbria Spas (new site on cumbriaspas.co.uk + one year of SEO articles)
 
+> **SUPERSEDED IN PART (8 Dec 2026, David via Vince):** every instruction below to name the wood-fired / electric /
+> sauna manufacturer, use the 4 Nov "works in partnership with ..." sentence, call the ranges or saunas "from the same
+> manufacturer", repeat that company's build/testing claims, or show the old site's photos from its section is
+> WITHDRAWN. That company is not David's manufacturer. Name no manufacturer for those ranges. The banned names and photos
+> are in `src/data/withdrawn.json`; the guards are listed in `docs/ARTICLE-ENGINE.md`. Kept unedited below as history.
+
+
 **STATUS: APPROVED (Kieran, 4 Nov 2026). Fingerprint `f604099b93602bfa`, recorded in
 `site-plan/APPROVED-BY-OPERATOR`.** Ready to go to Vincent. Only the operator writes that file —
 Vincent should not build from this plan unless it is present with a matching fingerprint.

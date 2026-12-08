@@ -18,7 +18,7 @@ import TradeBand from '../components/TradeBand.astro';
 import Gallery from '../components/Gallery.astro';
 import AreasCovered from '../components/AreasCovered.astro';
 import QuoteForm from '../components/QuoteForm.astro';
-import { seo, manufacturerLine, customersLine } from '../data/site';
+import { seo, customersLine } from '../data/site';
 import { picks, pick } from '../lib/media';
 
 const hero = picks('home', 4);
@@ -68,7 +68,7 @@ const showroom = pick('home', 1);
     heading="Wood-fired hot tubs, hot in about 2 to 4 hours"
     body={[
       'A wood-fired tub heats in about 2 to 4 hours, against 14 to 16 hours for an electric tub. The model most buyers choose has hydrotherapy jets and LED lights, run from a standard 13-amp socket; the stove does the heating.',
-      `${manufacturerLine} See <a href="/wood-fired-hot-tubs/">wood-fired hot tubs</a> for the range.`,
+      'Before you buy, you get photos and videos of the actual tub on WhatsApp. See <a href="/wood-fired-hot-tubs/">wood-fired hot tubs</a> for the range.',
     ]}
     points={[
       { h: 'Stove-heated', p: 'Open the vent to draw heat, shut it to slow it.' },
@@ -122,7 +122,7 @@ const showroom = pick('home', 1);
   <TradeBand
     heading="Trade prices for holiday parks and lodge sites"
     body={[
-      'Cumbria Spas has supplied and serviced many holiday parks. A British company, VAT registered, ordering at least three units buys the Kubilų pasaulis range at trade prices; hot tubs and saunas can be mixed.',
+      'Cumbria Spas has supplied and serviced many holiday parks. A British company, VAT registered, ordering at least three units buys wood-fired hot tubs and saunas at trade prices; hot tubs and saunas can be mixed.',
       'Delivered to your site, with servicing afterwards if you want it. See <a href="/trade-and-holiday-park-hot-tubs/">trade and holiday park hot tubs</a>.',
     ]}
     chips={['Holiday parks', 'Lodge sites', 'Glamping sites', 'Letting businesses']}

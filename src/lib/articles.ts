@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import towns from '../data/towns.json';
 import { hubs } from '../data/site';
+import withdrawn from '../data/withdrawn.json';
 
 /**
  * Every published article, from both collections, in one shape.
@@ -47,6 +48,23 @@ function townOfSlug(slug: string, hub: string | null) {
   return (towns as { town: string; slug: string }[]).find((t) => t.slug === rest) ?? null;
 }
 
+/*
+ * Withdrawn-supplier guard (8 Dec 2026). A published article that names the withdrawn manufacturer stops the build:
+ * the words are the SEO engine's, so the fix belongs in its source (the drip D1 row) and the file, never a silent
+ * rewrite here. A withdrawn photo is simply dropped from the article's picks, so a drip hero_image or a pool pick of
+ * one never renders (the hub's picks fill the slot).
+ */
+const withdrawnText = withdrawn.textPatterns.map((p) => new RegExp(p, 'i'));
+const withdrawnStems = withdrawn.imageStems.map((s) => s.toLowerCase());
+export const isWithdrawnImage = (src: string) => withdrawnStems.some((s) => src.toLowerCase().includes(s));
+function assertNoWithdrawnSupplier(id: string, ...parts: unknown[]) {
+  const text = parts.map((p) => (typeof p === 'string' ? p : JSON.stringify(p ?? ''))).join('\n');
+  for (const re of withdrawnText) {
+    const m = text.match(re);
+    if (m) throw new Error(`${id}: names the withdrawn supplier ("${text.slice(Math.max(0, m.index! - 40), m.index! + 40)}"). Correct the source (src/data/withdrawn.json).`);
+  }
+}
+
 async function allPublished(): Promise<SiteArticle[]> {
   const now = Date.now();
   const town: SiteArticle[] = (await getCollection('articles', ({ data }) => !data.draft && data.publishDate.getTime() <= now)).map((e) => ({
@@ -56,9 +74,10 @@ async function allPublished(): Promise<SiteArticle[]> {
     data: {
       slug: `${e.data.hub}-${e.data.townSlug}`, title: e.data.title, description: e.data.description, hub: e.data.hub,
       town: e.data.town, townSlug: e.data.townSlug, publishDate: e.data.publishDate, updatedDate: e.data.updatedDate,
-      takeaways: e.data.takeaways, faqs: e.data.faqs, images: e.data.images,
+      takeaways: e.data.takeaways, faqs: e.data.faqs, images: e.data.images.filter((im) => !isWithdrawnImage(im.src)),
     },
   }));
+  for (const a of town) assertNoWithdrawnSupplier(a.id, a.entry.data, a.entry.body);
   const drip: SiteArticle[] = (await getCollection('resources', ({ data }) => data.published.getTime() <= now)).map((e) => {
     const d = e.data;
     const hub = hubOfSlug(d.slug, d.related_service);
@@ -70,10 +89,11 @@ async function allPublished(): Promise<SiteArticle[]> {
       data: {
         slug: d.slug, title: d.title, description: d.description, hub, town: t ? t.town : null, townSlug: t ? t.slug : null,
         publishDate: d.published, takeaways: [], faqs: d.faqs.map((f) => ({ q: f.question, a: f.answer })),
-        images: d.hero_image ? [{ src: d.hero_image, alt: d.title }] : [], seoTitle: d.seo_title, lead: d.hero_lead,
+        images: d.hero_image && !isWithdrawnImage(d.hero_image) ? [{ src: d.hero_image, alt: d.title }] : [], seoTitle: d.seo_title, lead: d.hero_lead,
       },
     };
   });
+  for (const a of drip) assertNoWithdrawnSupplier(a.id, a.entry.data, a.entry.body);
   const dripSlugs = new Set(drip.map((a) => a.data.slug));
   return [...town.filter((a) => !dripSlugs.has(a.data.slug)), ...drip];
 }

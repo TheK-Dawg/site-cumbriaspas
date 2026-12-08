@@ -76,7 +76,7 @@ For everyone else, Cumbria Spas sells [hot tub chemicals](/chemicals/) in small 
 
 Many systems, particularly commercial spas with plant rooms, still use sand filters, where the sand is changed about every two years. Cumbria Spas fits glass (pearl glass) filtration instead, changed about every ten years. It gives better water quality and needs roughly half the backflushing, which saves time and water.
 
-The filters inside a domestic tub are the ones checked at every service (step seven above). The Kubilų pasaulis wood-fired range uses a sand filter with a UV lamp.
+The filters inside a domestic tub are the ones checked at every service (step seven above).
 
 ## Parts, plant rooms and commercial hot tubs in Barrow in Furness
 

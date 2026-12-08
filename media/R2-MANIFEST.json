@@ -1351,7 +1351,7 @@
     "stove",
     "wood-fired"
    ],
-   "provenance": "dealer-range",
+   "provenance": "withdrawn",
    "folder": "wood-fired",
    "kind": "image",
    "width": 1239,
@@ -1359,7 +1359,12 @@
    "webKey": "cumbriaspas/wood-fired/web/live-site-square-wood-fired-tub-external-stove-courtyard.webp",
    "webUrl": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-square-wood-fired-tub-external-stove-courtyard.webp",
    "webWidth": 1239,
-   "webHeight": 654
+   "webHeight": 654,
+   "withdrawn": {
+    "date": "2026-12-08",
+    "reason": "old-site marketing imagery from the section for a company David says is not his manufacturer; never publish (src/data/withdrawn.json)",
+    "pickerEligible": false
+   }
   },
   {
    "key": "cumbriaspas/wood-fired/live-site-round-wood-fired-tub-night-blue-lighting.jpg",
@@ -1374,7 +1379,7 @@
     "round",
     "wood-fired"
    ],
-   "provenance": "dealer-range",
+   "provenance": "withdrawn",
    "folder": "wood-fired",
    "kind": "image",
    "width": 1239,
@@ -1382,7 +1387,12 @@
    "webKey": "cumbriaspas/wood-fired/web/live-site-round-wood-fired-tub-night-blue-lighting.webp",
    "webUrl": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-round-wood-fired-tub-night-blue-lighting.webp",
    "webWidth": 1239,
-   "webHeight": 654
+   "webHeight": 654,
+   "withdrawn": {
+    "date": "2026-12-08",
+    "reason": "old-site marketing imagery from the section for a company David says is not his manufacturer; never publish (src/data/withdrawn.json)",
+    "pickerEligible": false
+   }
   },
   {
    "key": "cumbriaspas/wood-fired/live-site-square-wood-fired-tub-integrated-stove-lakeside-deck.jpg",
@@ -1397,7 +1407,7 @@
     "stove",
     "wood-fired"
    ],
-   "provenance": "dealer-range",
+   "provenance": "withdrawn",
    "folder": "wood-fired",
    "kind": "image",
    "width": 389,
@@ -1405,7 +1415,12 @@
    "webKey": "cumbriaspas/wood-fired/web/live-site-square-wood-fired-tub-integrated-stove-lakeside-deck.webp",
    "webUrl": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-square-wood-fired-tub-integrated-stove-lakeside-deck.webp",
    "webWidth": 389,
-   "webHeight": 463
+   "webHeight": 463,
+   "withdrawn": {
+    "date": "2026-12-08",
+    "reason": "old-site marketing imagery from the section for a company David says is not his manufacturer; never publish (src/data/withdrawn.json)",
+    "pickerEligible": false
+   }
   },
   {
    "key": "cumbriaspas/wood-fired/live-site-round-wood-fired-tub-steps-chimney-garden.jpg",
@@ -1421,7 +1436,7 @@
     "steps",
     "wood-fired"
    ],
-   "provenance": "dealer-range",
+   "provenance": "withdrawn",
    "folder": "wood-fired",
    "kind": "image",
    "width": 416,
@@ -1429,7 +1444,12 @@
    "webKey": "cumbriaspas/wood-fired/web/live-site-round-wood-fired-tub-steps-chimney-garden.webp",
    "webUrl": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-round-wood-fired-tub-steps-chimney-garden.webp",
    "webWidth": 416,
-   "webHeight": 553
+   "webHeight": 553,
+   "withdrawn": {
+    "date": "2026-12-08",
+    "reason": "old-site marketing imagery from the section for a company David says is not his manufacturer; never publish (src/data/withdrawn.json)",
+    "pickerEligible": false
+   }
   },
   {
    "key": "cumbriaspas/wood-fired/live-site-wood-fired-tub-patio-palm.png",
@@ -1443,7 +1463,7 @@
     "patio",
     "wood-fired"
    ],
-   "provenance": "dealer-range",
+   "provenance": "withdrawn",
    "folder": "wood-fired",
    "kind": "image",
    "width": 896,
@@ -1451,7 +1471,12 @@
    "webKey": "cumbriaspas/wood-fired/web/live-site-wood-fired-tub-patio-palm.webp",
    "webUrl": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/live-site-wood-fired-tub-patio-palm.webp",
    "webWidth": 896,
-   "webHeight": 1003
+   "webHeight": 1003,
+   "withdrawn": {
+    "date": "2026-12-08",
+    "reason": "old-site marketing imagery from the section for a company David says is not his manufacturer; never publish (src/data/withdrawn.json)",
+    "pickerEligible": false
+   }
   },
   {
    "key": "cumbriaspas/wood-fired/live-site-small-thermowood-hot-tub.jpg",
@@ -1529,7 +1554,7 @@
     "sauna",
     "saunas"
    ],
-   "provenance": "dealer-range",
+   "provenance": "withdrawn",
    "folder": "saunas",
    "kind": "image",
    "width": 1024,
@@ -1537,7 +1562,12 @@
    "webKey": "cumbriaspas/saunas/web/live-site-cube-sauna-lit-glass-front.webp",
    "webUrl": "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/saunas/web/live-site-cube-sauna-lit-glass-front.webp",
    "webWidth": 1024,
-   "webHeight": 1172
+   "webHeight": 1172,
+   "withdrawn": {
+    "date": "2026-12-08",
+    "reason": "old-site marketing imagery from the section for a company David says is not his manufacturer; never publish (src/data/withdrawn.json)",
+    "pickerEligible": false
+   }
   },
   {
    "key": "cumbriaspas/saunas/live-site-sauna-wood-stove-door-close-up.jpg",
@@ -4358,6 +4388,13 @@
    "folder": "general",
    "kind": "web-copy",
    "messageId": "rG7lf04JbPJ8NG9rNiK.JQ-hQj1AAIAsJs"
+  }
+ ],
+ "withdrawn": [
+  {
+   "date": "2026-12-08",
+   "objects": 6,
+   "note": "R2 objects kept (archive); not referenced by the site. The drip worker lists R2 folders directly, so these remain in cumbriaspas/wood-fired and cumbriaspas/saunas until moved or banned in the worker."
   }
  ]
 }

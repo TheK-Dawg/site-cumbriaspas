@@ -49,7 +49,10 @@ const noForm = legal;
 const noMapRoutes = new Set(['/reviews/', '/gallery/', '/faq/', ...articles, '/terms-and-conditions/', '/privacy-policy/', ...stdPages, '/sitemap/', '/this-page-does-not-exist/']);
 
 const CTA = 'Contact by the quote form, call now, or by WhatsApp.';
-const MANUFACTURER = 'Cumbria Spas works in partnership with Kubilų pasaulis, the largest manufacturer in Lithuania of premium, luxury and custom hot tubs.';
+// 8 Dec 2026: the 4 Nov manufacturer sentence named a company David says is NOT his manufacturer. It is now banned, not
+// required: src/data/withdrawn.json lists the name patterns and the withdrawn photos, checked on text AND raw HTML.
+const WITHDRAWN = JSON.parse(readFileSync(new URL('../src/data/withdrawn.json', import.meta.url), 'utf8'));
+const withdrawnText = WITHDRAWN.textPatterns.map((p) => new RegExp(p, 'i'));
 const CUSTOMERS = 'Cumbria Spas serves residential and commercial customers of all types, from hotels to spas to leisure centres.';
 const banned = [
   [/—/, 'em dash'], [/\bguides?\b/i, '"guide(s)"'], [/free quote/i, '"free quote"'], [/get a quick quote/i, '"Get a Quick Quote"'],
@@ -58,7 +61,7 @@ const banned = [
   [/\badvice\b/i, '"advice"'], [/\bcheckout\b|\bbasket\b|add to cart/i, 'online checkout'], [/★|☆|\b\d(\.\d)? out of 5\b|five-star|5-star/i, 'stars/ratings'],
   [/google (review|listing|business)|find us on google/i, 'Google listing/reviews'], [/the only arctic/i, '"the only Arctic dealer"'],
   [/vat (reg(istration)?\.? )?number|company (reg(istration)? )?number/i, 'company/VAT number'], [/lorem|todo|example\.com/i, 'placeholder text'],
-  [/a lithuanian manufacturer/i, '"a Lithuanian manufacturer"'], [/arcticspas(cumbria)?\.co|myarcticspa/i, 'supplier website'],
+  ...withdrawnText.map((re) => [re, 'withdrawn supplier']), [/arcticspas(cumbria)?\.co|myarcticspa/i, 'supplier website'],
 ];
 const stopAnchor = /^(the|in|our|a|on|to|here|at)\b/i;
 
@@ -87,7 +90,7 @@ for (const [vp, size] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
     const broken = await page.evaluate(() => [...document.images].filter((i) => !i.closest('dialog') && !(i.matches('.hero__slide') && !i.getAttribute('src') && i.dataset.src) && (!i.complete || i.naturalWidth === 0)).map((i) => i.currentSrc || i.src));
     if (broken.length) fail(route, vp, `images not loaded: ${broken.slice(0, 3).join(', ')}`);
     await page.waitForTimeout(400);
-    const r = await page.evaluate(({ CTA, MANUFACTURER }) => {
+    const r = await page.evaluate(({ CTA }) => {
       const vis = (el) => { const s = getComputedStyle(el); const b = el.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && b.width > 0 && b.height > 0; };
       const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p[3] ?? 1 }; };
       const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
@@ -120,7 +123,6 @@ for (const [vp, size] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
         text,
         html: document.documentElement.outerHTML,
         cta: text.includes(CTA) || document.body.textContent.replace(/\s+/g, ' ').includes(CTA),
-        manufacturer: document.body.textContent.replace(/\s+/g, ' ').includes(MANUFACTURER),
         wa: (() => { const a = document.querySelector('a.wa'); return { present: !!a, visible: !!a && vis(a), href: !!a && a.href.startsWith('https://wa.me/447445450908') }; })(),
         footer: [...document.querySelectorAll('footer a')].map((a) => a.getAttribute('href')),
         btnPad: (() => { const b = document.querySelector('.hd__quote'); if (!b) return null; const c = getComputedStyle(b); return parseFloat(c.paddingTop) - parseFloat(c.paddingBottom); })(),
@@ -138,7 +140,7 @@ for (const [vp, size] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
         underlined: [...document.querySelectorAll('a')].filter((a) => vis(a) && !a.classList.contains('skip-link')).filter((a) => { const s = getComputedStyle(a); return s.textDecorationLine.includes('underline') || (parseFloat(s.borderBottomWidth) > 0 && s.borderBottomStyle !== 'none' && s.display.startsWith('inline') && !a.classList.contains('btn')); }).map((a) => a.textContent.trim().slice(0, 30)).slice(0, 4),
         brandLogo: [...document.querySelectorAll('img')].some((i) => /logo/i.test(i.src) && !/square\.jpg/.test(i.src)),
       };
-    }, { CTA, MANUFACTURER });
+    }, { CTA });
 
     if (r.h1 !== 1) fail(route, vp, `${r.h1} H1s`);
     if (r.overflow > 1) fail(route, vp, `horizontal overflow ${r.overflow}px`);
@@ -156,7 +158,9 @@ for (const [vp, size] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
     if (r.btnPad !== null && Math.abs(r.btnPad - 3) > 0.25) fail(route, vp, `header button padding not 12.5px / 9.5px (${r.btnPad}px)`);
     if (r.lfPad) { const d = parseFloat(r.lfPad[0]) - parseFloat(r.lfPad[1]); if (Math.abs(d - 0.5) > 0.2) fail(route, vp, `Formlane submit padding ${r.lfPad.join(' / ')}`); }
     if (r.credit !== 1) fail(route, vp, `footer credit links: ${r.credit}`);
-    if (!r.manufacturer) fail(route, vp, 'approved manufacturer sentence missing');
+    const rawHtml = await page.content();
+    for (const re of withdrawnText) if (re.test(rawHtml)) fail(route, vp, `raw HTML names the withdrawn supplier (${re})`);
+    for (const s of WITHDRAWN.imageStems) if (rawHtml.toLowerCase().includes(s.toLowerCase())) fail(route, vp, `withdrawn image ${s}`);
     if (!is404 && route !== '/thank-you/' && route !== '/sitemap/' && !r.cta) fail(route, vp, 'CTA line missing');
     if (!noForm.has(route) && !r.formSlot) fail(route, vp, 'quote form slot (#quote) missing');
     if (!noForm.has(route) && !r.contactId) fail(route, vp, 'id="contact" missing');

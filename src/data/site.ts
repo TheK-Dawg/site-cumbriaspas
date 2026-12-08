@@ -38,9 +38,11 @@ export const business = {
 /** The site-wide call to action, word for word (plan). */
 export const ctaLine = 'Contact by the quote form, call now, or by WhatsApp.';
 
-/** The approved manufacturer sentence, word for word (operator, 4 Nov 2026). */
-export const manufacturerLine =
-  'Cumbria Spas works in partnership with Kubilų pasaulis, the largest manufacturer in Lithuania of premium, luxury and custom hot tubs.';
+/*
+ * No manufacturer line. The 4 Nov 2026 "works in partnership with" sentence named a company David says is NOT his
+ * manufacturer (David via Vince, 8 Dec 2026). The wood-fired, electric and sauna ranges' maker is not named anywhere on
+ * the site, and that company's name may never return (scripts/qa.mjs and src/lib/articles.ts fail the build on it).
+ */
 
 /** Said in passing on every hub page (plan). */
 export const customersLine =
@@ -60,12 +62,12 @@ export interface Hub {
 
 /** The nine hubs, in the seed's services[] order: the four hot tub hubs first. */
 export const hubs: Hub[] = [
-  { slug: 'wood-fired-hot-tubs', name: 'Wood-Fired Hot Tubs', short: 'Wood-Fired Hot Tubs', blurb: 'Kubilų pasaulis wood-fired tubs with hydrotherapy jets and LED lights, heated by a stainless steel stove in about 2 to 4 hours.' },
+  { slug: 'wood-fired-hot-tubs', name: 'Wood-Fired Hot Tubs', short: 'Wood-Fired Hot Tubs', blurb: 'Wood-fired tubs with hydrotherapy jets and LED lights, heated by a stainless steel stove in about 2 to 4 hours.' },
   { slug: 'hot-tub-repair-and-servicing', name: 'Hot Tub Repair & Servicing', short: 'Repair & Servicing', blurb: 'Repairs, leaks, full services and plant-room maintenance for residential and commercial hot tubs across Cumbria, North Lancashire and North Yorkshire.' },
-  { slug: 'electric-hot-tubs', name: 'Electric Hot Tubs', short: 'Electric Hot Tubs', blurb: 'The same tub shapes as the wood-fired range with electric heating, for owners who want the tub kept at temperature.' },
+  { slug: 'electric-hot-tubs', name: 'Electric Hot Tubs', short: 'Electric Hot Tubs', blurb: 'Electric hot tubs that heat themselves, for owners who want the tub kept at temperature.' },
   { slug: 'hot-tub-installation', name: 'Hot Tub Installation', short: 'Installation', blurb: 'Delivery by 4x4 and trailer, lifting into place by HIAB crane, and in-house installs for commercial and mosaic-tiled spas.' },
   { slug: 'swimming-pools-and-swim-spas', name: 'Swimming Pools & Swim Spas', short: 'Pools & Swim Spas', blurb: 'Swimming pools from a Yorkshire pool manufacturer, GRP mosaic-tiled swim spas and the Arctic Spas saltwater swim spa.' },
-  { slug: 'saunas', name: 'Saunas', short: 'Saunas', blurb: 'Outdoor saunas from Kubilų pasaulis with spruce exteriors, alder benches, tinted glass fronts and LED lighting.' },
+  { slug: 'saunas', name: 'Saunas', short: 'Saunas', blurb: 'Outdoor saunas with spruce exteriors, alder benches, tinted glass fronts and LED lighting.' },
   { slug: 'arctic-spas-dealer', name: 'Arctic Spas Dealer', short: 'Arctic Spas', blurb: 'Cumbria Spas is an Arctic Spas dealer: sold, supplied, installed with an Arctic engineer, and maintained.' },
   { slug: 'commercial-and-mosaic-tiled-spas', name: 'Commercial & Mosaic-Tiled Spas', short: 'Commercial & Mosaic Spas', blurb: 'GRP mosaic-tiled spas and hydro spas with plant rooms, automated dosing and glass filtration, installed in-house.' },
   { slug: 'trade-and-holiday-park-hot-tubs', name: 'Trade and Holiday Park Hot Tubs', short: 'Trade & Holiday Parks', blurb: 'Trade prices for holiday parks, lodge and glamping sites ordering three or more hot tubs and saunas.' },

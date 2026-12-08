@@ -6,7 +6,7 @@
   "description": "Cumbria Spas (cumbriaspas.co.uk): full site on the approved preview 2 look. Astro static build on a Cloudflare Worker.",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/guard-supplier.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check": "node scripts/qa.mjs",

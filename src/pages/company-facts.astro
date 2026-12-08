@@ -11,7 +11,7 @@
  */
 import Base from '../layouts/Base.astro';
 import LegalPage from '../components/LegalPage.astro';
-import { business, hubs, hubHref, pages, manufacturerLine, customersLine, serviceCoverage } from '../data/site';
+import { business, hubs, hubHref, pages, customersLine, serviceCoverage } from '../data/site';
 const toc = [
   ['business', 'Business details'], ['contact-details', 'Contact details'], ['services', 'Services'],
   ['coverage', 'Areas covered'], ['partners', 'Manufacturers and dealerships'], ['policies', 'Policies'],
@@ -50,7 +50,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' },
     <p>Hot tub repair and servicing covers {serviceCoverage}. Hot tubs, saunas, swimming pools and swim spas are delivered to customers throughout the UK. The full town list is on the <a href={pages.areas.href}>areas covered page</a>.</p>
 
     <h2 id="partners">Manufacturers and dealerships</h2>
-    <p>{manufacturerLine} Cumbria Spas is also an <a href="/arctic-spas-dealer/">Arctic Spas dealer</a>, installing each Arctic Spa with one of Arctic's own engineers; a dealer for a UK manufacturer of mosaic-tiled spas, pools and swim spas; and a dealer for a Yorkshire swimming pool manufacturer.</p>
+    <p>Cumbria Spas sells wood-fired and electric hot tubs and outdoor saunas. It is also an <a href="/arctic-spas-dealer/">Arctic Spas dealer</a>, installing each Arctic Spa with one of Arctic's own engineers; a dealer for a UK manufacturer of mosaic-tiled spas, pools and swim spas; and a dealer for a Yorkshire swimming pool manufacturer.</p>
 
     <h2 id="policies">Policies</h2>
     <ul>

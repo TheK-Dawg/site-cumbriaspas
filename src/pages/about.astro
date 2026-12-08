@@ -20,7 +20,7 @@ import ServicesGrid from '../components/ServicesGrid.astro';
 import Gallery from '../components/Gallery.astro';
 import AreasCovered from '../components/AreasCovered.astro';
 import QuoteForm from '../components/QuoteForm.astro';
-import { manufacturerLine, customersLine } from '../data/site';
+import { customersLine } from '../data/site';
 import { picks, pick } from '../lib/media';
 const imgs = picks('about', 3);
 const trade = pick('trade-and-holiday-park-hot-tubs', 0);
@@ -72,9 +72,9 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }]
 
   <Feature
     id="partners"
-    heading="The manufacturers behind the range"
+    heading="The ranges and dealerships"
     body={[
-      `${manufacturerLine} It makes the wood-fired hot tubs, the electric hot tubs and the saunas, and David deals with it directly.`,
+      'Cumbria Spas sells wood-fired and electric hot tubs and outdoor saunas, and David deals with every customer directly.',
       'Cumbria Spas is also an Arctic Spas dealer, installing each Arctic Spa with one of Arctic\'s own engineers; a dealer for a UK manufacturer of mosaic-tiled spas, pools and swim spas; and a dealer for a Yorkshire swimming pool manufacturer.',
       'It has supplied and serviced many holiday parks, and set out to offer them something different: <a href="/trade-and-holiday-park-hot-tubs/">trade prices on hot tubs and saunas</a>.',
     ]}
