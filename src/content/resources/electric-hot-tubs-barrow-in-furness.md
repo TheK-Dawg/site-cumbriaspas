@@ -1,7 +1,7 @@
 ---
 title: "Electric Hot Tubs in Barrow in Furness"
 slug: "electric-hot-tubs-barrow-in-furness"
-description: "Electric hot tubs in Barrow in Furness from Cumbria Spas, established 2013: Kubilų pasaulis shapes, heat-up, delivery and servicing. Contact for a quote."
+description: "Electric hot tubs in Barrow in Furness from Cumbria Spas, established 2013: heat-up, the 40°C governor, delivery and servicing. Contact for a quote."
 seo_title: "Electric Hot Tubs in Barrow in Furness | Arctic Spas Dealer"
 hero_lead: "Barrow in Furness sits inside our Cumbria service and repair area, so the hot tub specialist that supplies your electric tub can service it afterwards. Contact Cumbria Spas by the quote form, call now, or by WhatsApp."
 category: "Electric Hot Tubs"
@@ -19,9 +19,9 @@ published: "2026-11-21"
  <li>How delivery is planned around tight gates and garden routes</li>
  </ul>
 </div>
-<p>Trading since 2013, we supply electric tubs and <a href="https://cumbriaspas.co.uk/resources/wood-fired-hot-tubs-barrow-in-furness/" title="Wood-Fired Hot Tubs in Barrow in Furness">off grid hot tubs in Barrow in Furness</a> in the same Kubilų pasaulis shapes, and we service what we sell across Cumbria, North Lancashire and North Yorkshire.</p>
+<p>Trading since 2013, we supply electric tubs and <a href="https://cumbriaspas.co.uk/resources/wood-fired-hot-tubs-barrow-in-furness/" title="Wood-Fired Hot Tubs in Barrow in Furness">off grid hot tubs in Barrow in Furness</a>, and we service what we sell across Cumbria, North Lancashire and North Yorkshire.</p>
 <p>Contact Cumbria Spas by the quote form, call now, or by WhatsApp for a quote on your Barrow in Furness tub, and see it on video first.</p>
-<h2>Wood-Fired Hot Tub Options</h2><p>An electric hot tub has one awkward fact. It is slow to heat from cold. A wood-fired tub reaches temperature in about 2 to 4 hours, while an electric tub takes 14 to 16 hours. That is the trade.</p><p>Many buyers start with the wood-fired range and decide they want the same look without feeding a stove. The electric range gives them that. Cumbria Spas works in partnership with Kubilų pasaulis, the largest manufacturer in Lithuania of premium, luxury and custom hot tubs. The electric tubs come from that same manufacturer, in the same shapes as the wood-fired tubs.</p><p>What you gain is convenience. No firewood to stack. No stove to tend. Electric tubs are governed to about 40°C, so the water holds a steady bathing temperature once it gets there. Choose electric if you want the tub kept ready. Choose wood-fired if you want it hot by this evening from cold.</p>
+<h2>Wood-Fired Hot Tub Options</h2><p>An electric hot tub has one awkward fact. It is slow to heat from cold. A wood-fired tub reaches temperature in about 2 to 4 hours, while an electric tub takes 14 to 16 hours. That is the trade.</p><p>Many buyers start with the wood-fired range and decide they would rather not feed a stove. The electric range gives them that.</p><p>What you gain is convenience. No firewood to stack. No stove to tend. Electric tubs are governed to about 40°C, so the water holds a steady bathing temperature once it gets there. Choose electric if you want the tub kept ready. Choose wood-fired if you want it hot by this evening from cold.</p>
 <div data-lmb="cta" class="lmb-cta">
  <p class="lmb-cta__line"><strong>Contact Cumbria Spas by the quote form, call now, or by WhatsApp to see videos of the electric hot tub that fits your Barrow in Furness garden before you decide.</strong></p>
  <p class="lmb-cta__action"><a href="https://cumbriaspas.co.uk/electric-hot-tubs-barrow-in-furness/#contact" class="lmb-cta__button lmb-cta__button--quote">Quick Quote Online</a><a href="tel:+447445450908" class="lmb-cta__button lmb-cta__button--call" style="background:#000000;color:#ffffff;white-space:nowrap;display:inline-block;width:auto;">Call Now: <span style="white-space:nowrap;">0744 5450908</span></a></p>
