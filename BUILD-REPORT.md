@@ -267,3 +267,40 @@ Mobile 100 is not reachable without changing the hero: the first slide (254 KiB,
 element and is shown at or below its own resolution on phones; under simulated slow 4G it alone costs about 1.3 s.
 What changed and why: see DECISIONS.md "7 Dec 2026: page speed". Visual check: full-page screenshots of 7 routes at
 390px and 1440px, old vs new build, identical layout geometry; pixel differences are resampling noise inside photos.
+
+## RESPONSIVE BACKGROUNDS round (7-8 Dec 2026, Vince: mobile-specific images, no visible change)
+Commit `b23ef38`; Worker `site-cumbriaspires-preview2` version `f1ee1321` (deployed from this checkout at HEAD at
+01:14Z 8 Dec, after the push-triggered deploy had not arrived in 10 min). Rollback target: `0b3e1267`.
+
+Lighthouse 13.5.0 (local install), live apex homepage, Chrome pinned to the Cloudflare IP, every run checked to have
+loaded this build. Same method before and after.
+
+| | Before (5 runs, live 5d338b0) | After (5 runs, live b23ef38) |
+|---|---|---|
+| Mobile performance | 87 / 92 / 92 / 87 / 92 (median 92) | 95 / 91 / 95 / 90 / 95 (median 95) |
+| Mobile LCP | 3.18-3.94 s (median 3.27 s) | 2.73-3.48 s (median 2.75 s) |
+| Mobile transfer | 1,654 KiB | 1,192 KiB |
+| Desktop performance | 99 on all 5 | 99 on all 5 |
+| Accessibility / BP / SEO | 100 / 100 / 100 | 100 / 100 / 100 |
+
+LCP image on phones (390 and 412px, DPR 1-3): home, gallery, resources 254 -> 165 KiB; contact 335 -> 181; about
+70 -> 27; electric 99 -> 46; commercial 238 -> 202; the saunas-kendal article 248 KiB (R2 JPEG) -> 151 KiB. Portrait
+heroes (wood-fired hub, reviews) cannot be cropped on a phone (the box shows most of the width) and are unchanged.
+Desktop: portrait heroes get a letterbox crop (wood-fired hub 253 -> 189 KiB, reviews 215 -> 162); landscape heroes
+keep the 1600px file (see DECISIONS: a 1320px file saves 4.5 KiB at equal fidelity and visibly loses texture).
+
+**Mobile 100: not reached.** The remaining cost is the first slide itself: 165 KiB at the web copy's density, which
+on a 412px DPR 1.75 phone is already below one image pixel per device pixel (0.83). A smaller file means a softer
+photo. Lighthouse's remaining "image delivery" items on mobile are compression suggestions (lower quality), which
+this round declines by rule.
+
+Checks: photo screenshots (bare, overlay and copy hidden) of hero slides 1-3, CTA band and article hero, 7 routes x
+6 viewports, old vs new: same frame, Laplacian sharpness within +-2% (the article hero, from a JPEG original, at
+-5 to -14% at full opacity is within 0.4% as shown at 28%); layout boxes and page heights identical on 12 routes x 4
+viewports, CLS 0; 12 routes x 12 viewports: 0 images below the old density, 0 phone loads of a desktop-sized
+background; all 4,920 content-image picks (cards, gallery, features) correctly sized, so left unchanged; slide order,
+5.5 s timing and fade unchanged, phones fetch only phone crops, reduced motion fetches slide 1 only. `qa.mjs`: 32
+routes x 2 viewports, failure list identical to the old build (60 expected post-go-live robots flags + the 2 open
+content flags). Trade-off: on DPR 2.6-3 phones and 2x desktops, when a hero photo also shows lower down at full
+size, the page now fetches the crop and the full file (the old page reused one file): +1-2% total image bytes after
+load at those densities; -3 to -8% at the others.
