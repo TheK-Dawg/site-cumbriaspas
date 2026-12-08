@@ -56,7 +56,7 @@ const businessNode: Record<string, unknown> = {
   url: `${origin}/`,
   telephone: '+44 7445 450908',
   image: new URL('/images/square.jpg', Astro.site).href,
-  logo: new URL('/images/square.jpg', Astro.site).href,
+  logo: new URL('/img/brand/cumbria-spas-original-5c5020b453.png', Astro.site).href,
   foundingDate: String(business.founded),
   address: { '@type': 'PostalAddress', streetAddress: business.street, addressLocality: business.town, addressRegion: business.region, postalCode: business.postcode, addressCountry: 'GB' },
   areaServed: [serviceCoverage, ...towns.map((t) => t.town)].map((name) => ({ '@type': 'Place', name })),

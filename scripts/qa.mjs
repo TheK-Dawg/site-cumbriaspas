@@ -138,7 +138,7 @@ for (const [vp, size] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
         lowContrast: lowContrast.slice(0, 6),
         // Style law: no underlined links (text-decoration or a bottom border drawn as an underline).
         underlined: [...document.querySelectorAll('a')].filter((a) => vis(a) && !a.classList.contains('skip-link')).filter((a) => { const s = getComputedStyle(a); return s.textDecorationLine.includes('underline') || (parseFloat(s.borderBottomWidth) > 0 && s.borderBottomStyle !== 'none' && s.display.startsWith('inline') && !a.classList.contains('btn')); }).map((a) => a.textContent.trim().slice(0, 30)).slice(0, 4),
-        brandLogo: [...document.querySelectorAll('img')].some((i) => /logo/i.test(i.src) && !/square\.jpg/.test(i.src)),
+        brandLogo: [...document.querySelectorAll('img')].some((i) => /logo/i.test(i.src) && !/square\.jpg|\/img\/brand\//.test(i.src)),
       };
     }, { CTA });
 

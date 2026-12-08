@@ -1,7 +1,7 @@
 ---
 /**
  * Header. The v3 floating white pill inside the hero: his logo alone left
- * (the stacked square.jpg wordmark from the approved preview 2), the nav
+ * (David's original rectangular logo, cropped as-is, 8 Dec 2026), the nav
  * centre with a Services dropdown listing every hub plus Chemicals and Parts
  * (content law), his phone number + Quick Quote Online pill right. Fixed,
  * gains a stronger shadow once scrolled. Below 1240px the nav folds into the
@@ -19,7 +19,7 @@ const isService = hubs.some((h) => path.startsWith(hubHref(h.slug))) || path.sta
   <div class="hd__wrap container">
     <div class="hd__row">
       <a href="/" class="hd__brand" aria-label={`${business.name}, home`}>
-        <img class="hd__logo" src="/img/square-56.webp" srcset="/img/square-56.webp 1x, /img/square-112.webp 2x, /img/square-168.webp 3x" alt="" width="56" height="56" />
+        <img class="hd__logo" src="/img/brand/cumbria-spas-original-5c5020b453-96w.webp" srcset="/img/brand/cumbria-spas-original-5c5020b453-96w.webp 96w, /img/brand/cumbria-spas-original-5c5020b453-192w.webp 192w, /img/brand/cumbria-spas-original-5c5020b453-288w.webp 288w" sizes="(max-width: 1023px) 89px, 96px" alt="" width="540" height="294" />
       </a>
 
       <nav class="hd__nav" aria-label="Main">
@@ -75,8 +75,9 @@ const isService = hubs.some((h) => path.startsWith(hubHref(h.slug))) || path.sta
   }
   .hd[data-stuck] .hd__row { box-shadow: 0 10px 34px rgb(31 65 111 / 0.22); }
   .hd__brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; line-height: 1; }
-  /* His logo is a white-ground JPG: multiply drops the white into the header bar, no frame. */
-  .hd__logo { width: 56px; height: 56px; object-fit: contain; mix-blend-mode: multiply; }
+  /* David's original logo (3 Dec), cropped from his white-ground image as-is: the header bar is white,
+     so it shows unblended at its true colours and proportions (540x294). */
+  .hd__logo { display: block; height: 52px; width: auto; }
   .hd__nav { display: flex; gap: 20px; font-size: 0.9375rem; font-weight: 600; margin-left: auto; }
   .hd__phone { font-weight: 700; font-size: 0.9375rem; color: var(--teal); margin-right: 16px; white-space: nowrap; }
   .hd__phone:hover { color: var(--sky-deep); }
@@ -141,7 +142,7 @@ const isService = hubs.some((h) => path.startsWith(hubHref(h.slug))) || path.sta
     .hd__wrap { padding-top: 10px; }
     .hd__row { height: 60px; padding-left: 18px; }
     /* Logo sits fully inside the pill's rounded end on tablet/phone. */
-    .hd__logo { width: 48px; height: 48px; }
+    .hd__logo { height: 48px; }
   }
   @media (max-width: 640px) {
     .hd__right { display: none; }

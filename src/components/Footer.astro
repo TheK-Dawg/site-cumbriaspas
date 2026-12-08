@@ -26,7 +26,7 @@ const year = new Date().getFullYear();
       <div class="ft__grid">
         <div class="ft__brand">
           <a href="/" class="ft__logo" aria-label={`${business.name}, home`}>
-            <img src="/img/square-84.webp" srcset="/img/square-84.webp 1x, /img/square-168.webp 2x, /img/square-252.webp 3x" alt={business.name} width="96" height="96" loading="lazy" decoding="async" />
+            <img src="/img/brand/cumbria-spas-original-5c5020b453-200w.webp" srcset="/img/brand/cumbria-spas-original-5c5020b453-200w.webp 200w, /img/brand/cumbria-spas-original-5c5020b453-400w.webp 400w, /img/brand/cumbria-spas-original-5c5020b453.png 540w" sizes="200px" alt={business.name} width="540" height="294" loading="lazy" decoding="async" />
           </a>
           <p class="ft__tag">Hot tubs, spas, saunas, pools and hot tub servicing, established in {business.founded}.</p>
           <ul class="ft__nap">
@@ -83,9 +83,10 @@ const year = new Date().getFullYear();
   .ft { padding: 0 0 var(--inset); background: var(--page); }
   .ft__slab { background: var(--teal-deep); color: var(--on-dark); padding: clamp(40px, 5vw, 64px) 0 28px; overflow: hidden; }
   .ft__grid { display: grid; grid-template-columns: 1.5fr 1.1fr 0.9fr 0.8fr; gap: 36px 40px; align-items: start; }
-  /* His logo is a white-ground JPG: it sits on its own white rounded tile on the deep blue. */
-  .ft__logo { display: inline-block; background: #fff; border-radius: var(--radius); padding: 6px; margin-bottom: 18px; }
-  .ft__logo img { width: 84px; height: 84px; object-fit: contain; }
+  /* David's original logo is its own white rectangle (cropped as-is): it shows on the deep blue
+     unframed and unrecoloured, no added tile. */
+  .ft__logo { display: inline-block; margin-bottom: 18px; line-height: 0; }
+  .ft__logo img { display: block; width: 200px; height: auto; }
   .ft__tag { color: var(--muted-dark); max-width: 44ch; font-size: 0.9375rem; margin-bottom: 18px; }
   .ft__nap { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 0.9375rem; }
   .ft__nap li { display: grid; grid-template-columns: 84px 1fr; gap: 12px; }
