@@ -8,6 +8,22 @@
 import MapEmbed from './MapEmbed.astro';
 import towns from '../data/towns.json';
 import { business, serviceCoverage, customersLine } from '../data/site';
+
+/**
+ * `principal` (homepage only, Vince 14 Dec 2026): show just these already-listed
+ * towns plus a "View all areas we cover" link to /areas/, instead of the full
+ * plain-text list (Google keyword-stuffing guidance on blocks of place names).
+ * Every other page omits it and keeps the full list unchanged.
+ */
+interface Props { principal?: string[] }
+const { principal } = Astro.props;
+const list = principal
+  ? principal.map((name) => {
+      const t = towns.find((x) => x.town === name);
+      if (!t) throw new Error(`AreasCovered: "${name}" is not in towns.json`);
+      return t;
+    })
+  : towns;
 ---
 <section class="ar section-areas on-light" id="areas" data-section="areas">
   <div class="ar__slab slab">
@@ -20,9 +36,10 @@ import { business, serviceCoverage, customersLine } from '../data/site';
       <MapEmbed query={business.mapAreaQuery} label="Kirkby-in-Furness, Cumbria" zoom={9} class="ar__map" />
     </div>
     <div class="container">
-      <ul class="ar__towns" aria-label="Towns served">
-        {towns.map((t) => <li>{t.town}</li>)}
+      <ul class:list={['ar__towns', { 'ar__towns--short': principal }]} aria-label={principal ? 'Main towns served' : 'Towns served'}>
+        {list.map((t) => <li>{t.town}</li>)}
       </ul>
+      {principal && <a href="/areas/" class="ar__all" data-cta="areas-all">View all areas we cover</a>}
     </div>
   </div>
 </section>

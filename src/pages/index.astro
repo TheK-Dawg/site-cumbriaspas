@@ -136,10 +136,18 @@ const showroom = pick('home', 1);
 
   <OutdoorKitchens />
 
-  <AreasCovered />
+  <AreasCovered principal={['Kirkby-in-Furness', 'Barrow in Furness', 'Ulverston', 'Kendal', 'Lancaster']} />
 
   <QuoteForm
     heading="Ask about a hot tub, spa or sauna"
     lead="Tell us what you are looking for and where it will go, and Cumbria Spas will come back to you with prices."
   />
 </Base>
+
+<style>
+  /* Homepage-only short areas list (AreasCovered `principal`); kept here so the
+     full-list pages ship byte-identical CSS. */
+  :global(#areas .ar__towns--short) { columns: auto; display: flex; flex-wrap: wrap; gap: 0 28px; }
+  :global(#areas .ar__towns--short li) { border-bottom: 0; }
+  :global(#areas .ar__all) { display: inline-block; margin-top: 14px; font-weight: 600; color: var(--teal-deep); text-decoration: underline; text-underline-offset: 3px; }
+</style>
