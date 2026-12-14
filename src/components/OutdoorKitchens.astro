@@ -64,6 +64,14 @@ const posterSet = (v: (typeof data.videos)[number]) => v.posterWidths.map((w) =>
 
 <style>
   .ok { background: var(--page); padding: 0 0 var(--pad-med); }
+  /* House rule (Vince, 14 Dec): right-hand text never starts above the heading. The shared .sh header bottom-aligns
+     (align-items: end), which pushed this long lead above the title. Here only: top-align the two columns, then nudge
+     the lead down 0.25em, because at the same box top its first line's ink sits ~1-1.5px above the larger heading's
+     (17px/1.6 vs 38-42px/1.12). Phones stack heading-first via the shared rule. Scoped to this section on purpose. */
+  @media (min-width: 901px) {
+    .ok .sh { align-items: start; }
+    .ok .sh__lead { padding-top: 0.25em; }
+  }
   .ok__vids { display: grid; grid-template-columns: minmax(0, 3.16fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 16px; }
   .ok__vid { margin: 0; }
   .ok__frame { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--teal-ink); box-shadow: var(--shadow-card); }
