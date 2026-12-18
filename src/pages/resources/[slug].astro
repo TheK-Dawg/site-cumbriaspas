@@ -91,7 +91,13 @@ const others = (await publishedArticles()).filter((e) => e.id !== article.id);
 const related = [...others.filter((e) => e.data.hub === d.hub), ...others.filter((e) => e.data.hub !== d.hub)].slice(0, 2);
 const url = new URL(href, Astro.site).href;
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Resources', href: '/resources/' }, { name: d.title, href }];
+// A drip service page (a service in a town) carries a Service node beside its Article (which keeps its about.Service); a guide
+// (its slug is a question) and a hand-written town article only the Article (claude-seo-engine D-2026-12-18-401, RFS-01e24065:
+// the Jev gate requires Service on service pages). The engine's files are kind 'drip'; the hand-written ones are kind 'town'.
+const isServicePage = article.kind === 'drip' && !/^(?:what|whats|how|why|when|where|who|which|can|could|do|does|did|is|are|was|were|should|will|would|has|have|in-what)-/.test(d.slug);
+const townServed = (d.title.match(/\bin ([A-Z][\w'’&-]*(?:[ -][\w'’&-]+)*)$/) || [])[1];
 const schema = [
+  ...(isServicePage ? [{ '@type': 'Service', '@id': `${url}#service`, name: d.title, ...(hub ? { serviceType: hub.name } : {}), provider: { '@id': `${business.url}/#business` }, ...(townServed ? { areaServed: { '@type': 'City', name: townServed } } : {}), url }] : []),
   {
     '@type': 'Article', '@id': `${url}#article`, headline: d.title, description: d.description, mainEntityOfPage: url,
     datePublished: d.publishDate.toISOString(), dateModified: (d.updatedDate ?? d.publishDate).toISOString(),
