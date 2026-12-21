@@ -20,7 +20,7 @@ hero_image: "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/hot
  <li>How wood-fired tubs, Arctic Spas and mosaic-tiled spas are installed</li>
  </ul>
 </div>
-<p>Cumbria Spas has been trading since 2013, and the business that sells electric hot tubs in Bedale is the same one that services and repairs them afterwards.</p>
+<p>Cumbria Spas has been trading since 2013, and the business that sells <a href="https://cumbriaspas.co.uk/resources/electric-hot-tubs-bedale/" title="Electric Hot Tubs in Bedale">electric hot tubs in Bedale</a> is the same one that services and repairs them afterwards.</p>
 <p>Get a quote from Cumbria Spas for your Bedale tub before the next soak: contact us by the quote form, call now, or by WhatsApp on the same number as the phone.</p>
 
 <figure><img src="https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/hot-tub-repair-servicing/adding-sanitiser-tablet-hot-tub-d7bc8276.webp" alt="Hot Tub Repair &amp; Servicing" loading="lazy"></figure>
