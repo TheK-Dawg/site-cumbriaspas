@@ -21,7 +21,7 @@ hero_image: "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/woo
  <li>Sizing the tub, stove and step-in space for your garden</li>
  </ul>
 </div>
-<p>Cumbria Spas has been trading since 2013, supplying wood-fired hot tubs and electric hot tubs in Bedale and across North Yorkshire to residential and commercial customers of all types, from hotels to spas to leisure centres.</p>
+<p>Cumbria Spas has been trading since 2013, supplying wood-fired hot tubs and <a href="https://cumbriaspas.co.uk/resources/electric-hot-tubs-bedale/" title="Electric Hot Tubs in Bedale">electric hot tubs in Bedale</a> and across North Yorkshire to residential and commercial customers of all types, from hotels to spas to leisure centres.</p>
 <p>Contact Cumbria Spas about your Bedale garden by the quote form, call now, or by WhatsApp, and see videos of your actual tub before you buy.</p>
 
 <figure><img src="https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired-hot-tubs/wood-fired-square-tub-jets-running-chimney-patio--rDo7wEX5a1.0oiA6tanreg-hdL1AAIAsJs.jpg" alt="Wood-Fired Hot Tubs" loading="lazy"></figure>
