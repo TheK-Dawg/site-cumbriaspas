@@ -48,8 +48,8 @@ export default {
     if ((headers.get('content-type') || '').includes('text/html')) {
       return new HTMLRewriter()
         .on('meta[name="robots"]', { element(e) { e.setAttribute('content', NOINDEX); } })
-        // Olympus (project 02143a15…) is registered for the apex origin only: drop its tag off-apex.
-        .on('script[data-project="02143a15-04ba-429e-abf0-51276a157e6e"]', { element(e) { e.remove(); } })
+        // Olympus (project c8d720f3…) is installed for the apex origin only: drop its tag off-apex.
+        .on('script[data-project="c8d720f3-0d81-4841-9592-600ff6b435ff"]', { element(e) { e.remove(); } })
         .transform(out);
     }
     return out;
