@@ -21,7 +21,7 @@ hero_image: "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/arc
  <li>How Arctic insulation and frost protection handle a North Yorkshire winter</li>
  </ul>
 </div>
-<p>Cumbria Spas has traded since 2013, serving residential and commercial customers from hotels to spas to leisure centres, and the firm that can supply a commercial spa in Bedale stays answerable for your Arctic Spa long after handover.</p>
+<p>Cumbria Spas has traded since 2013, serving residential and commercial customers from hotels to spas to leisure centres, and the firm that can supply a <a href="https://cumbriaspas.co.uk/resources/commercial-and-mosaic-tiled-spas-bedale/" title="Commercial &amp; Mosaic-Tiled Spas in Bedale">commercial spa in Bedale</a> stays answerable for your Arctic Spa long after handover.</p>
 <p>Get a no-obligation quote from Cumbria Spas for your Arctic Spa in Bedale and see the order of work set out first: contact by the quote form, call now, or by WhatsApp.</p>
 
 <figure><img src="https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/arctic-spas-dealer/_hero/acrylic-hot-tub-snowy-garden-winter-ca0029b4-hero.webp" alt="Arctic Spas Dealer" loading="lazy"></figure>
