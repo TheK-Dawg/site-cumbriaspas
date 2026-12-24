@@ -20,7 +20,7 @@ hero_image: "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/swi
  <li>Who installs each product, from Arctic engineers to in-house plant rooms</li>
  </ul>
 </div>
-<p>We have traded since 2013, for residential and commercial customers of all types, from hotels to spas to leisure centres, and the plant room behind a commercial spa in Bedale is installed by us.</p>
+<p>We have traded since 2013, for residential and commercial customers of all types, from hotels to spas to leisure centres, and the plant room behind a <a href="https://cumbriaspas.co.uk/resources/commercial-and-mosaic-tiled-spas-bedale/" title="Commercial &amp; Mosaic-Tiled Spas in Bedale">commercial spa in Bedale</a> is installed by us.</p>
 <p>Book a consultation with Cumbria Spas about a swim spa or pool for your Bedale home: contact by the quote form, call now, or by WhatsApp.</p>
 
 <figure><img src="https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/swimming-pools-swim-spas/2026-10-20-011-dealer-range-mosaic-swim-spa-swimmer-indoor-timber-room.jpg" alt="Swimming Pools &amp; Swim Spas" loading="lazy"></figure>
