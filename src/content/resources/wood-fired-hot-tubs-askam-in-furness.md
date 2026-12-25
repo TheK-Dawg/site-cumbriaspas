@@ -20,7 +20,7 @@ hero_image: "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/woo
  <li>What your base, water supply and socket need before delivery</li>
  </ul>
 </div>
-<p>Cumbria Spas has been trading since 2013, with David as its owner. We sell, install and look after what we supply, for residential and commercial customers from hotels to spas to leisure centres, and hot tub repairs in Askam in Furness are covered across Cumbria, North Lancashire and North Yorkshire.</p>
+<p>Cumbria Spas has been trading since 2013, with David as its owner. We sell, install and look after what we supply, for residential and commercial customers from hotels to spas to leisure centres, and <a href="https://cumbriaspas.co.uk/resources/hot-tub-repair-and-servicing-askam-in-furness/" title="Hot Tub Repair &amp; Servicing in Askam in Furness">hot tub repairs in Askam in Furness</a> are covered across Cumbria, North Lancashire and North Yorkshire.</p>
 <p>Contact Cumbria Spas by the quote form, call now, or by WhatsApp to get a quote for your Askam in Furness tub and see videos of the actual one.</p>
 
 <figure><img src="https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired-hot-tubs/wood-fired-round-charcoal-tub-chimney-steps-garden--rN1cpXK8v3ScO0LptFGW7w-hYL1AAIAsJs.jpg" alt="Wood-Fired Hot Tubs" loading="lazy"></figure>
