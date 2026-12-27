@@ -19,7 +19,7 @@ hero_image: "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/ele
  <li>How the delivery route is planned before your tub leaves us</li>
  </ul>
 </div>
-<p>Trading since 2013 and working across Cumbria, we can also talk you through a swim spa in Askam in Furness if a longer pool is part of the plan.</p>
+<p>Trading since 2013 and working across Cumbria, we can also talk you through a <a href="https://cumbriaspas.co.uk/resources/swimming-pools-and-swim-spas-askam-in-furness/" title="Swimming Pools &amp; Swim Spas in Askam in Furness">swim spa in Askam in Furness</a> if a longer pool is part of the plan.</p>
 <p>To get a no-obligation quote from Cumbria Spas for your Askam in Furness garden, contact by the quote form, call now, or by WhatsApp, which is the same number as the phone.</p>
 
 <figure><img src="https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/electric-hot-tubs/acrylic-hot-tub-blue-led-lighting-0a3ea20c.webp" alt="Electric Hot Tubs" loading="lazy"></figure>
