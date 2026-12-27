@@ -20,7 +20,7 @@ hero_image: "https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/hot
  <li>The level base a filled hot tub needs before delivery</li>
  </ul>
 </div>
-<p>Cumbria Spas has been trading since 2013 and has worked in the area since 2013, installing hot tubs and supplying saunas, swimming pools and swim spas in Askam in Furness for residential and commercial customers of all types, from hotels to spas to leisure centres.</p>
+<p>Cumbria Spas has been trading since 2013 and has worked in the area since 2013, installing hot tubs and supplying saunas, swimming pools and <a href="https://cumbriaspas.co.uk/resources/swimming-pools-and-swim-spas-askam-in-furness/" title="Swimming Pools &amp; Swim Spas in Askam in Furness">swim spas in Askam in Furness</a> for residential and commercial customers of all types, from hotels to spas to leisure centres.</p>
 <p>Get a quote from Cumbria Spas for your Askam in Furness garden and see the actual tub on WhatsApp first: contact by the quote form, call now, or by WhatsApp.</p>
 
 <figure><img src="https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/hot-tub-installation/covered-hot-tub-timber-deck-garden-6d8381f0.webp" alt="Hot Tub Installation" loading="lazy"></figure>
