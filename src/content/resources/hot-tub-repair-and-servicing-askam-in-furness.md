@@ -2,7 +2,7 @@
 title: "Hot Tub Repair & Servicing in Askam in Furness"
 slug: "hot-tub-repair-and-servicing-askam-in-furness"
 description: "Hot tub repair and servicing in Askam in Furness from Cumbria Spas: nine-step service, leak tracing, dosing checks and plant rooms. Contact us for a quote."
-seo_title: "Hot Tub Repair & Servicing in Askam in Furness (2026)"
+seo_title: "Hot Tub Repair & Servicing in Askam in Furness"
 hero_lead: "Every service follows the same nine steps, and leaks are traced before any repair is quoted. For Cumbria Spas, the hot tub specialist for residential and commercial spas, contact by the quote form, call now, or by WhatsApp."
 category: "Hot Tub Repair & Servicing"
 tag: "Askam in Furness"

@@ -2,7 +2,7 @@
 title: "Saunas in Kirkby-in-Furness"
 slug: "saunas-kirkby-in-furness"
 description: "Saunas in Kirkby-in-Furness from Cumbria Spas, trading since 2013: spruce exteriors, alder benches, Harvia chimney. Contact by quote form, phone or WhatsApp."
-seo_title: "Saunas in Kirkby-in-Furness | Talk to David (2026)"
+seo_title: "Saunas in Kirkby-in-Furness | Talk to David"
 hero_lead: "A spruce and alder sauna with tempered tinted glass and a Harvia chimney, supplied and installed by one firm trading since 2013. Contact Cumbria Spas, your sauna installer, by the quote form, call now, or by WhatsApp."
 category: "Saunas"
 tag: "Kirkby-in-Furness"

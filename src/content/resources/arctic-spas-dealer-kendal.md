@@ -2,7 +2,7 @@
 title: "Arctic Spas Dealer in Kendal"
 slug: "arctic-spas-dealer-kendal"
 description: "Cumbria Spas, Arctic Spas dealer in Kendal since 2013: sales, installation with Arctic's own engineer, Spa Boy saltwater care and servicing. Call for a quote."
-seo_title: "Arctic Spas Dealer in Kendal | Local Hot Tubs (2026)"
+seo_title: "Arctic Spas Dealer in Kendal | Local Hot Tubs"
 hero_lead: "An Arctic Spa installed alongside one of Arctic's own engineers, then serviced by Cumbria Spas, the dealer who supplied it, with Spa Boy saltwater care keeping water balanced. Contact us by the quote form, call now, or by WhatsApp."
 category: "Arctic Spas Dealer"
 tag: "Kendal"

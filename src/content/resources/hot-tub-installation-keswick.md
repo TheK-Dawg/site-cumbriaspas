@@ -2,7 +2,7 @@
 title: "Hot Tub Installation in Keswick"
 slug: "hot-tub-installation-keswick"
 description: "Hot tub installation in Keswick by Cumbria Spas, established 2013: wood-fired tubs lifted by HIAB crane, Arctic Spas fitted with Arctic's engineer. Call now."
-seo_title: "Hot Tub Installation in Keswick | Arctic Spas Dealer (2026)"
+seo_title: "Hot Tub Installation in Keswick | Arctic Spas Dealer"
 hero_lead: "Cumbria Spas, headed by David Hughes, delivers wood-fired tubs by 4x4 and trailer, lifts them in with a HIAB crane and fits Arctic Spas alongside Arctic's own engineer. Contact us by the quote form, call now, or WhatsApp."
 category: "Hot Tub Installation"
 tag: "Keswick"
