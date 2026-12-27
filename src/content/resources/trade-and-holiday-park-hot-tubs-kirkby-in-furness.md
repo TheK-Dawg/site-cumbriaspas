@@ -2,7 +2,7 @@
 title: "Trade and Holiday Park Hot Tubs in Kirkby-in-Furness"
 slug: "trade-and-holiday-park-hot-tubs-kirkby-in-furness"
 description: "Trade hot tubs and saunas for holiday parks and lodge sites in Kirkby-in-Furness: three-unit minimum, VAT-registered UK companies, delivered to site. Call now."
-seo_title: "Trade and Holiday Park Hot Tubs in Kirkby-in-Furness (2026)"
+seo_title: "Trade and Holiday Park Hot Tubs in Kirkby-in-Furness"
 hero_lead: "Guest-ready wood-fired tubs and saunas across your lodges, at trade rates on three or more units. Cumbria Spas, trade hot tub specialist since 2013, delivers to site. Contact by the quote form, call now, or by WhatsApp."
 category: "Trade and Holiday Park Hot Tubs"
 tag: "Kirkby-in-Furness"

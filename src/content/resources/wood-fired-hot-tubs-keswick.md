@@ -2,7 +2,7 @@
 title: "Wood-Fired Hot Tubs in Keswick"
 slug: "wood-fired-hot-tubs-keswick"
 description: "Wood-fired hot tubs in Keswick from Cumbria Spas, established 2013: jets and LED lights on a 13-amp socket, stove heating in 2 to 4 hours. Contact for a quote."
-seo_title: "Wood-Fired Hot Tubs in Keswick | Try Before You Buy (2026)"
+seo_title: "Wood-Fired Hot Tubs in Keswick | Try Before You Buy"
 hero_lead: "A wood-fired tub with hydrotherapy jets and LED lights needs only a 13-amp socket, because the stove does the heating in about 2 to 4 hours. Contact Cumbria Spas by the quote form, call now, or by WhatsApp."
 category: "Wood-Fired Hot Tubs"
 tag: "Keswick"

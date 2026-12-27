@@ -2,7 +2,7 @@
 title: "Saunas in Keswick"
 slug: "saunas-keswick"
 description: "Saunas in Keswick from Cumbria Spas: spruce and alder saunas, a 220 x 220 cm model, Harvia chimney and LED lighting, installed by us. Contact for a quote."
-seo_title: "Saunas in Keswick | Nationwide Sales, Local Service (2026)"
+seo_title: "Saunas in Keswick | Nationwide Sales, Local Service"
 hero_lead: "Keswick sits inside the Cumbria area we cover, so your spruce and alder sauna is supplied, delivered and installed by one firm. Contact Cumbria Spas, the sauna installers, for a no-obligation quote."
 category: "Saunas"
 tag: "Keswick"

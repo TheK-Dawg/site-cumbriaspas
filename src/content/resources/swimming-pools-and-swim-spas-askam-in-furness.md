@@ -2,7 +2,7 @@
 title: "Swimming Pools & Swim Spas in Askam in Furness"
 slug: "swimming-pools-and-swim-spas-askam-in-furness"
 description: "Swimming pools and swim spas in Askam in Furness from Cumbria Spas: GRP mosaic-tiled swim spas, Arctic saltwater swim spas and pools. Contact for a quote."
-seo_title: "Swimming Pools & Swim Spas in Askam in Furness (2026)"
+seo_title: "Swimming Pools & Swim Spas in Askam in Furness"
 hero_lead: "Lengths swum at home, all year round: Cumbria Spas supplies GRP mosaic-tiled swim spas, Arctic Spas' saltwater swim spa and swimming pools nationwide. Contact Cumbria Spas, the swimming pool and swim spa specialist, to get a quote."
 category: "Swimming Pools & Swim Spas"
 tag: "Askam in Furness"

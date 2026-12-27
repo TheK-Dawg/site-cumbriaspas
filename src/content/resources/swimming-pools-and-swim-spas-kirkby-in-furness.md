@@ -2,7 +2,7 @@
 title: "Swimming Pools & Swim Spas in Kirkby-in-Furness"
 slug: "swimming-pools-and-swim-spas-kirkby-in-furness"
 description: "Swimming pools and swim spas in Kirkby-in-Furness: GRP mosaic-tiled swim spas, Arctic Spas saltwater models and pools supplied nationally. Contact for a quote."
-seo_title: "Swimming Pools & Swim Spas in Kirkby-in-Furness (2026)"
+seo_title: "Swimming Pools & Swim Spas in Kirkby-in-Furness"
 hero_lead: "Kirkby-in-Furness gardens, holiday lets and hotels each shape a swim spa differently, from GRP mosaic-tiled 7 m x 3 m models to Arctic Spas' saltwater swim spa. Contact Cumbria Spas, your swim spa specialist, for a quote."
 category: "Swimming Pools & Swim Spas"
 tag: "Kirkby-in-Furness"

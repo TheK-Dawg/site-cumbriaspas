@@ -2,7 +2,7 @@
 title: "Wood-Fired Hot Tubs in Kendal"
 slug: "wood-fired-hot-tubs-kendal"
 description: "Wood-fired hot tubs in Kendal from Cumbria Spas: jets and LED lights on a 13-amp socket, stove heat in 2 to 4 hours, HIAB crane installs. Contact for a quick quote online."
-seo_title: "Wood-Fired Hot Tubs in Kendal | Heats in 2 to 4 Hours (2026)"
+seo_title: "Wood-Fired Hot Tubs in Kendal | Heats in 2 to 4 Hours"
 hero_lead: "Hot water from nothing but dry logs: our wood-fired tubs heat in about 2 to 4 hours, arrive by 4x4 and trailer and lift in by HIAB crane. Contact Cumbria Spas, the wood-fired tub specialists, for a quote."
 category: "Wood-Fired Hot Tubs"
 tag: "Kendal"

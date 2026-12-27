@@ -2,7 +2,7 @@
 title: "Wood-Fired Hot Tubs in Bedale"
 slug: "wood-fired-hot-tubs-bedale"
 description: "Wood-fired hot tubs in Bedale from Cumbria Spas: jets and LED lights on a 13-amp socket, heats in 2 to 4 hours, HIAB crane delivery. Contact for a quote."
-seo_title: "Wood-Fired Hot Tubs in Bedale | Heats in 2 to 4 Hours (2026)"
+seo_title: "Wood-Fired Hot Tubs in Bedale | Heats in 2 to 4 Hours"
 hero_lead: "Hot water by evening, heated by your own logs in about 2 to 4 hours, with jets and lights on an ordinary socket. Cumbria Spas delivers it and lifts it in by HIAB crane. Contact the wood-fired specialists."
 category: "Wood-Fired Hot Tubs"
 tag: "Bedale"

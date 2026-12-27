@@ -2,7 +2,7 @@
 title: "Commercial & Mosaic-Tiled Spas in Kirkby-in-Furness"
 slug: "commercial-and-mosaic-tiled-spas-kirkby-in-furness"
 description: "Commercial and mosaic-tiled spas in Kirkby-in-Furness from Cumbria Spas: plant rooms, automated dosing and glass filtration installed in-house. Get a quick quote online."
-seo_title: "Commercial & Mosaic-Tiled Spas in Kirkby-in-Furness (2026)"
+seo_title: "Commercial & Mosaic-Tiled Spas in Kirkby-in-Furness"
 hero_lead: "Mosaic-tiled spas built to fit your space, plant room, automated dosing and glass filtration installed in-house by Cumbria Spas, commercial spa installers headed by David Hughes. Contact by the quote form, call now, or by WhatsApp."
 category: "Commercial & Mosaic-Tiled Spas"
 tag: "Kirkby-in-Furness"

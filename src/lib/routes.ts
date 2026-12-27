@@ -14,7 +14,7 @@ export async function allRoutes(): Promise<RouteItem[]> {
     { href: '/parts/', name: 'Hot Tub Parts', group: 'Services' },
     { href: '/about/', name: 'About', group: 'Main pages' },
     { href: '/company-facts/', name: 'Company Facts', group: 'Main pages' },
-    { href: '/reviews/', name: 'Reviews', group: 'Main pages' },
+    // /reviews/ is left out while it is empty and noindex (see src/pages/reviews.astro).
     { href: '/contact/', name: 'Contact', group: 'Main pages' },
     { href: '/faq/', name: 'FAQ', group: 'Main pages' },
     { href: '/areas/', name: 'Areas Covered', group: 'Main pages' },
