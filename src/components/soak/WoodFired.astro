@@ -1,0 +1,141 @@
+---
+/**
+ * The wood-fired service page (28 Dec 2026 preview). Every heading, paragraph and link comes from hub-content.ts as
+ * before; what changes is the order, the pictures and the things to try between them.
+ */
+import '../../styles/soak.css';
+import TrustStrip from '../TrustStrip.astro';
+import FaqList from '../FaqList.astro';
+import RelatedHubs from '../RelatedHubs.astro';
+import AreasCovered from '../AreasCovered.astro';
+import QuoteForm from '../QuoteForm.astro';
+import HeatCurve from './HeatCurve.astro';
+import TubTour from './TubTour.astro';
+import PatioPlan from './PatioPlan.astro';
+import PhotoShelf from './PhotoShelf.astro';
+import { business, ctaLine } from '../../data/site';
+import { shot } from '../../lib/soak';
+import { articleHref } from '../../lib/articles';
+interface Props { c: any; name: string; crumbs: { name: string; href: string }[]; articles: any[] }
+const { c, name, crumbs, articles } = Astro.props;
+const [heat, sizes, grid] = c.rows;
+const half = [['(max-width: 899px)', '100vw', 1.2], [null, 'min(50vw, 680px)', 1.25]] as any;
+const used = ['wood-fired-round-charcoal-tub-chimney-steps-garden--', 'wood-fired-square-thermowood-tub-by-house', 'wood-fired-round-tub-integrated-stove', 'wood-fired-integrated-stove-door', 'wood-fired-digital-temp', 'wood-fired-stove-chimney-spark', 'wood-fired-led-air-hydro', 'wood-fired-round-tub-jets-starburst', 'wood-fired-square-tub-tall-chimney-garden--', 'live-site-small-thermowood', 'wood-fired-square-tub-jets-running-chimney-garden', 'wood-fired-square-tub-rear-view', 'wood-fired-tubs-lined-up', 'wood-fired-square-tub-sited-beside', 'live-site-hot-tub-and-cube'];
+---
+<section class="wo on-dark section-hero" data-section="hero" data-hero-watch>
+  <div class="wo__t">
+    <nav aria-label="Breadcrumb"><ol>{crumbs.map((k, i) => <li>{i < crumbs.length - 1 ? <a href={k.href}>{k.name}</a> : <span aria-current="page">{k.name}</span>}</li>)}</ol></nav>
+    <h1>{c.h1}</h1>
+    <p class="wo__lead">{c.lead}</p>
+    <div class="btn-row"><a href="#quote" class="btn btn-primary" data-cta="hero-quote">Quick Quote Online</a><a href={business.phoneHref} class="btn btn-ghost" data-cta="hero-call">Call {business.phone}</a></div>
+    <ul>{c.trust.map((t: string) => <li>{t}</li>)}</ul>
+  </div>
+  <div class="wo__pic"><img {...shot('wood-fired-round-charcoal-tub-chimney-steps-garden--', [['(max-width: 899px)', '100vw', 1], [null, '50vw', 1.2]])} fetchpriority="high" decoding="async" /><svg viewBox="0 0 120 200" aria-hidden="true"><path d="M60 200c-34-40 34-58 0-100S86 40 60 0" /><path d="M78 200c-26-44 30-62 4-104s16-60-4-92" /></svg></div>
+</section>
+<TrustStrip />
+
+<section class="wo-heat sk-sec on-dark" id="detail-1" data-section="detail-1">
+  <div class="container">
+    <h2>{heat.heading}</h2>
+    <HeatCurve />
+    <div class="wo-heat__b">
+      <div>{heat.body.map((p: string) => <p class="sk-p" set:html={p} />)}</div>
+      <dl>{heat.points.map((p: any) => <div><dt>{p.h}</dt><dd>{p.p}</dd></div>)}</dl>
+    </div>
+    <div class="btn-row"><a href="#quote" class="btn btn-primary" data-cta="detail-1-quote">{heat.cta}</a></div>
+  </div>
+</section>
+
+<section class="sk-sec on-light" id="intro" data-section="intro">
+  <div class="container">
+    <div class="wo-in"><h2>{c.intro.heading}</h2><div>{c.intro.body.map((p: string) => <p class="sk-p" set:html={p} />)}</div></div>
+    <TubTour />
+    <div class="btn-row"><a href="#quote" class="btn btn-primary" data-cta="intro-quote">Quick Quote Online</a></div>
+  </div>
+</section>
+
+<section class="wo-size sk-sec on-light" id="detail-2" data-section="detail-2">
+  <div class="container">
+    <div class="wo-in"><h2>{sizes.heading}</h2><div>{sizes.body.map((p: string) => <p class="sk-p" set:html={p} />)}</div></div>
+    <PatioPlan />
+    <dl class="wo-spec">{sizes.points.map((p: any) => <div><dt>{p.h}</dt><dd>{p.p}</dd></div>)}</dl>
+    <div class="btn-row"><a href="#quote" class="btn btn-primary" data-cta="detail-2-quote">{sizes.cta}</a></div>
+  </div>
+</section>
+
+<section class="sk-sec on-light" id="detail-3" data-section="detail-3">
+  <div class="container sk-two">
+    <img class="wo-tall" {...shot('live-site-small-thermowood', half)} loading="lazy" decoding="async" />
+    <div>
+      <h2>{grid.heading}</h2>
+      {grid.body.map((p: string) => <p class="sk-p" set:html={p} />)}
+      <dl class="wo-pts">{grid.points.map((p: any) => <div><dt>{p.h}</dt><dd>{p.p}</dd></div>)}</dl>
+      <div class="btn-row"><a href="#quote" class="btn btn-primary" data-cta="detail-3-quote">{grid.cta}</a></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="ix-compare" data-title="Socket, or no socket?" data-form="toggle" data-shell="open" data-q="tub-type" data-words="Ask about this one">
+      <table><thead><tr><th>Model</th><th>Heat</th><th>Jets and lights</th><th>Power</th></tr></thead><tbody>
+        <tr><th>The one most buyers choose</th><td>Stainless steel stove, about 2 to 4 hours</td><td>10 to 12 hydrotherapy jets and a couple of LED lights</td><td>A standard 13-amp socket, for the jets and lights only<a data-add="Wood-fired tub with jets and lights" data-choice="jets"></a></td></tr>
+        <tr><th>The off-grid starter</th><td>The stove does everything</td><td>None: the traditional bath, with the smell of burning wood</td><td>None at all<a data-add="Off-grid wood-fired tub, no electricity" data-choice="offgrid"></a></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="wo-band on-dark" data-section="cta">
+  <img {...shot('wood-fired-square-thermowood-tub-by-house', [[null, '100vw', 0.6]])} loading="lazy" decoding="async" />
+  <div class="container"><h2>{c.cta.heading}</h2><p class="sk-p">{c.cta.line} {ctaLine}</p>
+    <div class="btn-row"><a href={business.whatsapp} class="btn btn-primary" data-cta="band-whatsapp" target="_blank" rel="noopener">See one on WhatsApp</a><a href="#quote" class="btn btn-ghost" data-cta="band-quote">Quick Quote Online</a><a href={business.phoneHref} class="btn btn-ghost" data-cta="band-call">Call {business.phone}</a></div></div>
+</section>
+
+<section class="wo-pro sk-sec on-light" id="process" data-section="process">
+  <div class="container wo-pro__g">
+    <div class="wo-pro__a">
+      <h2>{c.process.heading}</h2><p class="sk-p">{c.process.lead}</p>
+      <ul>{c.process.facts.map((f: string) => <li>{f}</li>)}</ul>
+      <div class="btn-row"><a href="#quote" class="btn btn-primary" data-cta="process-quote">Quick Quote Online</a></div>
+    </div>
+    <ol>{c.process.steps.map((s: any) => <li><h3>{s.title}</h3><p>{s.body}</p></li>)}</ol>
+  </div>
+</section>
+
+<section class="wo-plan sk-sec on-light" data-section="plan">
+  <div class="container">
+    <div class="ix-builder" data-title="Tell us about your spot" data-form="stages" data-shell="open" data-q="tub-access" data-words="Put this in my quote">
+      <div data-group="People" data-q="tub-seats"><p>How many people is it for?</p><ul><li>Two</li><li>Three or four</li><li>Five or more</li></ul></div>
+      <div data-group="Standing on" data-q="tub-base"><p>What will it stand on?</p><ul><li>Paving or concrete</li><li>Decking</li><li>Grass or gravel</li><li>Nothing there yet</li></ul></div>
+      <div data-group="Way in" data-q="tub-access"><p>How could it get there?</p><ul><li>Straight in from the drive</li><li>Round the side of the house</li><li>Over a wall or the house</li><li>Not sure</li></ul></div>
+      <div data-group="Used for" data-q="tub-use"><p>Who will use it?</p><ul><li>Us at home</li><li>Guests at a holiday let</li><li>A lodge or glamping site</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<PhotoShelf used={used} only={/wood-fired|hot-tub-and-cube/} heading="Wood-fired tubs, inside and out" note="Drag along, or tap any photo to see it full size." />
+
+<FaqList heading={`${name}: your questions answered`} lead="Anything else, ask: contact by the quote form, call now, or by WhatsApp." items={c.faqs} />
+<RelatedHubs heading="Related services from Cumbria Spas" slugs={c.related} />
+{articles.length > 0 && <section class="wo-towns on-light" data-section="resources"><div class="container"><h2>{name} resources by town</h2><ul>{articles.map((a) => <li><a href={articleHref(a.data)}>{a.data.title}</a></li>)}</ul></div></section>}
+<AreasCovered />
+<QuoteForm heading={c.form.heading} lead={c.form.lead} />
+
+<style>
+  .wo { background: #0d1a24; display: grid; } .wo__t { padding: calc(var(--header-h) + 40px) var(--gutter) 48px; }
+  .wo ol, .wo ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; } .wo ol { font-size: .95rem; color: var(--muted-dark); font-weight: 600; } .wo ol li + li::before { content: '/'; margin-right: 10px; } .wo ol a:hover { color: #fff; }
+  .wo h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.3rem, 1.3rem + 3.6vw, 4.5rem); line-height: 1; letter-spacing: -.03em; margin: 24px 0 0; text-wrap: balance; max-width: 15ch; } .wo__lead { font-size: clamp(1.08rem, 1rem + .4vw, 1.3rem); line-height: 1.55; margin-top: 24px; max-width: 34em; color: #e2ebf1; }
+  .wo ul { margin-top: 30px; gap: 10px 28px; font-weight: 600; } .wo ul li { display: flex; align-items: center; gap: 10px; } .wo ul li::before { content: ''; width: 9px; height: 9px; border: 2px solid var(--ember); border-radius: 50%; }
+  .wo__pic { position: relative; min-height: 460px; overflow: hidden; } .wo__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; } .wo__pic svg { position: absolute; left: 49%; top: -2%; width: 15%; fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; opacity: .3; filter: blur(7px); animation: wo-smoke 6s ease-in-out infinite alternate; } @keyframes wo-smoke { from { transform: translate(-4%, 4%) scaleY(.94); opacity: .16; } to { transform: translate(9%, -4%) scaleY(1.06) skewX(-6deg); opacity: .36; } }
+  @media (min-width: 900px) { .wo { grid-template-columns: 1.08fr 1fr; min-height: min(100svh, 940px); } .wo__t { padding-left: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); padding-right: 56px; align-self: center; } }
+  .wo-heat { background: var(--night); padding-top: clamp(40px, 5vw, 72px); } .wo-heat h2 { max-width: 20ch; } .wo-heat__b { display: grid; gap: 28px 72px; margin-top: clamp(36px, 5vw, 64px); padding-top: 14px; border-top: 1px solid var(--line-dark); } @media (min-width: 900px) { .wo-heat__b { grid-template-columns: 1.3fr 1fr; } }
+  .wo dl, dl { margin: 0; } dt { font: 400 1.35rem/1.2 var(--serif); } dd { margin: 6px 0 0; line-height: 1.55; } .wo-heat dl { display: grid; gap: 22px; padding-top: 18px; align-content: start; } .wo-heat dt { color: #ffb27a; } .wo-heat dd { color: var(--muted-dark); }
+  .wo-in { display: grid; gap: 4px 72px; } @media (min-width: 900px) { .wo-in { grid-template-columns: 1.1fr 1fr; align-items: end; } }
+  .wo-size { background: var(--mist); } .wo-spec { display: grid; gap: 22px 40px; margin-top: 44px; padding-top: 28px; border-top: 1.5px solid #a9c1cf; } @media (min-width: 620px) { .wo-spec { grid-template-columns: 1fr 1fr; } } @media (min-width: 1000px) { .wo-spec { grid-template-columns: repeat(4, 1fr); } }
+  .wo-tall { aspect-ratio: 4 / 3; } .wo-pts { display: grid; gap: 20px 32px; margin-top: 28px; } @media (min-width: 560px) { .wo-pts { grid-template-columns: 1fr 1fr; } } .wo-pts dd, .wo-spec dd { color: #45596b; }
+  .wo-band { position: relative; isolation: isolate; background: var(--night); } .wo-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; z-index: -2; } .wo-band::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(8 18 34 / .93), rgb(8 18 34 / .66) 50%, rgb(8 18 34 / .15)); } .wo-band > div { padding-block: clamp(90px, 13vw, 200px) clamp(56px, 7vw, 100px); }
+  @media (max-width: 700px) { .wo-band::before { background: linear-gradient(180deg, rgb(8 18 34 / .55), rgb(8 18 34 / .92) 50%); } }
+  .wo-pro__g { display: grid; gap: 40px 80px; } .wo-pro ol { list-style: none; counter-reset: s; margin: 0; padding: 0 0 0 44px; position: relative; } .wo-pro ol::before { content: ''; position: absolute; left: 10px; top: 14px; bottom: 60px; width: 6px; border-radius: 6px; background: linear-gradient(#4faadf, #ff7a1a); } .wo-pro ol li { position: relative; padding: 0 0 38px; } .wo-pro ol li::before { content: ''; position: absolute; left: -41px; top: 5px; width: 20px; height: 20px; border-radius: 50%; background: var(--page); border: 5px solid var(--night); } .wo-pro h3 { font-size: clamp(1.45rem, 1.2rem + .8vw, 1.95rem); color: var(--night); } .wo-pro ol p { margin-top: 8px; max-width: 50ch; line-height: 1.6; color: #2b3f50; font-size: 1.08rem; }
+  .wo-pro__a ul { list-style: none; margin: 22px 0 0; padding: 0; font-weight: 700; display: grid; gap: 6px; color: var(--teal-deep); } @media (min-width: 960px) { .wo-pro__g { grid-template-columns: 1fr 1.05fr; } .wo-pro__a { position: sticky; top: 130px; align-self: start; } }
+  .wo-plan { background: #f3e7dc; } .wo-plan .ix-builder { margin: 0; }
+  .wo-towns { padding: 0 0 clamp(56px, 7vw, 96px); } .wo-towns h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.3rem); max-width: none; } .wo-towns ul { list-style: none; margin: 20px 0 0; padding: 0; columns: 3 260px; } .wo-towns a { display: inline-block; padding: 7px 0; color: var(--teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .wo__pic svg { animation: none; } }
+</style>

@@ -1,0 +1,43 @@
+---
+/** Will it fit? Set the patio's size and see the tub drawn on it to scale. Sizes are the ones on this page. */
+---
+<div class="pp">
+  <div class="pp__ctl">
+    <label>Patio, side to side <output data-o="w">4 m</output><input data-k="w" type="range" min="2" max="8" step="0.1" value="4" /></label>
+    <label>Patio, front to back <output data-o="d">3.5 m</output><input data-k="d" type="range" min="2" max="8" step="0.1" value="3.5" /></label>
+    <fieldset><legend>Which tub?</legend><label><input type="radio" name="pp" value="1.72,2.02" checked /><span>172 × 202 cm</span></label><label><input type="radio" name="pp" value="2.2,2.2" /><span>2.2 m model</span></label></fieldset>
+    <p class="pp__say" aria-live="polite"></p>
+    <div class="sk-add"><span data-t="a"><a data-add="Tub size: 172 × 202 cm" data-choice="172x202" data-q="tub-seats" data-words="Put this in my quote"></a></span><span data-t="b" hidden><a data-add="Tub size: 2.2 m model" data-choice="220" data-q="tub-seats" data-words="Put this in my quote"></a></span></div>
+  </div>
+  <svg viewBox="0 0 640 560" aria-hidden="true"><defs><pattern id="pp-s" width="46" height="46" patternUnits="userSpaceOnUse"><rect width="46" height="46" fill="#c7cdd0" /><path d="M0 0H46M0 0V46" stroke="#a9b2b7" stroke-width="2" /></pattern></defs>
+    <rect width="640" height="560" rx="6" fill="#6f9558" /><rect class="pp__p" fill="url(#pp-s)" /><g class="pp__t"><rect class="pp__c" rx="16" fill="#7a4526" /><rect class="pp__i" rx="12" fill="#2f77a6" /><text text-anchor="middle" fill="#fff"></text></g><g class="pp__man" fill="#0a1728"><ellipse rx="17" ry="10" /><circle r="7.5" /></g><path class="pp__l" stroke="#0a1728" stroke-width="2.5" fill="none" /><g class="pp__m" fill="#0a1728"><text text-anchor="middle"></text><text text-anchor="middle"></text></g></svg>
+</div>
+<p class="pp__note">Drawn to scale, with a person for size. It leaves out the stove, chimney and steps, so allow for those too: send a photo of the spot and we will tell you what works.</p>
+<script>
+  const s = document.querySelector<HTMLElement>('.pp');
+  if (s) {
+    const $ = <T extends Element>(c: string) => s.querySelector<T>(c)!, set = (e: Element, a: Record<string, number | string>) => { for (const k in a) e.setAttribute(k, String(a[k])); };
+    const num = (k: string) => Number($<HTMLInputElement>(`[data-k="${k}"]`).value), m = (n: number) => `${Number(n.toFixed(1))} m`;
+    const draw = () => {
+      const w = num('w'), d = num('d'), pick = s.querySelector<HTMLInputElement>('[name="pp"]:checked')!, [tw, td] = pick.value.split(',').map(Number);
+      const k = Math.min(560 / w, 480 / d, 130), W = w * k, D = d * k, x = 320 - W / 2, y = 280 - D / 2, a = tw * k, b = td * k, tx = 320 - a / 2, ty = y + Math.min(.35 * k, Math.max(0, (D - b) / 2));
+      set($('.pp__p'), { x, y, width: W, height: D }); set($('.pp__c'), { x: tx, y: ty, width: a, height: b }); set($('.pp__i'), { x: tx + .13 * k, y: ty + .13 * k, width: a - .26 * k, height: b - .26 * k });
+      const tt = $<SVGTextElement>('.pp__t text'); set(tt, { x: 320, y: ty + b / 2 + 6 }); tt.textContent = tw === 2.2 ? '2.2 m' : '172 × 202 cm';
+      const side = (w - tw) / 2, front = d - td - Math.min(.35, Math.max(0, (d - td) / 2)), ok = side >= 0 && front >= 0, by = ty + b;
+      set($('.pp__man'), { transform: `translate(${x + W - .5 * k} ${y + D - .45 * k}) scale(${k / 58})` });
+      set($('.pp__l'), { d: ok ? `M${x} ${ty + b * .8}H${tx}M320 ${by}V${y + D}` : '' });
+      const [t1, t2] = s.querySelectorAll<SVGTextElement>('.pp__m text'); t1.textContent = ok && side > .35 ? m(side) : ''; set(t1, { x: x + side * k / 2, y: ty + b * .8 - 10 }); t2.textContent = ok && front > .35 ? m(front) : ''; set(t2, { x: 354, y: (by + y + D) / 2 + 6 });
+      $('[data-o="w"]').textContent = m(w); $('[data-o="d"]').textContent = m(d);
+      $('.pp__say').textContent = !ok ? 'That one is bigger than the patio. Try the other size, or ask about the two-person tub.' : side < .5 ? `It fits, but only ${m(side)} is left each side. Worth a photo before you decide.` : `It fits, with about ${m(side)} each side and ${m(front)} in front.`;
+      $<HTMLElement>('[data-t="a"]').hidden = tw === 2.2; $<HTMLElement>('[data-t="b"]').hidden = tw !== 2.2;
+    };
+    s.addEventListener('input', draw); draw();
+  }
+</script>
+<style>
+  .pp { display: grid; gap: 28px 64px; align-items: center; margin-top: clamp(28px, 4vw, 52px); } @media (min-width: 900px) { .pp { grid-template-columns: 1fr 1.25fr; } }
+  .pp svg { width: 100%; height: auto; } .pp text { font: 700 19px var(--font-sans); } 
+  .pp__ctl > label { display: block; font-weight: 600; font-size: 1.1rem; margin-bottom: 14px; } .pp output { float: right; font: 400 1.5rem/1 var(--serif); } .pp input[type='range'] { width: 100%; height: 44px; accent-color: #c25200; cursor: grab; display: block; }
+  .pp fieldset { border: 0; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 8px; } .pp legend { font-weight: 600; font-size: 1.1rem; margin-bottom: 8px; } .pp fieldset label { position: relative; cursor: pointer; } .pp fieldset input { position: absolute; opacity: 0; inset: 0; } .pp fieldset span { display: grid; place-items: center; min-height: 50px; padding: 0 20px; border: 1.5px solid #8aa3b3; border-radius: 4px; font-weight: 700; } .pp fieldset input:checked + span { background: var(--night); color: #fff; border-color: var(--night); } .pp fieldset input:focus-visible + span { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+  .pp__say { font: 400 clamp(1.3rem, 1.1rem + .7vw, 1.65rem)/1.3 var(--serif); margin-top: 24px; min-height: 2.6em; } .pp__note { margin-top: 18px; max-width: 70ch; color: #45596b; font-size: 1rem; }
+</style>

@@ -1,0 +1,66 @@
+---
+/** "Which one suits you?" as one sentence with three gaps to fill. Every reason is already on the service pages. */
+import { hubHref } from '../../data/site';
+import { shot } from '../../lib/soak';
+const box = [['(max-width: 900px)', '100vw', 0.75], [null, 'min(46vw, 620px)', 0.75]] as any;
+const out = [
+  { k: 'wood', h: 'A wood-fired hot tub', p: 'The stove takes the water to around 38°C in about 2 to 4 hours. A standard 13-amp socket runs the jets and the lights.', hub: 'wood-fired-hot-tubs', im: 'wood-fired-square-thermowood-tub-external-stove' },
+  { k: 'offgrid', h: 'The off-grid wood-fired tub', p: 'The starter model needs no electricity at all, so it can go where there is no supply. The stove does everything.', hub: 'wood-fired-hot-tubs', im: 'live-site-small-thermowood-hot-tub' },
+  { k: 'electric', h: 'An electric hot tub', p: 'It heats itself and keeps itself at temperature, with no stove to light. From cold it takes 14 to 16 hours, so it suits people who leave it on.', hub: 'electric-hot-tubs', im: '', big: '14 to 16 hours', small: 'from cold, then it stays hot' },
+  { k: 'arctic', h: 'An Arctic Spa with Spa Boy', p: 'Spa Boy analyses the saltwater and adjusts the sanitising by itself, with alerts on the panel and the app. Every one is installed with one of Arctic\'s own engineers.', hub: 'arctic-spas-dealer', im: '', big: 'Spa Boy', small: 'watches the water for you' },
+  { k: 'swim', h: 'A swim spa', p: 'GRP mosaic-tiled swim spas and the Arctic Spas saltwater swim spa, for swimming at home without building a full pool.', hub: 'swimming-pools-and-swim-spas', im: '2026-10-20-011-dealer-range-mosaic-swim-spa' },
+  { k: 'sauna', h: 'An outdoor sauna', p: 'Spruce outside, alder benches inside, with a tinted glass front and LED lighting. It can stand next to a wood-fired tub.', hub: 'saunas', im: 'live-site-sauna-interior-benches-heater-wide' },
+  { k: 'mosaic', h: 'A commercial mosaic-tiled spa', p: 'Designed to fit the space and water-tested for 24 hours, with the plant room installed by Cumbria Spas itself.', hub: 'commercial-and-mosaic-tiled-spas', im: '2026-10-20-026-dealer-range-oval-spa' },
+];
+---
+<section class="ts2 sk-sec on-light" data-section="which-tub">
+  <div class="container">
+    <h2>Fill the gaps and see which one suits you</h2>
+    <form class="ts2__say" onsubmit="return false">
+      <span>It's for</span> <label><span class="sr">Where it is going</span><select data-k="place"><option value="home">my garden</option><option value="let">a holiday let or lodge</option><option value="hotel">a hotel or spa</option></select></label><span>. </span>{' '}
+      <span>There is</span> <label><span class="sr">Power nearby</span><select data-k="power"><option value="yes">a normal socket nearby</option><option value="no">no power out there</option><option value="unsure">power, I think</option></select></label><span>. </span>{' '}
+      <span>Most of all I want</span> <label><span class="sr">What matters most</span><select data-k="want"><option value="fast">hot water in a few hours</option><option value="ready">it hot whenever I fancy</option><option value="care">the water care done for me</option><option value="swim">room to swim</option><option value="dry">dry heat</option></select></label><span>.</span>
+    </form>
+    <div class="ts2__out" aria-live="polite">
+      {out.map((o, i) => (
+        <article data-r={o.k} data-first={i === 0 ? '' : undefined}>
+          {o.im ? <img {...shot(o.im, box)} loading="lazy" decoding="async" /> : <div class="ts2__big" aria-hidden="true"><b>{o.big}</b><span>{o.small}</span></div>}
+          <div>
+            <h3>{o.h}</h3>
+            <p>{o.p}</p>
+            <p class="ts2__go"><a href={hubHref(o.hub)}>Read about {o.h.replace(/^(An?|The) /, '').replace(/^./, (c) => (o.k === 'arctic' ? c : c.toLowerCase()))}s</a></p>
+            <a data-add={`Interested in: ${o.h.replace(/^(An?|The) /, '')}`} data-choice={o.k} data-q="tub-type" data-words="Put this in my quote"></a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="ts2__let" hidden>Buying three or more for a site? British VAT-registered companies buy at <a href="/trade-and-holiday-park-hot-tubs/">trade prices</a>, and tubs and saunas can be mixed.</p>
+  </div>
+</section>
+<script>
+  const s = document.querySelector<HTMLElement>('.ts2');
+  if (s) {
+    const v = (k: string) => s.querySelector<HTMLSelectElement>(`[data-k="${k}"]`)!.value;
+    const show = () => {
+      const want = v('want'), place = v('place');
+      const r = want === 'dry' ? 'sauna' : want === 'swim' ? 'swim' : place === 'hotel' ? 'mosaic' : v('power') === 'no' ? 'offgrid' : want === 'ready' ? 'electric' : want === 'care' ? 'arctic' : 'wood';
+      s.querySelectorAll<HTMLElement>('[data-r]').forEach((a) => { a.hidden = a.dataset.r !== r; });
+      s.querySelector<HTMLElement>('.ts2__let')!.hidden = place !== 'let';
+    };
+    s.classList.add('is-live'); s.addEventListener('change', show); show();
+  }
+</script>
+<style>
+  .ts2 h2 { font-size: clamp(1.3rem, 1.1rem + .9vw, 1.8rem); max-width: none; color: #45596b; }
+  .ts2__say { font-family: var(--serif); font-size: clamp(1.5rem, .8rem + 3.3vw, 4rem); line-height: 1.36; letter-spacing: -.025em; color: var(--night); margin: 18px 0 0; max-width: 21em; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ts2__say select { font: inherit; letter-spacing: inherit; color: #a94600; background: none; border: 0; border-bottom: 3px solid var(--ember); border-radius: 0; padding: 0 .1em; max-width: 100%; cursor: pointer; field-sizing: content; appearance: none; line-height: 1.2; text-overflow: ellipsis; } .ts2__say select:hover { background: #ffe9d8; } .ts2__say select option { font: 400 1rem var(--font-sans); color: #0a1728; letter-spacing: 0; }
+  .ts2__out { margin-top: clamp(32px, 5vw, 64px); display: grid; gap: 28px; } .ts2__out article { display: grid; gap: 24px 64px; align-items: center; } .ts2__out article[hidden] { display: none; }
+  .ts2__out img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--edge); }
+  .ts2__big { aspect-ratio: 4 / 3; border-radius: var(--edge); background: radial-gradient(120% 90% at 80% 0, #2f77a6, #12304d 55%, #0a1728); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 8%; } .ts2__big b { font: 400 clamp(2.6rem, 6vw, 5.6rem)/.95 var(--serif); letter-spacing: -.04em; } .ts2__big span { font-size: 1.15rem; margin-top: 12px; }
+  .ts2__out h3 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.7rem); color: var(--night); } .ts2__out p { max-width: 44ch; margin: 14px 0; font-size: 1.12rem; color: #2b3f50; } .ts2__go a, .ts2__let a { color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .ts2__let { margin-top: 24px; font-size: 1.08rem; }
+  .is-live .ts2__out article:not([hidden]) img { animation: up .5s var(--ease) both; } @keyframes up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+  @media (min-width: 860px) { .ts2__out article { grid-template-columns: 1.15fr 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .is-live .ts2__out article:not([hidden]) img { animation: none; } }
+</style>

@@ -12,6 +12,7 @@
  */
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import SoakRead from '../../components/soak/SoakRead.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
 import FaqList from '../../components/FaqList.astro';
 import { publishedArticles, articleSlug, articleHref, isWithdrawnImage, type SiteArticle } from '../../lib/articles';
@@ -25,6 +26,7 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props as { article: SiteArticle };
 const d = article.data;
+const upgraded = d.slug === 'hot-tub-repair-and-servicing-kendal'; // the new article design, one first (28 Dec 2026)
 // A hand-written article always has a hub; an engine topical may not (its pictures then come from the home picks).
 const hub = d.hub ? hubBySlug[d.hub] : null;
 const poolKey = d.hub ?? 'home';
@@ -108,7 +110,24 @@ const schema = [
 ];
 ---
 
-<Base title={d.seoTitle ?? `${d.title} | ${business.name}`} description={d.description} page="article" crumbs={crumbs} schema={schema} ogImage={hero.full ?? hero.src}>
+<Base title={d.seoTitle ?? `${d.title} | ${business.name}`} description={d.description} page="article" crumbs={crumbs} schema={schema} ogImage={hero.full ?? hero.src} soak={upgraded ? 'Hot tub repair and servicing' : undefined}>
+  {upgraded ? (
+    <SoakRead title={d.title} lead={d.lead ?? d.description} body={html} toc={toc} crumbs={crumbs} updated={d.updatedDate ?? d.publishDate}>
+        {addCustomers && <p class="ab__customers">{customersLine}</p>}
+        {hub ? (
+          <p class="ab__hub">More on <a href={hubHref(hub.slug)}>{hub.name.toLowerCase()} from Cumbria Spas</a>, or browse <a href="/resources/">every Cumbria Spas resource</a>.</p>
+        ) : (
+          <p class="ab__hub">Browse <a href="/resources/">every Cumbria Spas resource</a>.</p>
+        )}
+        {related.length > 0 && (
+          <div class="ab__related">
+            <p class="ab__related-h">Related resources</p>
+            <ul>{related.map((e) => <li><a href={articleHref(e.data)}>{e.data.title}</a></li>)}</ul>
+          </div>
+        )}
+        <p class="ab__next">Ready to talk it through? Send a <a href="#quote">Quick Quote Online</a>, see <a href="/contact/">Cumbria Spas contact details</a>, or read the <a href="/faq/">frequently asked questions</a>.</p>
+    </SoakRead>
+  ) : <>
   <section class="ah on-dark" data-section="article-hero">
     <div class="ah__slab slab" data-hero-watch>
       <picture class="bgpic">
@@ -172,6 +191,7 @@ const schema = [
       </aside>
     </div>
   </section>
+  </>}
 
   {d.faqs.length > 0 && <FaqList heading={hub && d.town ? `${hub.name} in ${d.town}: questions` : `${d.title}: questions`} items={d.faqs} />}
 

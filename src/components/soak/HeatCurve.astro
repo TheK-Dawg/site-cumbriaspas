@@ -1,0 +1,49 @@
+---
+/** Slide through the hours after lighting the stove. The times are the site's own; the line between them is a guide. */
+---
+<div class="hc" style="--t:.1">
+  <div class="hc__dial" aria-hidden="true"><span>TEMP</span><b><i class="hc__n">10</i>°</b><em class="hc__to">cold water</em></div>
+  <div class="hc__main">
+    <svg viewBox="0 0 640 250" role="img" aria-label="Guide chart. A wood-fired tub reaches about 38°C somewhere between 2 and 4 hours after lighting. An electric tub takes 14 to 16 hours from cold.">
+      <path d="M0 210 80 30H640V38H160L0 210Z" fill="#ff7a1a" opacity=".92" /><path d="M0 210 560 30H640L0 210Z" fill="#4faadf" opacity=".9" />
+      <line x1="0" y1="210" x2="640" y2="210" stroke="#35516b" stroke-width="2" /><line x1="0" y1="30" x2="640" y2="30" stroke="#fff" stroke-dasharray="3 7" opacity=".5" />
+      <text x="634" y="20" text-anchor="end">38°C</text><text x="172" y="66">wood-fired</text><text x="372" y="146">electric, from cold</text>
+      {[0, 4, 8, 12, 16].map((h) => <text x={h * 40} y="236" text-anchor={h === 0 ? 'start' : h === 16 ? 'end' : 'middle'}>{h ? `${h} hours` : 'light it'}</text>)}
+      <line class="hc__at" x1="0" y1="14" x2="0" y2="216" stroke="#fff" stroke-width="3" />
+    </svg>
+    <label for="hc-r">Hours since you lit the stove: <output for="hc-r">0</output></label>
+    <input id="hc-r" type="range" min="0" max="16" step="0.5" value="0" />
+    <p class="hc__say" aria-live="polite">Fill it, light the stove and open the vent to draw heat.</p>
+    <p class="hc__note">Drawn from water at 10°C. The lines between the start and the finish are a guide; weather, tub size and wood all move them.</p>
+  </div>
+</div>
+<script>
+  const s = document.querySelector<HTMLElement>('.hc');
+  if (s) {
+    const r = s.querySelector('input')!, q = (c: string) => s.querySelector<HTMLElement>(c)!;
+    const set = () => {
+      const h = Number(r.value), hi = Math.min(38, 10 + 14 * h), lo = Math.min(38, 10 + 7 * h);
+      const mid = Math.round((hi + lo) / 2);
+      q('.hc__n').textContent = String(mid); s.querySelector('output')!.textContent = String(h);
+      q('.hc__to').textContent = h === 0 ? 'cold water' : lo === hi ? 'ready' : `${Math.round(lo)} to ${Math.round(hi)}°C`;
+      s.querySelector('.hc__at')!.setAttribute('transform', `translate(${h * 40} 0)`);
+      s.style.setProperty('--t', String((mid - 10) / 28));
+      q('.hc__say').textContent = h === 0 ? 'Fill it, light the stove and open the vent to draw heat.' : h < 1.5 ? 'Warming up. The digital thermometer on the outside shows the exact temperature.' : h < 2 ? 'Near 35°C on a quick tub: stop adding wood now, or it keeps climbing.' : h < 4 ? 'A quick tub is ready. A slower one is getting there: stop adding wood near 35°C.' : h < 9 ? 'Around 38°C. Get in. An electric tub switched on at the same time is still heating.' : h < 14 ? 'Let the fire go out and the temperature does not crash: it is still warm in the morning.' : 'About now, an electric tub started from cold gets there too.';
+    };
+    r.addEventListener('input', set); set();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); const t0 = performance.now(); let own = false; r.addEventListener('pointerdown', () => { own = true; }, { once: true }); r.addEventListener('keydown', () => { own = true; }, { once: true });
+        const go = (t: number) => { if (own) return; const k = Math.min(1, (t - t0) / 2600); r.value = String(Math.round(k * 4 * 2) / 2); set(); if (k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }, { threshold: .5 });
+      io.observe(s);
+    }
+  }
+</script>
+<style>
+  .hc { display: grid; gap: 36px 72px; align-items: center; margin-top: clamp(36px, 5vw, 64px); }
+  .hc__dial { width: min(100%, 330px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 42%, #101b27 56%, #0a1119 57%, #05090e 66%, #c5ced5 67%, #8e9ba5 78%, #dfe6ea 100%); display: grid; place-content: center; text-align: center; color: #fff; justify-self: center; box-shadow: 0 0 calc(var(--t) * 120px) rgb(255 122 26 / calc(var(--t) * .55)); }
+  .hc__dial span { letter-spacing: .3em; font-size: .85rem; color: #b8c7d2; padding-left: .3em; } .hc__dial b { font: 700 5.6rem/1 var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -.04em; color: color-mix(in oklab, #8fd0f5, #ff8a35 calc(var(--t) * 100%)); padding-left: .2em; } .hc__dial i { font-style: normal; } .hc__dial em { font-style: normal; font-size: 1.05rem; font-weight: 600; margin-top: 8px; }
+  .hc svg { width: 100%; height: auto; overflow: visible; } .hc text { fill: #dfe9f0; font: 600 16px var(--font-sans); } 
+  .hc label { display: block; font-weight: 600; font-size: 1.1rem; margin-top: 18px; } .hc output { font-weight: 800; } .hc input { width: 100%; height: 44px; accent-color: var(--ember); cursor: grab; }
+  .hc__say { font: 400 clamp(1.25rem, 1.1rem + .7vw, 1.65rem)/1.3 var(--serif); min-height: 2.7em; margin-top: 10px; } .hc__note { font-size: .95rem; color: var(--muted-dark); margin-top: 12px; }
+  @media (min-width: 900px) { .hc { grid-template-columns: 330px 1fr; } } @media (max-width: 600px) { .hc text { font-size: 25px; } .hc__dial { width: 240px; } .hc__dial b { font-size: 4.2rem; } .hc__say { min-height: 5.3em; } }
+</style>

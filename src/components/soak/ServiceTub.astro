@@ -1,0 +1,44 @@
+---
+/** The full service as a tub you step through: the water flushes, drains and comes back clean. Order as on the site. */
+const steps = [
+  ['Line flush', 'Jets on full power for 45 minutes, to lift what has built up inside the pipes.', 1, .55, 'flush'],
+  ['Drain', 'The tub is emptied completely, and the loosened dirt goes with it.', .06, .55, ''],
+  ['Footwell', 'What is left in the bottom is vacuumed out.', 0, .3, ''],
+  ['Jet lines', 'Every jet line is vacuumed too.', 0, .2, 'jets'],
+  ['Shell', 'The shell is cleaned.', 0, .1, ''],
+  ['Lid', 'The lid is cleaned.', 0, 0, 'lid'],
+  ['Steps', 'So are the steps.', 0, 0, 'step'],
+  ['Filters', 'Filters come out to be inspected and cleaned.', 0, 0, 'filter'],
+  ['Refill and balance', 'Fresh water in, and the chemicals brought into range before the lid goes on.', 1, 0, 'done'],
+] as const;
+---
+<aside class="st" aria-label="The nine steps of a full service" data-on="flush" style="--w:1;--d:.55">
+  <p class="st__h">Watch a full service, step by step</p>
+  <svg viewBox="0 0 640 250" aria-hidden="true">
+    <clipPath id="st-c"><path d="M120 60H520V186Q520 214 492 214H148Q120 214 120 186Z" /></clipPath>
+    <path d="M104 50H536V190Q536 230 496 230H144Q104 230 104 190Z" fill="#7a4526" /><path d="M120 60H520V186Q520 214 492 214H148Q120 214 120 186Z" fill="#eaf1f5" />
+    <g clip-path="url(#st-c)"><g class="st__water"><path d="M100 82q26-12 52 0t52 0 52 0 52 0 52 0 52 0 52 0 52 0 52 0V240H100Z" fill="#3f97c6" /><path class="st__dirt" d="M100 82q26-12 52 0t52 0 52 0 52 0 52 0 52 0 52 0 52 0 52 0V240H100Z" fill="#8a7a3e" /></g><path d="M120 150H200Q214 150 214 164V214H120ZM520 150H440Q426 150 426 164V214H520Z" fill="#d3dfe6" />
+      <g class="st__jet" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 13"><path d="M126 120 220 100M126 134 230 134M514 120 420 100M514 134 410 134" /></g></g>
+    <g class="st__part" data-p="jets" fill="#ff7a1a"><circle cx="126" cy="120" r="9" /><circle cx="126" cy="140" r="9" /><circle cx="514" cy="120" r="9" /><circle cx="514" cy="140" r="9" /></g>
+    <rect class="st__lid" x="98" y="30" width="444" height="17" rx="7" /><path class="st__step" d="M536 230V178H580V204H612V230Z" /><g class="st__filt"><rect x="296" y="12" width="48" height="66" rx="8" /><path d="M306 18V72M316 18V72M326 18V72M335 18V72" stroke="#0a1728" stroke-width="2" /></g>
+  </svg>
+  <ol>{steps.map(([h, p, w, d, on], i) => <li><button type="button" data-w={w} data-d={d} data-on={on} aria-pressed={i === 0 ? 'true' : 'false'}><b>{i + 1}</b> {h}</button><p>{p}</p></li>)}</ol>
+  <p class="st__say" aria-live="polite">{steps[0][1]}</p>
+  <div class="st__row"><button type="button" class="st__next">Next step</button><a data-add="Book a full nine-step service" data-choice="full-service" data-q="tub-symptom" data-words="Put this in my quote"></a></div>
+</aside>
+<script>
+  const s = document.querySelector<HTMLElement>('.st');
+  if (s) {
+    const b = [...s.querySelectorAll<HTMLButtonElement>('ol button')], next = s.querySelector<HTMLButtonElement>('.st__next')!; let at = 0;
+    const go = (i: number) => { at = i; b.forEach((x, n) => x.setAttribute('aria-pressed', String(n === i))); const x = b[i]; s.dataset.on = x.dataset.on; s.style.setProperty('--w', x.dataset.w!); s.style.setProperty('--d', x.dataset.d!); s.querySelector('.st__say')!.textContent = x.nextElementSibling!.textContent; next.textContent = i === b.length - 1 ? 'Start again' : 'Next step'; };
+    s.classList.add('is-live'); b.forEach((x, i) => x.addEventListener('click', () => go(i))); next.addEventListener('click', () => go((at + 1) % b.length));
+  }
+</script>
+<style>
+  .st { background: var(--mist); padding: clamp(22px, 4vw, 40px); border-radius: var(--edge); margin: 52px 0; } .st__h { font: 400 clamp(1.5rem, 1.2rem + 1vw, 2.1rem)/1.1 var(--serif); color: var(--night); }
+  .st svg { width: 100%; height: auto; margin-top: 18px; overflow: visible; } .st__water { transform: translateY(calc((1 - var(--w)) * 150px)); transition: transform 1.1s var(--ease); } .st__dirt { opacity: var(--d); transition: opacity .9s; } .st__jet, .st__part { opacity: 0; transition: opacity .3s; } [data-on='flush'] .st__jet, [data-on='jets'] .st__part { opacity: 1; } [data-on='flush'] .st__jet { animation: st-j .8s linear infinite; } @keyframes st-j { to { stroke-dashoffset: -30; } }
+  .st__lid { fill: #35516b; transition: transform .7s var(--ease), fill .3s; transform-origin: 98px 47px; transform: rotate(-9deg); } [data-on='lid'] .st__lid { fill: var(--ember); } [data-on='done'] .st__lid { transform: rotate(-9deg); } .st__step { fill: #9a5c36; transition: fill .3s; } [data-on='step'] .st__step { fill: var(--ember); } .st__filt { fill: var(--ember); opacity: 0; transform: translateY(40px); transition: .5s var(--ease); } [data-on='filter'] .st__filt { opacity: 1; transform: none; }
+  .st ol { margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; } .st ol button { min-height: 44px; padding: 0 14px; border: 1.5px solid #8aa3b3; background: none; border-radius: 4px; font-weight: 600; color: var(--night); cursor: pointer; font-size: 1rem; } .st ol button[aria-pressed='true'] { background: var(--night); border-color: var(--night); color: #fff; } .is-live.st li p { display: none; } .st:not(.is-live) .st__row, .st:not(.is-live) .st__say { display: none; }
+  .st__say { font-size: 1.2rem; font-weight: 600; margin-top: 20px; min-height: 3.2em; line-height: 1.5; } .st__row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .st__next { min-height: 48px; padding: 0 22px; background: var(--night); color: #fff; border: 0; border-radius: 4px; font-weight: 700; cursor: pointer; }
+  @media (max-width: 560px) { .st ol button { min-width: 44px; padding: 0 12px; font-size: 0; } .st ol button b { font-size: 1.05rem; } } @media (prefers-reduced-motion: reduce) { .st * { transition: none !important; animation: none !important; } }
+</style>

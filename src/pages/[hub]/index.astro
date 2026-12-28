@@ -18,6 +18,7 @@ import FaqList from '../../components/FaqList.astro';
 import RelatedHubs from '../../components/RelatedHubs.astro';
 import Gallery from '../../components/Gallery.astro';
 import AreasCovered from '../../components/AreasCovered.astro';
+import WoodFired from '../../components/soak/WoodFired.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
 import { hubs, business, hubHref } from '../../data/site';
 import { hubContent } from '../../data/hub-content';
@@ -29,6 +30,7 @@ export function getStaticPaths() {
 }
 
 const { hub: slug } = Astro.params;
+const upgraded = slug === 'wood-fired-hot-tubs'; // the new design, one page first (28 Dec 2026)
 const hub = hubs.find((h) => h.slug === slug)!;
 const c = hubContent[slug!];
 const imgs = picks(slug!, 4);
@@ -50,7 +52,8 @@ const schema = [
 ];
 ---
 
-<Base title={c.title} description={c.description} page={`hub-${slug}`} crumbs={crumbs} schema={schema} ogImage={at(0).full ?? at(0).src}>
+<Base title={c.title} description={c.description} page={`hub-${slug}`} crumbs={crumbs} schema={schema} ogImage={at(0).full ?? at(0).src} soak={upgraded ? hub.name : undefined}>
+  {upgraded ? <WoodFired c={c} name={hub.name} crumbs={crumbs} articles={articles} /> : <>
   <Hero h1={c.h1} lead={c.lead} crumbs={crumbs} trust={c.trust} slides={imgs.slice(0, 3).map((im) => ({ src: im.src, alt: im.alt }))} />
 
   <TrustStrip />
@@ -99,6 +102,7 @@ const schema = [
   <AreasCovered />
 
   <QuoteForm heading={c.form.heading} lead={c.form.lead} />
+  </>}
 </Base>
 
 <style>

@@ -1,0 +1,38 @@
+---
+/** Look round a real tub: tap a spot on the photo to see that part close up. All photos are his own. */
+import { shot } from '../../lib/soak';
+const near = [[null, 'min(92vw, 460px)', 1]] as any;
+const spots = [
+  { x: 74, y: 65, h: 'The stove door', p: 'Wood goes in here. The stainless steel stove does all the heating, and its vent opens to draw heat and shuts to slow it.', im: 'wood-fired-integrated-stove-door' },
+  { x: 46, y: 35, h: 'The thermometer', p: 'A digital TEMP display on the outside shows the exact temperature, so you know before you lift the lid.', im: 'wood-fired-digital-temp-thermometer' },
+  { x: 95, y: 40, h: 'The chimney', p: 'The flue has a perforated stainless guard round it to protect against burns.', im: 'wood-fired-stove-chimney-spark-guard' },
+  { x: 17, y: 28, h: 'The drinks rail', p: 'A holder with cut-outs for bottles and glasses hangs from the rim.', im: '' },
+  { x: 27, y: 62, h: 'The buttons', p: 'LED, AIR and HYDRO buttons sit on the timber side and run the lights, the air and the hydrotherapy jets.', im: 'wood-fired-led-air-hydro' },
+  { x: 55, y: 9, h: 'The water', p: 'The main model has 10 to 12 hydrotherapy jets. This is what they do from above.', im: 'wood-fired-round-tub-jets-starburst' },
+];
+---
+<div class="tt">
+  <div class="tt__pic">
+    <img {...shot('wood-fired-round-tub-integrated-stove-bottle', [['(max-width: 900px)', '100vw', 0.75], [null, 'min(66vw, 860px)', 0.75]])} loading="lazy" decoding="async" />
+    {spots.map((s, i) => <button type="button" style={`left:${s.x}%;top:${s.y}%`} aria-label={`Show ${s.h.toLowerCase()}`} aria-pressed={i === 0 ? 'true' : 'false'} data-i={i}>{i + 1}</button>)}
+  </div>
+  <ol class="tt__list" aria-live="polite">
+    {spots.map((s) => <li>{s.im && <img {...shot(s.im, near)} loading="lazy" decoding="async" />}<div><h3>{s.h}</h3><p>{s.p}</p></div></li>)}
+  </ol>
+</div>
+<script>
+  const t = document.querySelector<HTMLElement>('.tt');
+  if (t) {
+    const li = [...t.querySelectorAll<HTMLElement>('.tt__list > li')], bt = [...t.querySelectorAll<HTMLButtonElement>('.tt__pic button')];
+    const show = (i: number) => { li.forEach((l, n) => { l.hidden = n !== i; }); bt.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i))); };
+    t.classList.add('is-live'); bt.forEach((b, i) => b.addEventListener('click', () => show(i))); show(0);
+  }
+</script>
+<style>
+  .tt { display: grid; gap: 14px; margin-top: clamp(32px, 4vw, 56px); }
+  .tt__pic { position: relative; } .tt__pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--edge); }
+  .tt__pic button { display: none; } .is-live .tt__pic button { display: grid; place-items: center; position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; border: 3px solid #fff; background: rgb(10 23 40 / .82); color: #fff; font-weight: 800; cursor: pointer; transition: background .2s, transform .2s; } .tt__pic button:hover { transform: scale(1.1); } .is-live .tt__pic button[aria-pressed='true'] { background: var(--ember); color: #1a1208; }
+  .tt__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; } .tt__list li { background: var(--night); color: #fff; border-radius: var(--edge); overflow: hidden; display: flex; flex-direction: column; } .tt__list li[hidden] { display: none; } .tt__list img { width: 100%; flex: 1 1 300px; min-height: 260px; max-height: 460px; object-fit: cover; } .tt__list div { padding: 24px 26px 28px; } .tt__list h3 { font-size: 1.8rem; } .tt__list p { margin-top: 10px; color: #dfe9f0; line-height: 1.55; font-size: 1.08rem; } .is-live li:not([hidden]) img { animation: in .45s var(--ease); } @keyframes in { from { opacity: 0; transform: scale(1.06); } }
+  .tt__list li:not(:has(img)) { justify-content: flex-end; }
+  @media (min-width: 960px) { .tt { grid-template-columns: 1.9fr 1fr; } .is-live .tt__list li { height: 100%; } .is-live .tt__list img { min-height: 0; max-height: none; flex: 1 1 0; } } @media (prefers-reduced-motion: reduce) { .is-live li:not([hidden]) img { animation: none; } }
+</style>

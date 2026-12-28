@@ -1,0 +1,71 @@
+---
+/** Pick when you want to get in; it works back to when to light the stove. Both heat-up times are the site's own. */
+interface Props { heading: string; body: string[] }
+const { heading, body } = Astro.props;
+---
+<section class="lt section-wood-fired on-dark" id="wood-fired" data-section="wood-fired" style="--a:#33336b;--b:#e5834f">
+  <div class="lt__sky" aria-hidden="true">
+    <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice">
+      <g class="lt__stars" fill="#fff">{Array.from({ length: 46 }, (_, i) => <circle cx={(i * 397) % 1440} cy={(i * 131) % 300} r={i % 5 ? 1.3 : 2.2} />)}</g>
+      <circle class="lt__sun" cx="1010" cy="300" r="46" />
+      <path fill="#1d3350" opacity=".92" d="M0 380 130 300 240 345 390 235 520 330 640 270 790 355 930 250 1060 335 1190 262 1320 340 1440 290V560H0Z" />
+      <path fill="#0f2239" d="M0 440 170 372 330 425 480 352 660 436 850 380 1040 440 1230 372 1440 430V560H0Z" />
+      <path fill="#071322" d="M0 500Q360 462 720 492T1440 482V560H0Z" />
+      <g transform="translate(1010 392)">
+        <path class="lt__smoke" d="M-78-92c-14-26 22-34 8-62s20-34 6-64" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".3" />
+        <rect x="-86" y="-84" width="15" height="128" fill="#b8c4cc" /><rect x="-92" y="-92" width="27" height="8" rx="3" fill="#dfe6ea" />
+        <g class="lt__steam" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".42"><path d="M-22-14c-9-14 9-20 0-35" /><path d="M18-16c-9-14 9-20 0-35" /><path d="M58-14c-9-14 9-20 0-35" /></g>
+        <rect x="-60" y="0" width="160" height="96" rx="7" fill="#7a4526" />{[-28, 4, 36, 68].map((x) => <path d={`M${x} 6V92`} stroke="#5a3019" stroke-width="3" />)}
+        <rect x="-68" y="-7" width="176" height="14" rx="7" fill="#d4dee4" /><rect x="-60" y="22" width="160" height="5" fill="#c9d3d9" opacity=".6" /><rect x="-60" y="74" width="160" height="5" fill="#c9d3d9" opacity=".6" />
+        <rect class="lt__fire" x="-56" y="44" width="30" height="26" rx="3" fill="#ff9a3d" />
+      </g>
+    </svg>
+  </div>
+  <div class="container lt__in">
+    <h2>{heading}</h2>
+    <div class="lt__tool">
+      <label for="lt-r">I want to get in at <output for="lt-r" class="lt__at">7pm</output></label>
+      <input id="lt-r" type="range" min="12" max="23" step="0.5" value="19" aria-valuetext="7pm" />
+      <dl aria-live="polite">
+        <div><dt>Wood-fired: light the stove</dt><dd class="lt__w">between 3pm and 5pm</dd></div>
+        <div><dt>Electric, from cold: switch it on</dt><dd class="lt__e">between 3am and 5am</dd></div>
+      </dl>
+      <div class="lt__bars" aria-hidden="true"><i class="is-e"></i><i class="is-w"></i></div>
+    </div>
+  </div>
+  <div class="lt__foot"><div class="container lt__copy"><div>{body.map((p) => <p class="sk-p" set:html={p} />)}</div><div><slot /></div></div></div>
+</section>
+<script>
+  const s = document.querySelector<HTMLElement>('.lt');
+  if (s) {
+    const r = s.querySelector<HTMLInputElement>('input')!, q = (c: string) => s.querySelector<HTMLElement>(c)!;
+    const say = (h: number) => { const d = h < 0 ? h + 24 : h, H = Math.floor(d), m = d % 1 ? '.30' : ''; return H === 12 && !m ? 'midday' : H === 0 && !m ? 'midnight' : `${H % 12 || 12}${m}${H < 12 ? 'am' : 'pm'}`; };
+    const keys: [number, number[], number[]][] = [[12, [58, 121, 176], [176, 211, 228]], [16, [64, 104, 158], [240, 190, 130]], [18, [62, 64, 120], [242, 142, 82]], [19.5, [40, 40, 92], [206, 108, 84]], [21, [15, 30, 62], [44, 66, 112]], [23, [7, 17, 36], [18, 38, 72]]];
+    const mix = (h: number, k: 1 | 2) => { let i = 0; while (i < keys.length - 2 && h > keys[i + 1][0]) i++; const a = keys[i], b = keys[i + 1], t = Math.min(1, Math.max(0, (h - a[0]) / (b[0] - a[0]))); return `rgb(${a[k].map((c, n) => Math.round(c + (b[k][n] - c) * t)).join(' ')})`; };
+    const set = () => {
+      const h = Number(r.value);
+      q('.lt__at').textContent = say(h); r.setAttribute('aria-valuetext', say(h));
+      q('.lt__w').textContent = `between ${say(h - 4)} and ${say(h - 2)}`;
+      q('.lt__e').textContent = `between ${say(h - 16)} and ${say(h - 14)}${h - 16 < 0 ? (h - 14 < 0 ? ' the day before' : '') : ''}`;
+      s.style.setProperty('--a', mix(h, 1)); s.style.setProperty('--b', mix(h, 2)); s.style.setProperty('--night', String(Math.min(1, Math.max(0, (h - 18) / 3)))); s.style.setProperty('--sun', `${Math.max(0, (h - 12) * 24) - 190}px`);
+    };
+    r.addEventListener('input', set); set();
+  }
+</script>
+<style>
+  .lt { position: relative; background: #071322; } .lt { --night: .3; --sun: -20px; }
+  .lt__sky { position: absolute; inset: 0 0 auto; height: clamp(660px, 62vw, 860px); background: linear-gradient(var(--a), var(--b) 78%); } .lt__sky svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lt__stars { opacity: var(--night); } .lt__sun { fill: #fff1d2; transform: translateY(var(--sun)); }
+  .lt__smoke, .lt__steam { animation: drift 5s ease-in-out infinite alternate; } @keyframes drift { to { transform: translate(7px, -9px); opacity: .16; } } .lt__fire { animation: glow 1.7s ease-in-out infinite alternate; } @keyframes glow { to { fill: #ff6a10; } }
+  .lt__in { position: relative; min-height: clamp(660px, 62vw, 860px); padding-top: clamp(56px, 7vw, 104px); }
+  .lt h2 { max-width: 23ch; text-shadow: 0 2px 30px rgb(10 20 40 / .35); }
+  .lt__tool { background: rgb(7 19 34 / .9); border-radius: var(--edge); padding: clamp(20px, 3vw, 34px); max-width: 33rem; margin-top: 34px; }
+  .lt label { font-size: 1.1rem; font-weight: 600; } .lt__at { display: block; font: 400 clamp(2.8rem, 2rem + 3vw, 4.2rem)/1 var(--serif); letter-spacing: -.03em; margin-top: 6px; }
+  .lt input { width: 100%; height: 44px; margin: 8px 0 0; accent-color: var(--ember); cursor: grab; }
+  .lt dl { margin: 12px 0 0; display: grid; gap: 14px; } .lt dt { color: var(--muted-dark); font-size: 1rem; } .lt dd { margin: 2px 0 0; font-size: 1.28rem; font-weight: 700; } .lt .lt__w { color: #ffab6b; }
+  .lt__bars { margin-top: 20px; display: grid; gap: 6px; } .lt__bars i { height: 10px; border-radius: 9px; justify-self: end; } .lt__bars .is-e { width: 100%; background: linear-gradient(90deg, var(--sky) 12.5%, #9bd3f2); opacity: .75; } .lt__bars .is-w { width: 25%; background: linear-gradient(90deg, #ffb27a, var(--ember) 50%); }
+  .lt__foot { position: relative; background: #071322; padding: clamp(36px, 5vw, 64px) 0 clamp(60px, 8vw, 110px); } .lt__copy { display: grid; gap: 28px 72px; } .lt__copy .sk-p:first-child { margin-top: 0; } .lt :global(.sk-p a) { color: #ffb27a; }
+  @media (min-width: 900px) { .lt__copy { grid-template-columns: 1.2fr 1fr; } }
+  @media (max-width: 899px) { .lt__sky, .lt__in { height: auto; min-height: 860px; } .lt__in { padding-bottom: 250px; } .lt__sky { height: 100%; bottom: auto; } .lt__sky svg { inset: auto -190px 0 auto; width: 1080px; height: 420px; } .lt { display: grid; grid-template-rows: auto auto; } .lt__sky { position: relative; overflow: hidden; grid-area: 1 / 1; } .lt__in { grid-area: 1 / 1; } .lt__foot { grid-row: 2; } }
+  @media (prefers-reduced-motion: reduce) { .lt__smoke, .lt__steam, .lt__fire { animation: none; } }
+</style>

@@ -1,0 +1,66 @@
+---
+/**
+ * The upgraded article page (28 Dec 2026 preview). The article's own words and links pass through untouched. Around
+ * them: one reading column, a bar that shows where you are, one small tool, and photos from the client's own library.
+ */
+import '../../styles/soak.css';
+import ServiceTub from './ServiceTub.astro';
+import { business } from '../../data/site';
+import { shot } from '../../lib/soak';
+interface Props { title: string; lead: string; body: string; toc: { slug: string; text: string }[]; crumbs: { name: string; href: string }[]; updated: Date; town?: string }
+const { title, lead, body, toc, crumbs, updated } = Astro.props;
+const pics = ['wood-fired-shell-control-buttons-and', 'wood-fired-round-tub-jets-starburst', 'wood-fired-round-white-shell-seats', 'wood-fired-square-tub-clear-water', 'wood-fired-round-charcoal-tub-control', 'wood-fired-round-thermowood-tub-air'];
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+let n = 0;
+const html = body.replace(/<figure\b[\s\S]*?<\/figure>/gi, () => {
+  const k = pics[n++]; if (!k) return '';
+  const p = shot(k, [['(max-width: 800px)', '100vw', 0.6], [null, '760px', 0.6]]);
+  return `<figure><img src="${p.src}"${p.srcset ? ` srcset="${p.srcset}" sizes="${p.sizes}"` : ''} alt="${esc(p.alt)}" width="1200" height="750" loading="lazy" decoding="async"><figcaption>${esc(p.alt)}</figcaption></figure>`;
+});
+// The small tool sits between the first and second sections, never inside one.
+const cut = [...html.matchAll(/<figure\b/gi)][1]?.index ?? html.length;
+const words = html.replace(/<[^>]+>/g, ' ').split(/\s+/).length;
+---
+<header class="sr on-light" data-section="article-hero" data-hero-watch>
+  <div class="container">
+    <nav aria-label="Breadcrumb"><ol>{crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol></nav>
+    <h1>{title}</h1>
+    <div class="sr__b"><p class="sr__lead">{lead}</p><p class="sr__m">{Math.max(1, Math.round(words / 230))} minute read<br /><time datetime={updated.toISOString().slice(0, 10)}>Updated {updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p></div>
+  </div>
+  <img {...shot('wood-fired-jets-running-close-up', [[null, '100vw', 0.4]])} fetchpriority="high" decoding="async" />
+  <svg viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40q90-40 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0V70H0Z" fill="#f4f8fb" /></svg>
+</header>
+<div class="sr-wrap">
+<div class="sr-bar" style="--p:0"><details><summary><span class="sr-bar__now">Contents</span></summary><nav aria-label="Contents"><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol><p><a href="#quote" class="btn btn-primary" data-cta="article-rail-quote">Quick Quote Online</a> <a href={business.phoneHref} data-cta="article-rail-call">or call {business.phone}</a></p></nav></details></div>
+<article class="sr-body on-light" data-section="article-body">
+  <Fragment set:html={html.slice(0, cut)} />
+  <ServiceTub />
+  <Fragment set:html={html.slice(cut)} />
+  <slot />
+</article>
+</div>
+<script>
+  const art = document.querySelector<HTMLElement>('.sr-body'), bar = document.querySelector<HTMLElement>('.sr-bar');
+  if (art && bar) {
+    const now = bar.querySelector<HTMLElement>('.sr-bar__now')!, box = bar.querySelector('details')!, links = [...bar.querySelectorAll<HTMLAnchorElement>('li a')], heads = links.map((a) => document.getElementById(a.hash.slice(1)));
+    let ask = 0;
+    const paint = () => { ask = 0; const r = art.getBoundingClientRect(); bar.style.setProperty('--p', String(Math.min(1, Math.max(0, (innerHeight * .45 - r.top) / r.height)))); let k = -1; heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top < innerHeight * .4) k = i; }); now.textContent = k < 0 ? 'Contents' : links[k].textContent; links.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); };
+    addEventListener('scroll', () => { ask ||= requestAnimationFrame(paint); }, { passive: true }); paint();
+    bar.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) box.open = false; }); addEventListener('click', (e) => { if (!bar.contains(e.target as Node)) box.open = false; }); addEventListener('keydown', (e) => { if (e.key === 'Escape') box.open = false; });
+  }
+</script>
+<style>
+  .sr { position: relative; background: var(--mist); padding-top: calc(var(--header-h) + 48px); } .sr nav ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; font-weight: 600; font-size: .95rem; color: #45596b; } .sr nav li + li::before { content: '/'; margin-right: 10px; } .sr nav a:hover { color: var(--night); text-decoration: underline; }
+  .sr h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 1.2rem + 5.4vw, 6.1rem); line-height: .97; letter-spacing: -.035em; color: var(--night); max-width: 14ch; text-wrap: balance; margin-top: 24px; }
+  .sr__b { display: grid; gap: 18px 72px; margin: 28px 0 clamp(36px, 5vw, 60px); } .sr__lead { font-size: clamp(1.12rem, 1rem + .5vw, 1.35rem); line-height: 1.55; max-width: 42em; color: #20333f; } .sr__m { color: #45596b; font-weight: 600; } @media (min-width: 900px) { .sr__b { grid-template-columns: 1fr auto; align-items: end; } }
+  .sr > img { width: 100%; height: clamp(240px, 38vw, 520px); object-fit: cover; object-position: 50% 30%; } .sr > svg { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(24px, 4vw, 58px); }
+  .sr-bar { position: sticky; top: calc(var(--header-h) + 12px); z-index: 40; max-width: 47.5rem; margin: 28px auto 0; padding: 0 var(--gutter); } .sr-bar details { background: #fdfefe; border-radius: 6px; box-shadow: 0 8px 30px rgb(10 23 40 / .14); overflow: hidden; } .sr-bar summary { list-style: none; cursor: pointer; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 6px 18px 10px; font-weight: 700; color: var(--night); position: relative; } .sr-bar summary::-webkit-details-marker { display: none; } .sr-bar summary span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sr-bar summary::after { content: ''; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-2px, -2px); } .sr-bar details[open] summary::after { transform: rotate(225deg) translate(-2px, -2px); } .sr-bar summary::before { content: ''; position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p)); background: linear-gradient(90deg, #4faadf, #ff7a1a); }
+  .sr-bar nav { padding: 6px 18px 20px; max-height: 60vh; overflow: auto; } .sr-bar ol { margin: 0; padding: 0; list-style: none; } .sr-bar li a { display: block; padding: 10px 0; line-height: 1.35; color: #2b3f50; } .sr-bar li a:hover { text-decoration: underline; } .sr-bar li a[aria-current] { color: #a94600; font-weight: 700; } .sr-bar nav p { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-weight: 600; }
+  .sr-body { max-width: 47.5rem; margin: 0 auto; padding: 24px var(--gutter) clamp(56px, 8vw, 100px); font-size: clamp(1.08rem, 1rem + .3vw, 1.19rem); }
+  .sr-body :global(p), .sr-body :global(li) { line-height: 1.75; color: #20333f; } .sr-body :global(p) { margin-top: 20px; } .sr-body :global(ul), .sr-body :global(ol) { padding-left: 1.2em; margin: 16px 0 0; list-style: disc; } .sr-body :global(li) { margin-top: 8px; } .sr-body :global(li)::marker { color: var(--ember); }
+  .sr-body :global(h2) { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.9rem); margin: 34px 0 0; max-width: none; scroll-margin-top: 170px; } .sr-body :global(h3) { font-size: 1.5rem; margin: 34px 0 0; color: var(--night); }
+  .sr-body :global(a:not(.btn):not(.lmb-cta__button)) { color: #1c5d8d; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .sr-body :global(figure) { margin: 60px 0 0; } .sr-body :global(figure img) { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 6px; } .sr-body :global(figcaption) { font-size: .96rem; color: #45596b; margin-top: 10px; } @media (min-width: 1000px) { .sr-body :global(figure) { margin-inline: -70px; } }
+  .sr-body :global(.lmb-takeaways) { border: 0 !important; background: var(--night); border-radius: 6px; padding: clamp(24px, 4vw, 40px); margin: 32px 0 0; } .sr-body :global(.lmb-takeaways p) { margin: 0; color: #fff; font: 400 1.7rem/1.1 var(--serif); } .sr-body :global(.lmb-takeaways strong) { font-weight: 400; } .sr-body :global(.lmb-takeaways li) { color: #e6eff5; }
+  .sr-body :global(div.lmb-cta) { margin: 44px 0 0; padding: 26px 0; border: solid var(--night); border-width: 2px 0; border-radius: 0; background: none; box-shadow: none; } .sr-body :global(.lmb-cta p) { margin: 0; color: var(--night); } .sr-body :global(.lmb-cta__action) { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px !important; } .sr-body :global(.lmb-cta a) { display: inline-flex !important; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 700; gap: .3em; text-decoration: none; }
+</style>

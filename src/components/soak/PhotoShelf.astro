@@ -1,0 +1,32 @@
+---
+/** The shared gallery as one long shelf you can drag, swipe or step through, without photos already on the page. */
+import { rimg } from '../../lib/media';
+import { restOfGallery } from '../../lib/soak';
+interface Props { used: string[]; heading?: string; note?: string; only?: RegExp }
+const { used, heading = 'Hot tubs, spas and saunas from the Cumbria Spas range', note = 'Drag along, or tap any photo to see it full size. Photos marked as a manufacturer range photo are the maker\'s own.', only } = Astro.props;
+const items = restOfGallery(used, 40).filter((g) => !only || only.test(g.src)).slice(0, 16);
+---
+<section class="ps sk-sec on-light" id="gallery" data-section="gallery">
+  <div class="container ps__top"><h2>{heading}</h2><div><p class="sk-p">{note}</p><p class="ps__nav"><button type="button" data-go="-1" aria-label="Back along the photos">←</button><button type="button" data-go="1" aria-label="Along the photos">→</button></p></div></div>
+  <ul class="ps__row" data-gallery tabindex="0" aria-label="Photos">
+    {items.map((g) => { const w = g.w ?? 1200, h = g.h ?? 900; return <li style={`--r:${(w / h).toFixed(3)}`}><button type="button" data-lightbox aria-label={`Open larger: ${g.alt}`}><img {...rimg(g.src, [[null, '560px', h / w]])} data-full={g.full ?? g.src} alt={g.alt} width={w} height={h} loading="lazy" decoding="async" draggable="false" /></button><span>{g.alt}</span></li>; })}
+  </ul>
+  <div class="container btn-row"><a href="#quote" class="btn btn-primary" data-cta="gallery-quote">Ask about one you like</a></div>
+</section>
+<script>
+  const s = document.querySelector<HTMLElement>('.ps'), row = s?.querySelector<HTMLElement>('.ps__row');
+  if (s && row) {
+    s.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-go]'); if (b) row.scrollBy({ left: Number(b.dataset.go) * innerWidth * .6, behavior: 'smooth' }); });
+    let x = 0, from = 0, moved = false, held = false;
+    row.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; held = true; moved = false; x = e.clientX; from = row.scrollLeft; });
+    addEventListener('pointermove', (e) => { if (!held) return; if (Math.abs(e.clientX - x) > 5) { moved = true; row.classList.add('is-drag'); } row.scrollLeft = from - (e.clientX - x); });
+    addEventListener('pointerup', () => { held = false; row.classList.remove('is-drag'); });
+    row.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  }
+</script>
+<style>
+  .ps { overflow: hidden; } .ps__top { display: grid; gap: 4px 72px; } @media (min-width: 960px) { .ps__top { grid-template-columns: 1.2fr 1fr; align-items: end; } }
+  .ps__nav { display: flex; gap: 10px; margin-top: 18px; } .ps__nav button { width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid var(--night); background: none; font-size: 1.3rem; cursor: pointer; color: var(--night); } .ps__nav button:hover { background: var(--night); color: #fff; }
+  .ps__row { list-style: none; margin: 34px 0 0; padding: 0 max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))) 14px; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: thin; cursor: grab; } .ps__row:global(.is-drag) { cursor: grabbing; user-select: none; }
+  .ps li { flex: none; width: calc(clamp(270px, 34vw, 460px) * var(--r)); max-width: 82vw; } .ps li button { display: block; width: 100%; height: clamp(270px, 34vw, 460px); padding: 0; border: 0; background: var(--tint); border-radius: 3px; overflow: hidden; cursor: inherit; } .ps img { width: 100%; height: 100%; object-fit: cover; } .ps li span { display: block; margin-top: 9px; font-size: .98rem; line-height: 1.4; color: #45596b; }
+</style>

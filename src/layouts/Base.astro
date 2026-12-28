@@ -33,8 +33,9 @@ interface Props {
   schema?: Record<string, unknown>[]; // extra @graph nodes
   crumbs?: Crumb[];
   ogImage?: string;
+  soak?: string; // upgraded pages: loads the element bank and names the service for the quote list
 }
-const { title = seo.title, description = seo.description, page = 'page', utility = false, noindex = false, noSchema = false, schema = [], crumbs = [], ogImage = '/images/saunas-IMG-20260529-WA0087.jpg' } = Astro.props;
+const { title = seo.title, description = seo.description, page = 'page', utility = false, noindex = false, noSchema = false, schema = [], crumbs = [], ogImage = '/images/saunas-IMG-20260529-WA0087.jpg', soak } = Astro.props;
 const indexable = import.meta.env.PUBLIC_INDEXABLE === '1' && !noindex;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const ogImageUrl = /^https?:/.test(ogImage) ? ogImage : new URL(ogImage, Astro.site).href;
@@ -110,11 +111,13 @@ const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     {!noSchema && <script type="application/ld+json" set:html={jsonld} />}
     <script src="https://analytics-hub.small-bird-3273.workers.dev/tracker.js" data-site="cumbriaspas.co.uk" data-endpoint="https://analytics-hub.small-bird-3273.workers.dev" defer></script>
     <script defer src="https://olympus-v2.small-bird-3273.workers.dev/an/olympus.js" data-project="c8d720f3-0d81-4841-9592-600ff6b435ff"></script>
+    {soak && <link rel="stylesheet" href="/assets/cs.css" />}
+    {soak && <script is:inline src="/assets/cs.js" defer></script>}
   </head>
-  <body data-page={page}>
+  <body data-page={page} {...(soak ? { 'data-cs-site': 'cumbriaspas.co.uk', 'data-cs-niche': 'hot-tubs', 'data-cs-service': soak, 'data-cs-quote': '#quote', 'data-cs-tray-above': '.sb', 'data-cs-tray-name': 'My quote' } : {})}>
     <a href="#main" class="skip-link">Skip to content</a>
     <Header />
-    <main id="main">
+    <main id="main" class={soak ? 'sk' : undefined}>
       <slot />
     </main>
     <Footer />

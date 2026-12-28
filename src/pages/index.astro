@@ -10,148 +10,128 @@
  * Hot tubs lead the headline, title and nav. No reviews, no brand logos.
  */
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
+import '../styles/soak.css';
+import WaterHero from '../components/soak/WaterHero.astro';
+import TubSentence from '../components/soak/TubSentence.astro';
+import LightTime from '../components/soak/LightTime.astro';
+import RangeTiles from '../components/soak/RangeTiles.astro';
+import TradeCount from '../components/soak/TradeCount.astro';
+import PhotoShelf from '../components/soak/PhotoShelf.astro';
 import TrustStrip from '../components/TrustStrip.astro';
-import ServicesGrid from '../components/ServicesGrid.astro';
-import Feature from '../components/Feature.astro';
-import CtaBand from '../components/CtaBand.astro';
-import TradeBand from '../components/TradeBand.astro';
-import Gallery from '../components/Gallery.astro';
 import OutdoorKitchens from '../components/OutdoorKitchens.astro';
 import AreasCovered from '../components/AreasCovered.astro';
 import QuoteForm from '../components/QuoteForm.astro';
-import { seo, customersLine } from '../data/site';
-import { picks, pick } from '../lib/media';
+import { business, ctaLine, seo, customersLine } from '../data/site';
+import { picks } from '../lib/media';
+import { shot } from '../lib/soak';
 
-const hero = picks('home', 4);
-const wood = pick('wood-fired-hot-tubs', 0);
-const arctic = pick('arctic-spas-dealer', 0);
-const mosaic = pick('commercial-and-mosaic-tiled-spas', 0);
-const trade = pick('trade-and-holiday-park-hot-tubs', 0);
-const showroom = pick('home', 1);
-const repair = pick('hot-tub-repair-and-servicing', 1);
+const hero = picks('home', 1);
+const half = [['(max-width: 899px)', '100vw', 1], [null, 'min(50vw, 680px)', 1.1]] as any;
+const wide = [[null, '100vw', 0.6]] as any;
+const used = ['wood-fired-round-marbled-shell-water', 'wood-fired-square-thermowood-tub-external', 'live-site-small-thermowood', '2026-10-20-011', 'live-site-sauna-interior-benches-heater-wide', '2026-10-20-026', 'wood-fired-round-charcoal-tub-chimney-steps-patio', 'wood-fired-jets-running-close-up', 'wood-fired-square-tub-sited-beside-house', '2026-10-20-031', 'live-site-barrel-sauna', '2026-10-20-041', 'wood-fired-tubs-lined-up', 'wood-fired-three-tubs', 'live-site-arctic-spa', 'wood-fired-shell-control-buttons-and', '2026-10-20-021', 'wood-fired-square-tub-jets-running-wide'];
 ---
 
-<Base title={seo.title} description={seo.description} page="home" ogImage={hero[0].full ?? hero[0].src}>
-  <Hero
+<Base title={seo.title} description={seo.description} page="home" ogImage={hero[0].full ?? hero[0].src} soak="Hot tubs">
+  <WaterHero
     h1="Not sure which hot tub to buy? Try one first at Cumbria Spas"
     lead="Wood-fired hot tubs that heat in about 2 to 4 hours, electric hot tubs, Arctic Spas, saunas, swim spas and mosaic-tiled spas, with hot tub repair and servicing. Try before you buy at the showroom in Kirkby In Furness."
-    slides={hero.map((im) => ({ src: im.src, alt: im.alt }))}
     trust={['Try-before-you-buy showroom', 'Wood-fired tubs hot in 2 to 4 hours', 'Arctic Spas dealer', 'Established in 2013']}
   />
 
   <TrustStrip />
 
-  <ServicesGrid
-    heading="Hot tubs, spas, saunas and pools, sold, installed and serviced"
-    lead={`Wood-fired and electric hot tubs lead the range, alongside saunas, swim spas, Arctic Spas and commercial mosaic-tiled spas. ${customersLine}`}
-  />
+  <TubSentence />
 
-  <Feature
-    id="try-before-you-buy"
-    heading="Try a hot tub at the showroom before you buy"
-    body={[
-      'Cumbria Spas has a try-before-you-buy hot tub showroom at Kirkby In Furness, so you can sit in a tub before you choose one.',
-      'Not able to visit? Buyers get videos and photos of the actual tub, its buttons and its lights on WhatsApp, so the decision is made with all the information.',
-    ]}
-    points={[
-      { h: 'Established in 2013', p: 'Hot tubs delivered to customers throughout the UK.' },
-      { h: 'Residential and commercial', p: 'Homes, holiday parks, hotels, spas and leisure centres.' },
-    ]}
-    image={showroom.src}
-    full={showroom.full}
-    imageAlt={showroom.alt}
-    cta="Ask to Try a Hot Tub"
-  />
-
-  <Feature
-    id="wood-fired"
-    tone="tint"
-    flip
+  <LightTime
     heading="Wood-fired hot tubs, hot in about 2 to 4 hours"
     body={[
       'A wood-fired tub heats in about 2 to 4 hours, against 14 to 16 hours for an electric tub. The model most buyers choose has hydrotherapy jets and LED lights, run from a standard 13-amp socket; the stove does the heating.',
       'Before you buy, you get photos and videos of the actual tub on WhatsApp. See <a href="/wood-fired-hot-tubs/">wood-fired hot tubs</a> for the range.',
     ]}
-    points={[
-      { h: 'Stove-heated', p: 'Open the vent to draw heat, shut it to slow it.' },
-      { h: 'Off-grid model', p: 'No electricity at all, for lodges and glamping sites.' },
-    ]}
-    image={wood.src}
-    full={wood.full}
-    imageAlt={wood.alt}
-    cta="Ask About Wood-Fired Hot Tubs"
+  >
+    <dl class="pt"><div><dt>Stove-heated</dt><dd>Open the vent to draw heat, shut it to slow it.</dd></div><div><dt>Off-grid model</dt><dd>No electricity at all, for lodges and glamping sites.</dd></div></dl>
+    <div class="btn-row"><a href="#quote" class="btn btn-primary" data-cta="wood-fired-quote">Ask About Wood-Fired Hot Tubs</a></div>
+  </LightTime>
+
+  <section class="show sk-sec on-light" id="try-before-you-buy" data-section="try-before-you-buy">
+    <div class="container sk-two">
+      <div>
+        <h2>Try a hot tub at the showroom before you buy</h2>
+        <p class="sk-p">Cumbria Spas has a try-before-you-buy hot tub showroom at Kirkby In Furness, so you can sit in a tub before you choose one.</p>
+        <p class="sk-p">Not able to visit? Buyers get videos and photos of the actual tub, its buttons and its lights on WhatsApp, so the decision is made with all the information.</p>
+        <div class="btn-row"><a href="#quote" class="btn btn-primary" data-cta="try-before-you-buy-quote">Ask to Try a Hot Tub</a><a href={business.whatsapp} class="btn btn-ghost-ink" target="_blank" rel="noopener" data-cta="showroom-whatsapp">See one on WhatsApp</a></div>
+        <dl class="pt pt--ink"><div><dt>Established in 2013</dt><dd>Hot tubs delivered to customers throughout the UK.</dd></div><div><dt>Residential and commercial</dt><dd>Homes, holiday parks, hotels, spas and leisure centres.</dd></div></dl>
+      </div>
+      <img class="show__a" {...shot('wood-fired-three-tubs', half)} loading="lazy" decoding="async" />
+    </div>
+  </section>
+
+  <RangeTiles
+    heading="Hot tubs, spas, saunas and pools, sold, installed and serviced"
+    lead={`Wood-fired and electric hot tubs lead the range, alongside saunas, swim spas, Arctic Spas and commercial mosaic-tiled spas. ${customersLine}`}
   />
 
-  <Feature
-    id="arctic-spas"
-    heading="An Arctic Spas dealer, installing with Arctic's own engineer"
-    body={[
-      'Cumbria Spas is an Arctic Spas dealer: it sells, supplies, installs and maintains Arctic Spas, and every one is installed with one of Arctic\'s own engineers.',
-      'Ask about Spa Boy, the Arctic saltwater water care system that analyses the water and adjusts sanitisation automatically. See <a href="/arctic-spas-dealer/">Arctic Spas from Cumbria Spas</a>.',
-    ]}
-    image={arctic.src}
-    full={arctic.full}
-    imageAlt={arctic.alt}
-    cta="Ask About Arctic Spas"
-  />
+  <section class="fix on-light" id="repairs" data-section="repairs">
+    <div class="container fix__g">
+      <div class="fix__copy">
+        <h2>Hot tub repairs and servicing across Cumbria</h2>
+        <p class="sk-p">Already have a hot tub? Cumbria Spas repairs and services residential and commercial hot tubs, plant rooms included, across Cumbria, North Lancashire and North Yorkshire.</p>
+        <p class="sk-p">A full service has nine steps and takes up to three hours. The tub is left clean, refilled and balanced. See <a href="/hot-tub-repair-and-servicing/">hot tub repair and servicing</a> for common faults and what is included.</p>
+        <dl class="pt pt--ink"><div><dt>Leaks, pumps and heaters</dt><dd>The fault is traced, and parts are sourced and fitted.</dd></div><div><dt>Neglected tubs</dt><dd>Flushed, drained, cleaned and checked before you write one off.</dd></div></dl>
+        <div class="btn-row"><a href="#quote" class="btn btn-primary" data-cta="repairs-quote">Book a Repair or Service</a></div>
+      </div>
+      <img {...shot('wood-fired-shell-control-buttons-and', half)} loading="lazy" decoding="async" />
+      <div class="ix-picker" data-title="What is your hot tub doing?" data-form="tabs" data-shell="card" data-q="tub-symptom" data-words="Put this in my quote">
+        <details><summary>Losing water</summary><p>We trace where the water is going and repair the leak, so you are not topping it up every few days.</p><a data-add="Hot tub is losing water" data-choice="leak"></a></details>
+        <details><summary>Not heating</summary><p>Often a pump or heater fault. A clogged filter also strains the pump, so we check that too.</p><a data-add="Hot tub is not heating" data-choice="no-heat"></a></details>
+        <details><summary>Jets have stopped</summary><p>Usually a pump, or a filter that needs attention. A short video on WhatsApp helps us start in the right place.</p><a data-add="Hot tub jets have stopped" data-choice="no-jets"></a></details>
+        <details><summary>Cloudy or smelly water</summary><p>More chemicals rarely cure it. The lines are flushed, then the tub is drained, refilled and balanced.</p><a data-add="Hot tub water is cloudy or smells" data-choice="cloudy"></a></details>
+        <details><summary>Left standing for months</summary><p>We flush, drain and clean it, check what still works and tell you plainly what it needs.</p><a data-add="Hot tub has been left standing" data-choice="standing"></a></details>
+      </div>
+    </div>
+  </section>
 
-  <Feature
-    id="repairs"
-    tone="tint"
-    flip
-    heading="Hot tub repairs and servicing across Cumbria"
-    body={[
-      'Already have a hot tub? Cumbria Spas repairs and services residential and commercial hot tubs, plant rooms included, across Cumbria, North Lancashire and North Yorkshire.',
-      'A full service has nine steps and takes up to three hours. The tub is left clean, refilled and balanced. See <a href="/hot-tub-repair-and-servicing/">hot tub repair and servicing</a> for common faults and what is included.',
-    ]}
-    points={[
-      { h: 'Leaks, pumps and heaters', p: 'The fault is traced, and parts are sourced and fitted.' },
-      { h: 'Neglected tubs', p: 'Flushed, drained, cleaned and checked before you write one off.' },
-    ]}
-    image={repair.src}
-    full={repair.full}
-    imageAlt={repair.alt}
-    cta="Book a Repair or Service"
-  />
+  <section class="arc sk-sec on-light" id="arctic-spas" data-section="arctic-spas">
+    <div class="container">
+      <img {...shot('live-site-arctic-spa', [[null, 'min(100vw, 1168px)', 0.53]])} loading="lazy" decoding="async" />
+      <div class="arc__t">
+        <h2>An Arctic Spas dealer, installing with Arctic's own engineer</h2>
+        <div>
+          <p class="sk-p">Cumbria Spas is an Arctic Spas dealer: it sells, supplies, installs and maintains Arctic Spas, and every one is installed with one of Arctic's own engineers.</p>
+          <p class="sk-p">Ask about Spa Boy, the Arctic saltwater water care system that analyses the water and adjusts sanitisation automatically. See <a href="/arctic-spas-dealer/">Arctic Spas from Cumbria Spas</a>.</p>
+          <div class="btn-row"><a href="#quote" class="btn btn-primary" data-cta="arctic-spas-quote">Ask About Arctic Spas</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <CtaBand
-    heading="Find the right hot tub before you choose"
-    line="Tell us how you plan to use your hot tub, and Cumbria Spas will help you choose."
-    image={(hero[1] ?? hero[0]).src}
-    imageAlt={(hero[1] ?? hero[0]).alt}
-  />
+  <section class="com on-dark" id="commercial" data-section="commercial">
+    <img {...shot('2026-10-20-021', wide)} loading="lazy" decoding="async" />
+    <div class="container">
+      <h2>Commercial and mosaic-tiled spas, plant room included</h2>
+      <p class="sk-p">GRP mosaic-tiled spas and hydro spas for hotels, spa-day venues, leisure centres and homes, with plant rooms, automated dosing and glass filtration installed by Cumbria Spas itself. Bespoke spas are designed to fit the space, with CAD drawings.</p>
+      <dl class="pt"><div><dt>Water-tested for 24 hours</dt><dd>Every spa signed off only with no leaks.</dd></div><div><dt>Glass filtration</dt><dd>Changed about every ten years, against about two for sand.</dd></div></dl>
+      <div class="btn-row"><a href="#quote" class="btn btn-primary" data-cta="commercial-quote">Ask About Commercial Spas</a></div>
+      <p class="com__by">Photo from the manufacturer's range.</p>
+    </div>
+  </section>
 
-  <Feature
-    id="commercial"
-    tone="tint"
-    flip
-    heading="Commercial and mosaic-tiled spas, plant room included"
-    body={[
-      'GRP mosaic-tiled spas and hydro spas for hotels, spa-day venues, leisure centres and homes, with plant rooms, automated dosing and glass filtration installed by Cumbria Spas itself. Bespoke spas are designed to fit the space, with CAD drawings.',
-    ]}
-    points={[
-      { h: 'Water-tested for 24 hours', p: 'Every spa signed off only with no leaks.' },
-      { h: 'Glass filtration', p: 'Changed about every ten years, against about two for sand.' },
-    ]}
-    image={mosaic.src}
-    full={mosaic.full}
-    imageAlt={mosaic.alt}
-    cta="Ask About Commercial Spas"
-  />
-
-  <TradeBand
+  <TradeCount
     heading="Trade prices for holiday parks and lodge sites"
     body={[
       'Cumbria Spas has supplied and serviced many holiday parks. A British company, VAT registered, ordering at least three units buys wood-fired hot tubs and saunas at trade prices; hot tubs and saunas can be mixed.',
       'Delivered to your site, with servicing afterwards if you want it. See <a href="/trade-and-holiday-park-hot-tubs/">trade and holiday park hot tubs</a>.',
     ]}
     chips={['Holiday parks', 'Lodge sites', 'Glamping sites', 'Letting businesses']}
-    image={trade.src}
-    imageAlt={trade.alt}
   />
 
-  <Gallery />
+  <PhotoShelf used={used} />
+
+  <section class="last on-dark" data-section="cta">
+    <img {...shot('wood-fired-square-tub-jets-running-wide', wide)} loading="lazy" decoding="async" />
+    <div class="container"><h2>Find the right hot tub before you choose</h2><p class="sk-p">Tell us how you plan to use your hot tub, and Cumbria Spas will help you choose. {ctaLine}</p>
+      <div class="btn-row"><a href="#quote" class="btn btn-primary" data-cta="band-quote">Quick Quote Online</a><a href={business.phoneHref} class="btn btn-ghost" data-cta="band-call">Call {business.phone}</a><a href={business.whatsapp} class="btn btn-ghost" data-cta="band-whatsapp" target="_blank" rel="noopener">WhatsApp</a></div></div>
+  </section>
 
   <OutdoorKitchens />
 
@@ -169,4 +149,14 @@ const repair = pick('hot-tub-repair-and-servicing', 1);
   :global(#areas .ar__towns--short) { columns: auto; display: flex; flex-wrap: wrap; gap: 0 28px; }
   :global(#areas .ar__towns--short li) { border-bottom: 0; }
   :global(#areas .ar__all) { display: inline-block; margin-top: 14px; font-weight: 600; color: var(--teal-deep); text-decoration: underline; text-underline-offset: 3px; }
+  .pt { margin: 28px 0 0; display: grid; gap: 18px 36px; } .pt dt { font-family: var(--serif); font-size: 1.25rem; } .pt dd { margin: 4px 0 0; color: var(--muted-dark); line-height: 1.5; } .pt--ink dt { color: var(--night); } .pt--ink dd { color: #45596b; }
+  @media (min-width: 560px) { .pt { grid-template-columns: 1fr 1fr; } }
+  .show__a { aspect-ratio: 4 / 5; max-height: 820px; }
+  .fix { background: var(--mist); padding: clamp(64px, 9vw, 130px) 0; } .fix__g { display: grid; gap: 36px 72px; } .fix__g > img { width: 100%; height: 100%; max-height: 640px; object-fit: cover; border-radius: var(--edge); }
+  @media (min-width: 900px) { .fix__g { grid-template-columns: 1fr 1fr; } .fix__g > img { order: -1; } .fix .ix-picker { grid-column: 1 / -1; margin: 0; } }
+  .arc img { width: 100%; aspect-ratio: 1239 / 654; object-fit: cover; border-radius: var(--edge); } .arc__t { display: grid; gap: 0 72px; margin-top: 36px; } @media (min-width: 900px) { .arc__t { grid-template-columns: 1fr 1fr; } .arc__t .sk-p:first-child { margin-top: 4px; } }
+  .com, .last { position: relative; isolation: isolate; background: var(--night); display: flex; align-items: flex-end; } .com > img, .last > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; } .com::before, .last::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(8 18 34 / .93), rgb(8 18 34 / .7) 48%, rgb(8 18 34 / .12)); }
+  .com > div { padding-block: clamp(80px, 12vw, 190px) clamp(48px, 6vw, 90px); } .com .pt { max-width: 38rem; } .com__by { margin-top: 26px; font-size: .95rem; color: var(--muted-dark); }
+  .last { margin-bottom: clamp(56px, 7vw, 96px); } .last > div { padding-block: clamp(90px, 14vw, 220px) clamp(48px, 6vw, 80px); } 
+  @media (max-width: 700px) { .com::before, .last::before { background: linear-gradient(180deg, rgb(8 18 34 / .5), rgb(8 18 34 / .92) 45%); } }
 </style>
