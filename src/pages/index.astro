@@ -5,7 +5,7 @@
  * (two CTAs, trust bullets) → trust strip in the reviews slot (no reviews
  * exist) → the nine services → why choose us (the plan's first three USPs
  * lead: the try-before-you-buy showroom, wood-fired heat-up, the Arctic
- * dealer) → CTA band → commercial spas → trade band → gallery → outdoor kitchen
+ * dealer) → repairs and servicing → CTA band → commercial spas → trade band → gallery → outdoor kitchen
  * pods (the maker's photos and two click-to-play clips, Vince 8 Dec 2026) → areas → form.
  * Hot tubs lead the headline, title and nav. No reviews, no brand logos.
  */
@@ -29,6 +29,7 @@ const arctic = pick('arctic-spas-dealer', 0);
 const mosaic = pick('commercial-and-mosaic-tiled-spas', 0);
 const trade = pick('trade-and-holiday-park-hot-tubs', 0);
 const showroom = pick('home', 1);
+const repair = pick('hot-tub-repair-and-servicing', 1);
 ---
 
 <Base title={seo.title} description={seo.description} page="home" ogImage={hero[0].full ?? hero[0].src}>
@@ -95,6 +96,25 @@ const showroom = pick('home', 1);
     cta="Ask About Arctic Spas"
   />
 
+  <Feature
+    id="repairs"
+    tone="tint"
+    flip
+    heading="Hot tub repairs and servicing across Cumbria"
+    body={[
+      'Already have a hot tub? Cumbria Spas repairs and services residential and commercial hot tubs, plant rooms included, across Cumbria, North Lancashire and North Yorkshire.',
+      'A full service has nine steps and takes up to three hours. The tub is left clean, refilled and balanced. See <a href="/hot-tub-repair-and-servicing/">hot tub repair and servicing</a> for common faults and what is included.',
+    ]}
+    points={[
+      { h: 'Leaks, pumps and heaters', p: 'The fault is traced, and parts are sourced and fitted.' },
+      { h: 'Neglected tubs', p: 'Flushed, drained, cleaned and checked before you write one off.' },
+    ]}
+    image={repair.src}
+    full={repair.full}
+    imageAlt={repair.alt}
+    cta="Book a Repair or Service"
+  />
+
   <CtaBand
     heading="Find the right hot tub before you choose"
     line="Tell us how you plan to use your hot tub, and Cumbria Spas will help you choose."
@@ -109,7 +129,6 @@ const showroom = pick('home', 1);
     heading="Commercial and mosaic-tiled spas, plant room included"
     body={[
       'GRP mosaic-tiled spas and hydro spas for hotels, spa-day venues, leisure centres and homes, with plant rooms, automated dosing and glass filtration installed by Cumbria Spas itself. Bespoke spas are designed to fit the space, with CAD drawings.',
-      'Hot tubs already in? Cumbria Spas repairs and services residential and commercial hot tubs, plant rooms included: see <a href="/hot-tub-repair-and-servicing/">hot tub repair and servicing</a>.',
     ]}
     points={[
       { h: 'Water-tested for 24 hours', p: 'Every spa signed off only with no leaks.' },

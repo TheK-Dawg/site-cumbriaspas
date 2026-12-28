@@ -125,10 +125,23 @@ export const hubContent: Record<string, HubContent> = {
       heading: 'Why so many hot tubs need attention now',
       body: [
         'Hot tub sales boomed in lockdown and many of those tubs were never serviced. Six or seven years on, a lot of them are leaking and in a bit of a state, and Cumbria Spas has been busier with servicing this year than for about four years.',
-        `Service and repair covers ${serviceCoverage}. Cumbria Spas services a customer in Bedale, North Yorkshire. ${customersLine}`,
+        `Service and repair covers ${serviceCoverage}. In Cumbria that includes Barrow in Furness, Ulverston, Kendal, Keswick and Whitehaven. Cumbria Spas also services a customer in Bedale, North Yorkshire. ${customersLine}`,
       ],
     },
     rows: [
+      {
+        heading: 'What is your hot tub doing? Common faults',
+        body: [
+          'Tell us what you can see and we can start from there. A photo or a short video on WhatsApp helps.',
+        ],
+        points: [
+          { h: 'Losing water', p: 'We trace where the water is going and repair the leak, so you are not topping it up every few days.' },
+          { h: 'Not heating, or the jets have stopped', p: 'Often a pump or heater fault. A clogged filter also strains the pump, so we check that too.' },
+          { h: 'Cloudy or smelly water', p: 'More chemicals rarely cure it. The lines are flushed, then the tub is drained, refilled and balanced.' },
+          { h: 'Left standing for months', p: 'We flush, drain and clean it, check what still works and tell you plainly what it needs.' },
+        ],
+        cta: 'Tell Us What Is Wrong',
+      },
       {
         heading: 'Repairs: leaks, pumps, heaters and parts',
         body: [
@@ -183,6 +196,7 @@ export const hubContent: Record<string, HubContent> = {
     faqs: [
       { q: 'Why is my hot tub leaking?', a: 'Many tubs bought during the lockdown boom were never serviced, and six or seven years on a lot of them are leaking. Contact by the quote form, call now, or by WhatsApp to have yours looked at.' },
       { q: 'What does a hot tub service involve?', a: 'Nine steps: flush the lines with the jets on full power for 45 minutes, drain, vacuum the footwell and every jet line, clean the shell, lid and steps, inspect and clean the filters, refill and balance the chemicals. It takes up to three hours.' },
+      { q: 'How often does a hot tub need servicing?', a: 'It depends on how much the tub is used. BISHTA, the UK hot tub trade association, says the water in a home hot tub usually needs changing every one to three months at most, or sooner with heavy use, and a full service is a good time to do it. Holiday lets and commercial tubs need far more frequent water changes. Tell us how you use yours when you ask for a quote.' },
       { q: 'How much does a hot tub service cost?', a: 'Servicing and repairs are priced to your tub and your location. Contact by the quote form, call now, or by WhatsApp for a quote.' },
       { q: 'Do you service commercial hot tubs and plant rooms?', a: 'Yes. Cumbria Spas services and repairs commercial spas and their plant rooms, and installs them too.' },
       { q: 'Which areas do you cover for repairs and servicing?', a: `${serviceCoverage}. Cumbria Spas also services a customer in Bedale.` },
