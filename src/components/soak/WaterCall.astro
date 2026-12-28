@@ -1,29 +1,21 @@
 ---
 /**
- * Homepage hero: his own photo of still water in a tub. Moving over it, or touching it, sends rings across the
+ * Closing call over his own photo of still water in a tub. Moving over it, or touching it, sends rings across the
  * surface. A small WebGL layer bends the photo; without it, or with reduced motion, the photo simply stays still.
  */
-import { business, ctaLine } from '../../data/site';
 import { shot } from '../../lib/soak';
-interface Props { h1: string; lead: string; trust: string[] }
-const { h1, lead, trust } = Astro.props;
+interface Props { heading: string; lead: string }
+const { heading, lead } = Astro.props;
 const im = shot('wood-fired-round-marbled-shell-water-reflection', [[null, '100vw', 0.62]]);
 ---
-<section class="wh on-dark section-hero" data-section="hero" data-hero-watch>
-  <img class="wh__img" {...im} fetchpriority="high" decoding="async" />
+<section class="wh on-dark" data-section="cta">
+  <img class="wh__img" {...im} loading="lazy" decoding="async" />
   <canvas class="wh__water" aria-hidden="true"></canvas>
   <div class="container wh__in">
-    <h1>{h1}</h1>
-    <div class="wh__side">
-      <p>{lead}</p>
-      <div class="btn-row">
-        <a href="#quote" class="btn btn-primary" data-cta="hero-quote">Quick Quote Online</a>
-        <a href={business.phoneHref} class="btn btn-ghost" data-cta="hero-call" aria-label={`Call now: ${business.name} on ${business.phone}`}>Call {business.phone}</a>
-      </div>
-      <p class="wh__line">{ctaLine.replace(' or by WhatsApp.', ' or ')}<a href={business.whatsapp} target="_blank" rel="noopener" data-cta="hero-whatsapp">by WhatsApp</a>.</p>
-    </div>
+    <h2>{heading}</h2>
+    <p class="sk-p">{lead}</p>
+    <div class="btn-row"><slot /></div>
   </div>
-  <ul class="container wh__trust">{trust.map((t) => <li>{t}</li>)}</ul>
 </section>
 
 <script>
@@ -83,14 +75,10 @@ const im = shot('wood-fired-round-marbled-shell-water-reflection', [[null, '100v
 </script>
 
 <style>
-  .wh { position: relative; overflow: hidden; background: #0a1728; color: var(--on-dark); min-height: min(100svh, 980px); display: flex; flex-direction: column; justify-content: flex-end; padding-top: calc(var(--header-h) + 36px); }
+  .wh { position: relative; overflow: hidden; background: #0a1728; color: var(--on-dark); display: flex; flex-direction: column; justify-content: flex-end; margin-bottom: clamp(56px, 7vw, 96px); }
   .wh__img, .wh__water { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .wh__water { opacity: 0; transition: opacity .7s; } .wh__water:global(.is-on) { opacity: 1; }
   .wh::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(10 23 40 / .62) 0%, rgb(10 23 40 / .3) 34%, rgb(10 23 40 / .52) 68%, rgb(10 23 40 / .96) 100%); }
-  .wh__in, .wh__trust { position: relative; z-index: 1; }
-  .wh h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.75rem, 1rem + 7.1vw, 7.4rem); line-height: .96; letter-spacing: -.035em; max-width: 12.4ch; text-wrap: balance; }
-  .wh__side { margin: 26px 0 0; max-width: 35rem; } .wh__side p { font-size: clamp(1.05rem, 1rem + .35vw, 1.25rem); line-height: 1.55; color: #e6eff5; } .wh__side .btn-row { margin-top: 24px; }
-  .wh .wh__line { font-size: 1rem; margin-top: 16px; } .wh__line a { text-decoration: underline; text-underline-offset: 3px; }
-  .wh__trust { list-style: none; margin-block: clamp(30px, 5vw, 64px) 0; padding-block: 20px 24px; display: flex; flex-wrap: wrap; gap: 8px 40px; font-weight: 600; } .wh__trust li { display: flex; align-items: center; gap: 10px; } .wh__trust li::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--ember); }
-  @media (min-width: 1000px) { .wh__in { display: grid; grid-template-columns: 1fr 24rem; gap: 56px; align-items: end; } .wh__side { margin: 0 0 12px; } }
+  .wh__in { position: relative; z-index: 1; }
+  .wh__in { padding-block: clamp(120px, 18vw, 280px) clamp(56px, 7vw, 96px); }
 </style>

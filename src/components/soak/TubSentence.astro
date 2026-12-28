@@ -52,12 +52,12 @@ const out = [
 </script>
 <style>
   .ts2 h2 { font-size: clamp(1.3rem, 1.1rem + .9vw, 1.8rem); max-width: none; color: #45596b; }
-  .ts2__say { font-family: var(--serif); font-size: clamp(1.5rem, .8rem + 3.3vw, 4rem); line-height: 1.36; letter-spacing: -.025em; color: var(--night); margin: 18px 0 0; max-width: 21em; }
+  .ts2__say { font-family: var(--serif); font-weight: 700; font-size: clamp(1.5rem, .8rem + 3.3vw, 4rem); line-height: 1.36; letter-spacing: -.025em; color: var(--night); margin: 18px 0 0; max-width: 21em; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ts2__say select { font: inherit; letter-spacing: inherit; color: #a94600; background: none; border: 0; border-bottom: 3px solid var(--ember); border-radius: 0; padding: 0 .1em; max-width: 100%; cursor: pointer; field-sizing: content; appearance: none; line-height: 1.2; text-overflow: ellipsis; } .ts2__say select:hover { background: #ffe9d8; } .ts2__say select option { font: 400 1rem var(--font-sans); color: #0a1728; letter-spacing: 0; }
   .ts2__out { margin-top: clamp(32px, 5vw, 64px); display: grid; gap: 28px; } .ts2__out article { display: grid; gap: 24px 64px; align-items: center; } .ts2__out article[hidden] { display: none; }
   .ts2__out img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--edge); }
-  .ts2__big { aspect-ratio: 4 / 3; border-radius: var(--edge); background: radial-gradient(120% 90% at 80% 0, #2f77a6, #12304d 55%, #0a1728); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 8%; } .ts2__big b { font: 400 clamp(2.6rem, 6vw, 5.6rem)/.95 var(--serif); letter-spacing: -.04em; } .ts2__big span { font-size: 1.15rem; margin-top: 12px; }
+  .ts2__big { aspect-ratio: 4 / 3; border-radius: var(--edge); background: radial-gradient(120% 90% at 80% 0, #2f77a6, #12304d 55%, #0a1728); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 8%; } .ts2__big b { font: 700 clamp(2.6rem, 6vw, 5.6rem)/.95 var(--serif); letter-spacing: -.04em; } .ts2__big span { font-size: 1.15rem; margin-top: 12px; }
   .ts2__out h3 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.7rem); color: var(--night); } .ts2__out p { max-width: 44ch; margin: 14px 0; font-size: 1.12rem; color: #2b3f50; } .ts2__go a, .ts2__let a { color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .ts2__let { margin-top: 24px; font-size: 1.08rem; }
   .is-live .ts2__out article:not([hidden]) img { animation: up .5s var(--ease) both; } @keyframes up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }

@@ -11,7 +11,8 @@
  */
 import Base from '../layouts/Base.astro';
 import '../styles/soak.css';
-import WaterHero from '../components/soak/WaterHero.astro';
+import Hero from '../components/Hero.astro';
+import WaterCall from '../components/soak/WaterCall.astro';
 import TubSentence from '../components/soak/TubSentence.astro';
 import LightTime from '../components/soak/LightTime.astro';
 import RangeTiles from '../components/soak/RangeTiles.astro';
@@ -32,9 +33,10 @@ const used = ['wood-fired-round-marbled-shell-water', 'wood-fired-square-thermow
 ---
 
 <Base title={seo.title} description={seo.description} page="home" ogImage={hero[0].full ?? hero[0].src} soak="Hot tubs">
-  <WaterHero
+  <Hero
     h1="Not sure which hot tub to buy? Try one first at Cumbria Spas"
     lead="Wood-fired hot tubs that heat in about 2 to 4 hours, electric hot tubs, Arctic Spas, saunas, swim spas and mosaic-tiled spas, with hot tub repair and servicing. Try before you buy at the showroom in Kirkby In Furness."
+    slides={hero.map((im) => ({ src: im.src, alt: im.alt }))}
     trust={['Try-before-you-buy showroom', 'Wood-fired tubs hot in 2 to 4 hours', 'Arctic Spas dealer', 'Established in 2013']}
   />
 
@@ -127,11 +129,9 @@ const used = ['wood-fired-round-marbled-shell-water', 'wood-fired-square-thermow
 
   <PhotoShelf used={used} />
 
-  <section class="last on-dark" data-section="cta">
-    <img {...shot('wood-fired-square-tub-jets-running-wide', wide)} loading="lazy" decoding="async" />
-    <div class="container"><h2>Find the right hot tub before you choose</h2><p class="sk-p">Tell us how you plan to use your hot tub, and Cumbria Spas will help you choose. {ctaLine}</p>
-      <div class="btn-row"><a href="#quote" class="btn btn-primary" data-cta="band-quote">Quick Quote Online</a><a href={business.phoneHref} class="btn btn-ghost" data-cta="band-call">Call {business.phone}</a><a href={business.whatsapp} class="btn btn-ghost" data-cta="band-whatsapp" target="_blank" rel="noopener">WhatsApp</a></div></div>
-  </section>
+  <WaterCall heading="Find the right hot tub before you choose" lead={`Tell us how you plan to use your hot tub, and Cumbria Spas will help you choose. ${ctaLine}`}>
+    <a href="#quote" class="btn btn-primary" data-cta="band-quote">Quick Quote Online</a><a href={business.phoneHref} class="btn btn-ghost" data-cta="band-call">Call {business.phone}</a><a href={business.whatsapp} class="btn btn-ghost" data-cta="band-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+  </WaterCall>
 
   <OutdoorKitchens />
 
@@ -149,14 +149,13 @@ const used = ['wood-fired-round-marbled-shell-water', 'wood-fired-square-thermow
   :global(#areas .ar__towns--short) { columns: auto; display: flex; flex-wrap: wrap; gap: 0 28px; }
   :global(#areas .ar__towns--short li) { border-bottom: 0; }
   :global(#areas .ar__all) { display: inline-block; margin-top: 14px; font-weight: 600; color: var(--teal-deep); text-decoration: underline; text-underline-offset: 3px; }
-  .pt { margin: 28px 0 0; display: grid; gap: 18px 36px; } .pt dt { font-family: var(--serif); font-size: 1.25rem; } .pt dd { margin: 4px 0 0; color: var(--muted-dark); line-height: 1.5; } .pt--ink dt { color: var(--night); } .pt--ink dd { color: #45596b; }
+  .pt { margin: 28px 0 0; display: grid; gap: 18px 36px; } .pt dt { font-family: var(--serif); font-weight: 700; font-size: 1.25rem; } .pt dd { margin: 4px 0 0; color: var(--muted-dark); line-height: 1.5; } .pt--ink dt { color: var(--night); } .pt--ink dd { color: #45596b; }
   @media (min-width: 560px) { .pt { grid-template-columns: 1fr 1fr; } }
   .show__a { aspect-ratio: 4 / 5; max-height: 820px; }
   .fix { background: var(--mist); padding: clamp(64px, 9vw, 130px) 0; } .fix__g { display: grid; gap: 36px 72px; } .fix__g > img { width: 100%; height: 100%; max-height: 640px; object-fit: cover; border-radius: var(--edge); }
   @media (min-width: 900px) { .fix__g { grid-template-columns: 1fr 1fr; } .fix__g > img { order: -1; } .fix .ix-picker { grid-column: 1 / -1; margin: 0; } }
   .arc img { width: 100%; aspect-ratio: 1239 / 654; object-fit: cover; border-radius: var(--edge); } .arc__t { display: grid; gap: 0 72px; margin-top: 36px; } @media (min-width: 900px) { .arc__t { grid-template-columns: 1fr 1fr; } .arc__t .sk-p:first-child { margin-top: 4px; } }
-  .com, .last { position: relative; isolation: isolate; background: var(--night); display: flex; align-items: flex-end; } .com > img, .last > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; } .com::before, .last::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(8 18 34 / .93), rgb(8 18 34 / .7) 48%, rgb(8 18 34 / .12)); }
+  .com { position: relative; isolation: isolate; background: var(--night); display: flex; align-items: flex-end; } .com > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; } .com::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(8 18 34 / .93), rgb(8 18 34 / .7) 48%, rgb(8 18 34 / .12)); }
   .com > div { padding-block: clamp(80px, 12vw, 190px) clamp(48px, 6vw, 90px); } .com .pt { max-width: 38rem; } .com__by { margin-top: 26px; font-size: .95rem; color: var(--muted-dark); }
-  .last { margin-bottom: clamp(56px, 7vw, 96px); } .last > div { padding-block: clamp(90px, 14vw, 220px) clamp(48px, 6vw, 80px); } 
-  @media (max-width: 700px) { .com::before, .last::before { background: linear-gradient(180deg, rgb(8 18 34 / .5), rgb(8 18 34 / .92) 45%); } }
+  @media (max-width: 700px) { .com::before { background: linear-gradient(180deg, rgb(8 18 34 / .5), rgb(8 18 34 / .92) 45%); } }
 </style>
