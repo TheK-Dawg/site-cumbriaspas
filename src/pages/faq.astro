@@ -1,10 +1,8 @@
 ---
 /**
  * FAQ (standard v4 page, added 5 Nov 2026 on the operator's "missing pages"
- * note). No new facts: a short group about the business from plan Section 1
- * ("The business", chemicals and parts), then every hub's own questions from
- * src/data/hub-content.ts, grouped by service. No page shows prices (7 Dec
- * 2026); the £ filter below stays as a guard so a figure can never surface here.
+ * note). A short group about the business from plan Section 1, then general
+ * questions no service page answers. No page shows prices (7 Dec 2026).
  * Accordions stay open (law); one FAQPage node for the lot.
  */
 import Base from '../layouts/Base.astro';
@@ -12,8 +10,7 @@ import Hero from '../components/Hero.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import FaqList from '../components/FaqList.astro';
 import QuoteForm from '../components/QuoteForm.astro';
-import { business, hubs, hubHref, customersLine } from '../data/site';
-import { hubContent } from '../data/hub-content';
+import { business, customersLine } from '../data/site';
 import { picks } from '../lib/media';
 
 const imgs = picks('about', 2);
@@ -26,9 +23,26 @@ const general = [
   { q: 'Can I buy online?', a: 'There is no online checkout. Contact by the quote form, call now, or by WhatsApp, and Cumbria Spas will invoice you.' },
   { q: 'Do you sell hot tub chemicals and parts?', a: 'Yes. Chemicals are sold in small quantities, down to a single pack, and shipped to you. Pumps, heaters and other parts are sourced, held and shipped for people who want to fit a part themselves.' },
 ];
+// Unique questions only (29 Dec 2026, approved SEO plan): each service page keeps its own FAQ, which used to be repeated here in full.
 const groups = [
-  { id: 'faq-general', heading: 'About Cumbria Spas', items: general },
-  ...hubs.map((h) => ({ id: `faq-${h.slug}`, heading: h.name, href: hubHref(h.slug), items: hubContent[h.slug].faqs.filter((f) => !/£/.test(f.q + f.a)) })),
+  { id: 'faq-general', heading: 'About Cumbria Spas', lead: 'The questions people ask before they get in touch.', items: general },
+  { id: 'faq-buying', heading: 'Before you buy', lead: undefined, items: [
+    { q: 'What should I think about before I choose a hot tub?', a: 'Who will use it, how often, and where it will go. If you like a quick soak on impulse, an electric tub stays hot. If you enjoy lighting a fire and want it hot the same afternoon, look at wood-fired. Then think about the route in, because the tub has to be lifted into place.' },
+    { q: 'What does the tub need to stand on?', a: 'A firm, level base that can take the weight of the tub once it is full of water and people. If you are not sure about your patio or decking, send photos before you order.' },
+    { q: 'How much room do you need to deliver it?', a: 'Wood-fired tubs come by 4x4 and trailer and are lifted in by crane, so tell us about narrow lanes, gates, overhead cables and slopes. A few photos or a short video of the way in usually answers it.' },
+    { q: 'What should I send to get a quote?', a: 'What you are after, roughly where it will go, your postcode and any photos of the space. For a repair, add the make of the tub and what it is doing.' },
+  ] },
+  { id: 'faq-care', heading: 'Looking after your hot tub', lead: undefined, items: [
+    { q: 'Should I empty the tub before you come to service it?', a: 'No, leave the old water in. The first job is to add a flush and run the jets for 45 minutes, which cleans out the pipes. The tub is emptied after that.' },
+    { q: 'What should I do between services?', a: 'Test the water before you use the tub, keep the lid on when you are not in it, rinse the filter regularly and change the water when it is due. If something looks or smells wrong, stay out until it is sorted.' },
+    { q: 'My hot tub has been standing unused. Can I just heat it up and get in?', a: 'No. Germs grow in water that has been left standing. Have it flushed, drained, cleaned, refilled and balanced first, which is what a full service does.' },
+    { q: 'Can I leave my hot tub over the winter?', a: 'Do not simply switch it off with water inside. Water left in the pipes can freeze and split them. Either keep it running with the lid on, or have it drained down properly.' },
+  ] },
+  { id: 'faq-business', heading: 'Holiday lets and businesses', lead: undefined, items: [
+    { q: 'I have a hot tub at my holiday let. Are the rules different?', a: 'Yes. Once guests use it, it is part of your business. The Health and Safety Executive publishes guidance for this, called HSG282, which covers testing, cleaning and keeping records. Read it before you open the tub to guests.' },
+    { q: 'How is a commercial spa looked after day to day?', a: 'Usually from a plant room, where the filtration sits and the chemicals can be dosed automatically. Cumbria Spas installs plant rooms and services and repairs them.' },
+    { q: 'What is the difference between sand and glass filters?', a: 'Sand is changed about every two years. The glass filtration Cumbria Spas fits is changed about every ten, with better water quality and roughly half the backflushing.' },
+  ] },
 ];
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'FAQ', href: '/faq/' }];
 const schema = [{
@@ -37,10 +51,10 @@ const schema = [{
 }];
 ---
 
-<Base title="Hot Tub FAQ: Buying, Servicing and Saunas | Cumbria Spas" description="Questions about buying, installing and servicing hot tubs, saunas, pools and swim spas, answered by Cumbria Spas, Kirkby In Furness. Try before you buy." page="faq" crumbs={crumbs} schema={schema}>
+<Base title="Hot Tub Questions: Buying, Care and Holiday Lets | Cumbria Spas" description="What a hot tub needs to stand on, how it gets into the garden, care between services and what changes at a holiday let. Answered by Cumbria Spas." page="faq" crumbs={crumbs} schema={schema}>
   <Hero
     h1="Got a question about hot tubs? The Cumbria Spas FAQ"
-    lead="Buying, heating, installing and servicing, service by service. Anything else, contact by the quote form, call now, or by WhatsApp."
+    lead="Buying, looking after and running a hot tub, at home or at a holiday let. Questions about one service are answered on its own page. Anything else, contact by the quote form, call now, or by WhatsApp."
     crumbs={crumbs}
     slides={imgs.slice(0, 2).map((im) => ({ src: im.src, alt: im.alt }))}
     trust={['Established in 2013', 'Try before you buy', 'Arctic Spas dealer', 'Residential and commercial']}
@@ -55,7 +69,7 @@ const schema = [{
   </nav>
 
   {groups.map((g) => (
-    <FaqList id={g.id} heading={`${g.heading}: questions`} lead={g.href ? undefined : 'The questions people ask before they get in touch.'} items={g.items} />
+    <FaqList id={g.id} heading={g.heading} lead={g.lead} items={g.items} />
   ))}
 
   <QuoteForm heading="Still have a question?" lead="Ask it on the form and Cumbria Spas will come back to you." />

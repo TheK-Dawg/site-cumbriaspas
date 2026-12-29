@@ -5,7 +5,7 @@
  * '#' placeholder and was removed on 7 Dec 2026: no sheet URL exists yet, so the
  * card now sends visitors to the quote form for prices and availability. Add
  * the sheet link back only when David supplies the real URL. The body is
- * left blank; buying is by contact only, with the standard call to action.
+ * filled in on 29 Dec 2026 from the plan's own facts (approved SEO plan); buying is by contact only.
  * No shop, basket, checkout, card payment or prices on the page itself.
  */
 import Base from '../layouts/Base.astro';
@@ -14,13 +14,27 @@ import TrustStrip from '../components/TrustStrip.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import AreasCovered from '../components/AreasCovered.astro';
 import Gallery from '../components/Gallery.astro';
-import { ctaLine } from '../data/site';
+import Feature from '../components/Feature.astro';
+import FaqList from '../components/FaqList.astro';
+import { business, ctaLine } from '../data/site';
 import { picks } from '../lib/media';
 const imgs = picks('parts', 1);
+const faqs = [
+  { q: 'What do I need to tell you to order a part?', a: 'The make and model of the hot tub if you know them, what has gone wrong, a photo of the part and its label, and your postcode. WhatsApp is the easiest way to send the photos.' },
+  { q: 'I do not know which part has failed. Can you still help?', a: 'Yes. Describe what the tub is doing, or not doing, and send a photo or a short video. If it cannot be worked out that way, the tub can be looked at as a repair instead.' },
+  { q: 'Do you keep every part in stock?', a: 'No. Parts are sourced to order, so availability is checked for you first. Once a part is in, it can be held for you and then shipped.' },
+  { q: 'Can you fit the part for me?', a: 'Yes, across Cumbria, North Lancashire and North Yorkshire. Say on the form that you would like it fitted. Outside that area, parts can be shipped for you to fit.' },
+  { q: 'How do I pay for a part?', a: 'There is no online checkout. Cumbria Spas sends you an invoice.' },
+];
+
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }, { name: 'Hot Tub Parts', href: '/parts/' }];
+const schema = [{
+  '@type': 'FAQPage', '@id': `${business.url}/parts/#faq`,
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
 ---
 
-<Base title="Hot Tub Parts | Cumbria Spas" description="Hot tub parts from Cumbria Spas: pumps, heaters and other parts, ordered by contact and shipped to you. Contact for prices and availability." page="parts" crumbs={crumbs}>
+<Base title="Hot Tub Parts | Cumbria Spas" description="Hot tub pumps, heaters and other parts, sourced by Cumbria Spas and shipped to you, or fitted across Cumbria. Send a photo of the part to check availability." page="parts" crumbs={crumbs} schema={schema}>
   <Hero
     h1="Need a part for your hot tub? Order it from Cumbria Spas"
     lead="Parts are ordered by contacting Cumbria Spas and shipped to you. Every order is invoiced."
@@ -40,7 +54,39 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/service
     </div>
   </section>
 
+  <section class="kn on-light" id="which-part" data-section="which-part">
+    <div class="container">
+      <h2 class="kn__h2">Which hot tub part do you need?</h2>
+      <p class="kn__p">You do not have to know the part number. Start with what the tub is doing, and Cumbria Spas can help you work out what to order.</p>
+      <ul class="kn__grid">
+        <li><h3>Pumps</h3><p>Weak jets, a new noise or no water moving can point to the pump. The label on the old pump is the quickest way to match it.</p></li>
+        <li><h3>Heaters</h3><p>The pump runs but the water stays cold, or the electrics trip when the heat comes on. Switch the tub off and ask before you order.</p></li>
+        <li><h3>Something else</h3><p>Not a pump or a heater? Send a photo of the part and where it sits on the tub, and Cumbria Spas will check whether it can be sourced.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <Feature
+    id="what-to-send"
+    tone="tint"
+    heading="Send these four things and we can check it"
+    body={['Hot tub parts can look alike and still not fit. A clear photo and the right numbers save you from ordering the wrong one.']}
+    points={[
+      { h: 'The make and model', p: 'Look for a plate or sticker on the cabinet, or in the paperwork that came with the tub. No idea? Say so.' },
+      { h: 'A photo of the label', p: 'On the pump or heater itself. Get the whole label in, with the numbers readable.' },
+      { h: 'What has gone wrong', p: 'No heat, weak jets, a leak, an error on the panel. When it started helps too.' },
+      { h: 'Your postcode', p: 'For shipping, or to see whether the part can be fitted for you.' },
+    ]}
+    image="https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-shell-control-buttons-and-filter-cover-close-up--rOEoQS828kQmGVlBwOk42g-hcb1AAIAsJs.webp"
+    imageAlt="Push-button controls and a filter cover set into a marbled acrylic hot tub shell"
+    note="Turn the hot tub off at the electrical supply before you open the cabinet, and leave any wiring to a qualified electrician."
+    cta="Ask About A Part"
+    service="Hot tub parts"
+  />
+
   <Gallery />
+
+  <FaqList heading="Hot tub parts: your questions" items={faqs} />
 
   <AreasCovered />
 
@@ -53,4 +99,11 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/service
   .sheet__link { font-size: var(--text-xl); font-weight: 800; color: var(--teal); letter-spacing: -0.015em; line-height: 1.25; }
   .sheet__link:hover { color: var(--sky-deep); }
   .sheet__p { color: var(--muted-light); }
+  .kn { background: var(--page); padding: var(--pad-med) 0; }
+  .kn__h2 { font-size: var(--text-xl); color: var(--teal-deep); margin-bottom: 12px; line-height: 1.2; }
+  .kn__p { color: var(--muted-light); max-width: 70ch; margin: 0 0 24px; }
+  .kn__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+  .kn__grid li { background: var(--card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 22px; }
+  .kn__grid h3 { font-size: var(--text-lg); color: var(--teal-deep); margin: 0 0 8px; line-height: 1.25; }
+  .kn__grid p { color: var(--muted-light); margin: 0; }
 </style>
