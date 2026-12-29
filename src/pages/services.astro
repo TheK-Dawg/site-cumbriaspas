@@ -18,7 +18,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/service
 const schema = [{ '@type': 'ItemList', '@id': 'https://cumbriaspas.co.uk/services/#list', itemListElement: hubs.map((h, i) => ({ '@type': 'ListItem', position: i + 1, name: h.name, url: `https://cumbriaspas.co.uk${hubHref(h.slug)}` })) }];
 ---
 
-<Base title="Hot Tub, Spa and Sauna Services in Cumbria | Cumbria Spas" description="Every Cumbria Spas service: wood-fired and electric hot tubs, repair and servicing, installation, pools and swim spas, saunas, Arctic Spas, commercial spas and trade supply." page="services" crumbs={crumbs} schema={schema}>
+<Base soak="Hot tubs" title="Hot Tub, Spa and Sauna Services in Cumbria | Cumbria Spas" description="Every Cumbria Spas service: wood-fired and electric hot tubs, repair and servicing, installation, pools and swim spas, saunas, Arctic Spas, commercial spas and trade supply." page="services" crumbs={crumbs} schema={schema}>
   <Hero
     h1="Looking for the right hot tub service? Everything Cumbria Spas does"
     lead={`Hot tubs, spas, saunas and pools, sold, installed and serviced. ${customersLine}`}

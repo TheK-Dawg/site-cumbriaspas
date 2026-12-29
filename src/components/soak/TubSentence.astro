@@ -1,5 +1,7 @@
 ---
 /** "Which one suits you?" as one sentence with three gaps to fill. Every reason is already on the service pages. */
+interface Props { start?: { place?: string; power?: string; want?: string } }
+const { start = {} } = Astro.props;
 import { hubHref } from '../../data/site';
 import { shot } from '../../lib/soak';
 const box = [['(max-width: 900px)', '100vw', 0.75], [null, 'min(46vw, 620px)', 0.75]] as any;
@@ -17,9 +19,9 @@ const out = [
   <div class="container">
     <h2>Fill the gaps and see which one suits you</h2>
     <form class="ts2__say" onsubmit="return false">
-      <span>It's for</span> <label><span class="sr">Where it is going</span><select data-k="place"><option value="home">my garden</option><option value="let">a holiday let or lodge</option><option value="hotel">a hotel or spa</option></select></label><span>. </span>{' '}
+      <span>It's for</span> <label><span class="sr">Where it is going</span><select data-k="place"><option value="home" selected={start.place === 'home'}>my garden</option><option value="let" selected={start.place === 'let'}>a holiday let or lodge</option><option value="hotel" selected={start.place === 'hotel'}>a hotel or spa</option></select></label><span>. </span>{' '}
       <span>There is</span> <label><span class="sr">Power nearby</span><select data-k="power"><option value="yes">a normal socket nearby</option><option value="no">no power out there</option><option value="unsure">power, I think</option></select></label><span>. </span>{' '}
-      <span>Most of all I want</span> <label><span class="sr">What matters most</span><select data-k="want"><option value="fast">hot water in a few hours</option><option value="ready">it hot whenever I fancy</option><option value="care">the water care done for me</option><option value="swim">room to swim</option><option value="dry">dry heat</option></select></label><span>.</span>
+      <span>Most of all I want</span> <label><span class="sr">What matters most</span><select data-k="want"><option value="fast" selected={start.want === 'fast'}>hot water in a few hours</option><option value="ready" selected={start.want === 'ready'}>it hot whenever I fancy</option><option value="care" selected={start.want === 'care'}>the water care done for me</option><option value="swim" selected={start.want === 'swim'}>room to swim</option><option value="dry" selected={start.want === 'dry'}>dry heat</option></select></label><span>.</span>
     </form>
     <div class="ts2__out" aria-live="polite">
       {out.map((o, i) => (
@@ -28,7 +30,7 @@ const out = [
           <div>
             <h3>{o.h}</h3>
             <p>{o.p}</p>
-            <p class="ts2__go"><a href={hubHref(o.hub)}>Read about {o.h.replace(/^(An?|The) /, '').replace(/^./, (c) => (o.k === 'arctic' ? c : c.toLowerCase()))}s</a></p>
+            <p class="ts2__go"><a href={hubHref(o.hub)}>Read about {o.k === 'arctic' ? 'Arctic Spas' : `${o.h.replace(/^(An?|The) /, '').replace(/^./, (c) => c.toLowerCase())}s`}</a></p>
             <a data-add={`Interested in: ${o.h.replace(/^(An?|The) /, '')}`} data-choice={o.k} data-q="tub-type" data-words="Put this in my quote"></a>
           </div>
         </article>

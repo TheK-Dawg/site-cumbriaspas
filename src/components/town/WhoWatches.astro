@@ -1,0 +1,26 @@
+---
+/** Whose job is the water? The same week in a standard tub and in one with Spa Boy. What each does is as on the Arctic page. */
+const jobs = [
+  ['Testing the water', 'You, with a test kit.', 'Medical-grade sensors analyse the water all the time.'], ['Keeping it sanitised', 'You, adding chemicals by hand.', 'Sanitising adjusts automatically.'], ['Noticing the pH is off', 'You, when you next test it.', 'An alert on the control panel, the online portal and the app.'], ['After a busy night', 'You, before anyone gets back in.', 'You press the Boost button.'],
+];
+---
+<section class="cp cp-wash" data-part="who-watches-the-water" data-wb data-on="you" aria-labelledby="wb-h"><div class="container cp__g">
+  <div><h2 id="wb-h">Who looks after the water?</h2><p class="cp__p">Standard domestic tubs are balanced by hand. Spa Boy is Arctic’s saltwater system. Switch between them and see who does what.</p>
+    <div class="wb__t" role="group" aria-label="Kind of tub"><button type="button" data-k="you" aria-pressed="true">Standard tub</button><button type="button" data-k="boy" aria-pressed="false">Arctic Spa with Spa Boy</button></div>
+    <dl class="wb__l" aria-live="polite">{jobs.map(([j, a, b]) => <div><dt>{j}</dt><dd data-v="you">{a}</dd><dd data-v="boy">{b}</dd></div>)}</dl>
+    <div class="cp__add"><span data-v="boy"><a data-add="Interested in Spa Boy water care" data-choice="arctic" data-q="tub-type" data-words="Ask about Spa Boy"></a></span><span data-v="you"><a data-add="Interested in a standard tub, balanced by hand" data-choice="standard" data-q="tub-type" data-words="Ask about a standard tub"></a></span></div></div>
+  <svg viewBox="0 0 560 480" role="img" aria-label="A hot tub, with a test kit beside it or an app watching over it">
+    <path d="M40 210H520V396Q520 440 476 440H84Q40 440 40 396Z" fill="#6b4632" />{[100, 160, 220, 280, 340, 400, 460].map((x) => <path d={`M${x} 226V436`} stroke="#523322" stroke-width="3" />)}<path d="M28 194H532V226H28Z" fill="#d4dee4" /><path d="M56 170H504L520 196H40Z" fill="#3f97c6" /><path class="wb__wave" d="M80 184q20-9 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#fff" stroke-width="4" opacity=".7" />
+    <g class="wb__you"><path d="M150 40h44v112q0 22-22 22t-22-22z" fill="#fff" stroke="#0a1728" stroke-width="5" /><path d="M153 92h38v60q0 19-19 19t-19-19z" fill="#e3604d" /><path d="M144 34h56v14h-56z" fill="#c8362a" />{['#f7d64a', '#f2a33c', '#e3604d', '#c13a6b', '#8c2f86'].map((c, i) => <rect x="216" y={48 + i * 24} width="34" height="19" fill={c} />)}<path d="M330 84h84v84h-84z" fill="#fdfefe" stroke="#0a1728" stroke-width="5" /><path d="M322 66h100v22H322z" fill="#12304d" /><path d="M346 118h52M346 136h34" stroke="#0a1728" stroke-width="6" stroke-linecap="round" /></g>
+    <g class="wb__boy"><rect x="206" y="20" width="148" height="142" rx="18" fill="#0a1728" /><rect x="218" y="34" width="124" height="114" rx="8" fill="#12304d" /><path class="wb__line" d="M226 96h18l9-18 13 34 11-24 8 8h50" fill="none" stroke="#7fd0a8" stroke-width="5" stroke-linejoin="round" /><circle cx="326" cy="50" r="6" fill="#7fd0a8" />{[96, 464].map((x) => <g><circle cx={x} cy="310" r="13" fill="#ff7a1a" /><circle class="wb__ring" cx={x} cy="310" r="13" fill="none" stroke="#ff7a1a" stroke-width="4" /></g>)}</g>
+  </svg>
+</div></section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-wb]').forEach((s) => { const b = [...s.querySelectorAll<HTMLButtonElement>('[data-k]')]; s.classList.add('js'); const go = (k: string) => { s.dataset.on = k; b.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.k === k))); s.querySelectorAll<HTMLElement>('[data-v]').forEach((v) => { v.hidden = v.dataset.v !== k; }); }; b.forEach((x) => x.addEventListener('click', () => go(x.dataset.k!))); go('you'); });
+</script>
+<style>
+  .wb__t { display: flex; flex-wrap: wrap; gap: 0; margin-top: 26px; } .wb__t button { min-height: 52px; padding: 0 22px; font: 700 1.06rem var(--font-sans); border: 1.5px solid var(--night); background: none; color: var(--night); cursor: pointer; flex: 1 0 auto; } .wb__t button:first-child { border-radius: 4px 0 0 4px; } .wb__t button:last-child { border-radius: 0 4px 4px 0; } .wb__t [aria-pressed='true'] { background: var(--night); color: #fff; } [data-wb]:not(.js) .wb__t { display: none; }
+  .wb__l > div { padding: 16px 0; border-bottom: 1.5px solid #a9c1cf; } dt { font: 700 1.2rem/1.25 var(--serif); } dd { margin: 4px 0 0; font-size: 1.08rem; line-height: 1.5; color: #20333f; animation: wb-i .35s ease; } @keyframes wb-i { from { opacity: 0; transform: translateX(10px); } }
+  svg { width: 100%; height: auto; } .wb__you, .wb__boy { transition: opacity .4s, transform .5s var(--ease); } [data-on='you'] .wb__boy { opacity: 0; transform: translateY(-20px); } [data-on='boy'] .wb__you { opacity: 0; transform: translateY(20px); } .wb__ring { transform-box: fill-box; transform-origin: center; animation: wb-r 1.8s ease-out infinite; } @keyframes wb-r { to { transform: scale(3.4); opacity: 0; } } .wb__line { stroke-dasharray: 260; animation: wb-p 2.6s linear infinite; } @keyframes wb-p { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>

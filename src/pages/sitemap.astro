@@ -8,7 +8,7 @@ const groups = [...new Set(routes.map((r) => r.group))];
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Sitemap', href: '/sitemap/' }];
 ---
 
-<Base title="Sitemap | Cumbria Spas" description="Every page on the Cumbria Spas website: hot tubs, spas, saunas, pools, servicing, chemicals, parts, about, contact and the legal pages." page="sitemap" utility={true} crumbs={crumbs}>
+<Base soak="Hot tubs" title="Sitemap | Cumbria Spas" description="Every page on the Cumbria Spas website: hot tubs, spas, saunas, pools, servicing, chemicals, parts, about, contact and the legal pages." page="sitemap" utility={true} crumbs={crumbs}>
   <LegalPage h1="Sitemap" lead="Every page on the Cumbria Spas website." crumbs={crumbs} kind="sitemap">
     {groups.map((g) => (
       <>

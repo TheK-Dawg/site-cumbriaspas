@@ -1,0 +1,60 @@
+---
+/**
+ * A service in a town, as a landing page. The article's own words, questions and links, in their own order, laid out by lib/town.mjs with
+ * this site's drawn parts between them. `turn` is the page's place among its service's towns, so no two neighbours match.
+ */
+import '../../styles/soak.css';
+import '../../styles/town-base.css';
+import '../../styles/town.css';
+import Slot from './Slot.astro';
+import TrustStrip from '../TrustStrip.astro';
+import { read, plan } from '../../lib/town.mjs';
+import { townPhotos } from '../../lib/townPhotos';
+import { business, hubHref, customersLine } from '../../data/site';
+interface Props { title: string; lead: string; html: string; crumbs: { name: string; href: string }[]; hub: { slug: string; name: string }; town: string; turn: number; addCustomers: boolean; takeaways?: string[]; next: { href: string; t: string }[] }
+const { title, lead, html, crumbs, hub, town, turn, addCustomers, takeaways = [], next } = Astro.props;
+const { hero, body: pool, strip } = townPhotos(hub.slug, turn);
+const SLOTS: Record<string, string[]> = {
+  'wood-fired-hot-tubs': ['tour', 'heat', 'patio', 'light', 'which'], 'hot-tub-repair-and-servicing': ['wrong', 'service', 'boy'], 'electric-hot-tubs': ['which', 'boy', 'service', 'light'],
+  'hot-tub-installation': ['crane', 'patio', 'service', 'which'], 'swimming-pools-and-swim-spas': ['swim', 'mosaic', 'days'], saunas: ['sauna', 'trade', 'which'],
+  'arctic-spas-dealer': ['boy', 'which', 'service'], 'commercial-and-mosaic-tiled-spas': ['mosaic', 'days', 'filter'], 'trade-and-holiday-park-hot-tubs': ['trade', 'which', 'light', 'tour'],
+};
+const own = SLOTS[hub.slug], start = turn % own.length, turned = [...own.slice(start), ...own.slice(0, start)];
+const slots = own.length > 3 ? turned.slice(0, 3) : Math.floor(turn / own.length) % 2 ? [turned[0], turned[2], turned[1]] : turned;
+const slotTones = { tour: 'paper', patio: 'wash', heat: 'ink', light: 'ink', which: 'paper', trade: 'ink', service: 'paper', wrong: 'wash', crane: 'paper', swim: 'paper', sauna: 'ink', boy: 'wash', mosaic: 'paper', days: 'ink', filter: 'wash' };
+const say = hub.slug === 'hot-tub-repair-and-servicing' ? ['Tell Us What Is Wrong', 'Get A Quick Quote', 'Book A Service', 'Quick Quote Online'] : hub.slug === 'trade-and-holiday-park-hot-tubs' ? ['Ask For Trade Prices', 'Get A Quick Quote', 'Tell Us About Your Site', 'Quick Quote Online'] : ['Get A Quick Quote', 'Ask For Photos And Prices', 'Tell Us About Your Space', 'Quick Quote Online'];
+let asked = turn;
+const ask = (where: string) => where === 'band'
+  ? `<div class="btn-row"><a href="#quote" class="btn btn-primary" data-cta="body-quote">Quick Quote Online</a><a href="${business.phoneHref}" class="btn btn-ghost" data-cta="body-call">Call ${business.phone}</a></div>`
+  : `<a class="cq-soft" href="#quote" data-cta="body-quote">${say[asked++ % say.length]}</a><span class="cq-or">or call <a href="${business.phoneHref}" data-cta="body-call">${business.phone}</a></span>`;
+// The drawn parts carry his photos too: none of those shows a second time further down.
+const inSlot: Record<string, RegExp> = { tour: /integrated-stove|digital-temp|spark-guard|led-air-hydro|starburst/, which: /tub-external-stove-chimney|small-thermowood|011-dealer|benches-heater-wide|026-dealer/ };
+const clear = (p: { src: string }) => !slots.some((s) => inSlot[s]?.test(p.src));
+const lead1 = clear(hero) ? hero : pool.find(clear)!, photos = pool.filter((p) => clear(p) && p.src !== lead1.src);
+const opt = { x: 'ct', turn, photos, slots, slotTones, ask }, form = ['a', 'c', 'b'][turn % 3];
+const shown = new Set([lead1.src, ...plan(read(html), opt).flatMap((b: any) => [...(b.html ?? '').matchAll(/<img src="([^"]+)/g)].map((m: any) => m[1]))]);
+const bands = plan(read(html), { ...opt, strip: strip.filter((p) => !shown.has(p.src) && clear(p)).slice(0, 6), stripHead: 'Our own photos of the tubs and saunas' });
+const points = read(html).points?.items ?? takeaways, pointsHead = `${hub.name} in ${town}, in short`;
+---
+<section class={`ch ch-${form} section-hero`} data-section="hero" data-hero-watch data-hero={lead1.src} data-landing>
+  <div class="ch__bg"><img src={lead1.src} alt={lead1.alt} width={lead1.w} height={lead1.h} fetchpriority="high" decoding="async" /></div>
+  <div class="container ch__in"><div class="ch__t">
+    <nav aria-label="Breadcrumb"><ol>{crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol></nav>
+    <h1>{title}</h1>
+    <p class="ch__l">{lead}</p>
+    <div class="btn-row"><a href="#quote" class="btn btn-primary" data-cta="article-hero-quote">Quick Quote Online</a><a href={business.phoneHref} class="btn btn-ghost" data-cta="article-hero-call">Call {business.phone}</a></div>
+  </div>
+  {form === 'c' && points.length > 0 && <div class="ch__k"><p>{pointsHead}</p><ul>{points.map((p: string) => <li set:html={p} />)}</ul></div>}</div>
+</section>
+<TrustStrip />
+{form !== 'c' && points.length > 0 && <div class="ck"><div class="container"><p>{pointsHead}</p><ul>{points.map((p: string) => <li set:html={p} />)}</ul></div></div>}
+<div class="ct-page">{bands.map((b: any) => (b.slot ? <Slot name={b.slot} hub={hub.slug} /> : <Fragment set:html={b.html} />))}</div>
+<section class="cn" data-section="next"><div class="container cn__g">
+  <div><h2>Where to look next</h2>
+    {addCustomers && <p>{customersLine}</p>}
+    <p>More on <a href={hubHref(hub.slug)}>{hub.name.toLowerCase()} from Cumbria Spas</a>, or browse <a href="/resources/">every Cumbria Spas resource</a>.</p>
+    <p>Ready to talk it through? Send a <a href="#quote">Quick Quote Online</a>, see <a href="/contact/">Cumbria Spas contact details</a>, or read the <a href="/faq/">frequently asked questions</a>.</p>
+  </div>
+  <ul>{next.map((n) => <li><a href={n.href}>{n.t}</a></li>)}</ul>
+</div></section>
+<script>import '../../scripts/town.js';</script>

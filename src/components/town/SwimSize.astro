@@ -1,0 +1,22 @@
+---
+/** Which swim spa fits: set the space, see the two published sizes against it. Only the lengths and the 3 m width are on the site. */
+---
+<section class="cp cp-paper" data-part="swim-space" data-sz aria-labelledby="sz-h"><div class="container">
+  <div class="cp__two"><h2 id="sz-h">How long is the space you have?</h2><p class="cp__p">Two of the seven swim spa designs are 6 metres and 7 metres long. Slide to the length of your garden, patio or room and see what goes in.</p></div>
+  <svg viewBox="0 0 1200 300" role="img" aria-label="The space you set, with a 6 metre and a 7 metre swim spa drawn to the same scale">
+    <rect width="1200" height="300" rx="6" fill="#dfe9d9" /><rect data-s x="30" y="26" height="248" fill="#cfd5d8" /><path data-e d="M30 26V274" stroke="#0a1728" stroke-width="5" />
+    <g data-g="6"><rect x="30" y="46" width="600" height="96" rx="18" fill="#12304d" /><rect x="40" y="56" width="580" height="76" rx="12" fill="#3f97c6" /><text x="600" y="102" text-anchor="end">6 m</text><g class="sz__m"><circle cx="230" cy="94" r="11" fill="#0a1728" /><path d="M242 94h62l34-12M304 94l34 12M250 94l34-26" stroke="#0a1728" stroke-width="9" stroke-linecap="round" fill="none" /></g></g>
+    <g data-g="7"><rect x="30" y="160" width="700" height="96" rx="18" fill="#12304d" /><rect x="40" y="170" width="680" height="76" rx="12" fill="#3f97c6" /><text x="700" y="216" text-anchor="end">7 m, and 3 m wide</text><g class="sz__m" style="animation-delay:-1.2s"><circle cx="230" cy="208" r="11" fill="#0a1728" /><path d="M242 208h62l34-12M304 208l34 12M250 208l34-26" stroke="#0a1728" stroke-width="9" stroke-linecap="round" fill="none" /></g></g>
+  </svg>
+  <div class="sz__c"><label for="sz-r">Your space is <output for="sz-r">8 m</output> long</label><input id="sz-r" type="range" min="4" max="11.4" step="0.2" value="8" /><p class="sz__s" aria-live="polite"></p>
+    <div class="cp__add"><span data-o="no"><a data-add="Swim spa: under 6 m to work with" data-choice="under-6m" data-q="pool-space" data-words="Put this in my quote"></a></span><span data-o="6"><a data-add="Swim spa: room for the 6 m" data-choice="6m" data-q="pool-space" data-words="Put this in my quote"></a></span><span data-o="7"><a data-add="Swim spa: room for the 7 m × 3 m" data-choice="7m" data-q="pool-space" data-words="Put this in my quote"></a></span></div></div>
+  <p class="cp__s">Lengths are to scale. Leave room to walk round it as well, and tell us about the way in: Cumbria Spas can work out the rest from photos.</p>
+</div></section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sz]').forEach((s) => { const r = s.querySelector('input')!, q = (c: string) => s.querySelector<HTMLElement>(c)!; const go = () => { const m = Number(r.value), w = m * 100; q('[data-s]').setAttribute('width', String(w)); q('[data-e]').setAttribute('d', `M${30 + w} 26V274`); q('output').textContent = `${m} m`; for (const k of [6, 7]) q(`[data-g="${k}"]`).classList.toggle('no', m < k); const o = m < 6 ? 'no' : m < 7 ? '6' : '7'; s.querySelectorAll<HTMLElement>('[data-o]').forEach((e) => { e.hidden = e.dataset.o !== o; });
+      const t = m < 6 ? 'Too short for these two. There are five more designs, and small pools as well, so still ask.' : m < 7 ? `The 6 metre one goes in, with ${m === 6 ? 'nothing' : `${Math.round((m - 6) * 100)} cm`} to spare.` : `Both go in. The 7 metre one leaves ${(m - 7).toFixed(1).replace('.0', '')} m to spare.`; if (q('.sz__s').textContent !== t) q('.sz__s').textContent = t; }; r.addEventListener('input', go); go(); });
+</script>
+<style>
+  svg { width: 100%; height: auto; margin-top: clamp(24px, 3.4vw, 44px); display: block; } text { font: 700 30px var(--font-sans); fill: #fff; } [data-g] { transition: opacity .3s; } .no { opacity: .28; } .sz__m { animation: sz-m 2.6s ease-in-out infinite alternate; } @keyframes sz-m { to { transform: translateX(26px); } }
+  @media (max-width: 640px) { text { font-size: 46px; } } .sz__c { margin-top: 20px; } .sz__c label { font-weight: 600; font-size: 1.15rem; } output { font: 700 1.6rem var(--serif); } .sz__c input { width: 100%; height: 48px; accent-color: #c25200; cursor: grab; display: block; } .sz__s { font: 700 clamp(1.25rem, 1.1rem + .6vw, 1.6rem)/1.3 var(--serif); min-height: 2.6em; } @media (min-width: 900px) { .sz__s { min-height: 0; } } @media (prefers-reduced-motion: reduce) { .sz__m { animation: none; } }
+</style>

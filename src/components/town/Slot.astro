@@ -1,0 +1,37 @@
+---
+/** One of the site's own parts, by name, wherever a service-in-a-town page wants it. */
+import PatioPlan from '../soak/PatioPlan.astro';
+import HeatCurve from '../soak/HeatCurve.astro';
+import LightTime from '../soak/LightTime.astro';
+import TubTour from '../soak/TubTour.astro';
+import TubSentence from '../soak/TubSentence.astro';
+import TradeCount from '../soak/TradeCount.astro';
+import ServiceTub from '../soak/ServiceTub.astro';
+import WhatsWrong from './WhatsWrong.astro';
+import CraneLift from './CraneLift.astro';
+import SwimSize from './SwimSize.astro';
+import SaunaParts from './SaunaParts.astro';
+import WhoWatches from './WhoWatches.astro';
+import MosaicMaker from './MosaicMaker.astro';
+import DaysOnSite from './DaysOnSite.astro';
+import FilterYears from './FilterYears.astro';
+interface Props { name: string; hub?: string }
+const { name, hub = '' } = Astro.props;
+/** The sentence opens on the answer the page is about. */
+const start = ({ 'electric-hot-tubs': { want: 'ready' }, 'arctic-spas-dealer': { want: 'care' }, saunas: { want: 'dry' }, 'trade-and-holiday-park-hot-tubs': { place: 'let' } } as Record<string, any>)[hub];
+---
+{name === 'tour' && <section class="cp cp-paper" data-part="tour-the-tub"><div class="container"><h2>Have a look round one</h2><TubTour /></div></section>}
+{name === 'patio' && <section class="cp cp-wash" data-part="will-it-fit"><div class="container"><h2>Will it fit on your patio?</h2><PatioPlan /></div></section>}
+{name === 'heat' && <section class="cp cp-ink on-dark" data-part="heat-up-time"><div class="container"><h2>Light it now. When is it hot?</h2><HeatCurve /></div></section>}
+{name === 'light' && <div data-part="when-to-light-it" class="cp-own"><LightTime heading="When do you want to get in?" body={['Pick a time and it works back: about 2 to 4 hours for a wood-fired tub, 14 to 16 hours for an electric one from cold.']} /></div>}
+{name === 'which' && <div data-part="which-tub-suits" class="cp-own"><TubSentence start={start} /></div>}
+{name === 'trade' && <div data-part="trade-count" class="cp-own"><TradeCount heading="Enough for trade prices?" body={['Trade prices start at three units, and hot tubs and saunas can be mixed in one order.']} chips={['British company', 'VAT registered', 'Three units or more']} /></div>}
+{name === 'service' && <section class="cp cp-paper" data-part="nine-step-service"><div class="container cp-own"><ServiceTub /></div></section>}
+{name === 'wrong' && <WhatsWrong />}
+{name === 'crane' && <CraneLift />}
+{name === 'swim' && <SwimSize />}
+{name === 'sauna' && <SaunaParts />}
+{name === 'boy' && <WhoWatches />}
+{name === 'mosaic' && <MosaicMaker />}
+{name === 'days' && <DaysOnSite />}
+{name === 'filter' && <FilterYears />}

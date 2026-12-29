@@ -1,0 +1,29 @@
+---
+/** The large sauna, piece by piece: pick a part and it lights up on the drawing. Every line is the specification on the sauna page. */
+const parts = [
+  ['wall', 'Spruce outside', 'The exterior is spruce, 45 × 90, oiled on the outside.'], ['glass', 'Tinted glass', 'Tempered 8 mm tinted glass in the front panels, and an 8 mm door.'], ['roof', 'Shingle roof', 'Black bitumen shingle.'], ['flue', 'Harvia chimney', 'The heater\'s chimney is a Harvia.'], ['bench', 'Alder benches', 'Alder inside, where you sit.'], ['heat', 'The heater', 'A Cozy 12 or a TW 12, both with BlmSch V2 certification. It is the main choice you make.'], ['light', 'LED lighting', 'Inside, under the benches, and outside.'], ['kit', 'The accessory set', 'Thermometers, a sand timer, a ladle with bucket, and sauna stones.'],
+];
+---
+<section class="cp cp-ink on-dark" data-part="sauna-parts" data-sp data-on="glass" aria-labelledby="sp-h"><div class="container cp__g">
+  <svg viewBox="0 0 640 520" aria-hidden="true">
+    <path d="M0 470H640V520H0Z" fill="#071120" /><g class="sp__glow"><ellipse cx="320" cy="474" rx="290" ry="26" fill="#ff7a1a" opacity=".16" /></g>
+    <g data-p="flue"><path d="M430 20h34v110h-34z" fill="#93a5b1" /><path d="M420 12h54v14h-54z" fill="#c4d0d8" /></g><g data-p="roof"><path d="M56 150 320 66 584 150 584 172 320 90 56 172Z" fill="#26323d" /></g>
+    <g data-p="wall"><path d="M84 168 320 92 556 168V470H84Z" fill="#a86a3c" />{[196, 226, 256, 286, 316, 346, 376, 406, 436].map((y) => <path d={`M84 ${y}H556`} stroke="#8a5230" stroke-width="3" />)}</g>
+    <path d="M150 190H490V470H150Z" fill="#3a2114" />
+    <g data-p="light"><path d="M160 200H480" stroke="#ffd9a8" stroke-width="5" /><path d="M170 372H372" stroke="#ffb067" stroke-width="5" /></g><g data-p="bench" fill="#cf9a6b"><path d="M166 288H376V306H166ZM166 352H396V370H166ZM176 306h12v46h-12zM350 306h12v46h-12zM176 370h12v96h-12zM372 370h12v96h-12z" /></g>
+    <g data-p="heat"><path d="M414 346H476V466H414Z" fill="#4a5a67" /><path d="M424 420h42v32h-42z" fill="#ff9a3d" /><path d="M444 200h8v146h-8z" fill="#93a5b1" />{[424, 440, 456, 470].map((x, i) => <circle cx={x - 2} cy={338 - (i % 2) * 7} r="10" fill="#7d8b95" />)}</g>
+    <g data-p="kit"><path d="M206 256h40l-5 32h-30z" fill="#d9a877" /><path d="M210 256q16-26 32 0" fill="none" stroke="#d9a877" stroke-width="4" /><path d="M280 214h16l-6 18 6 18h-16l6-18z" fill="#e8f1f6" /><circle cx="336" cy="232" r="17" fill="#f4e5d2" /><path d="M336 232l8-9" stroke="#0a1728" stroke-width="3" /></g>
+    <g data-p="glass"><path d="M150 190H262V470H150ZM384 190H490V470H384Z" fill="#8db4c9" opacity=".2" /><path d="M150 190H490V470H150ZM262 190V470M384 190V470" fill="none" stroke="#22303b" stroke-width="7" /><path d="M172 440 238 232M190 452l44-138" stroke="#fff" stroke-width="5" opacity=".28" /><path d="M368 318v52" stroke="#d8e2e8" stroke-width="7" stroke-linecap="round" /></g>
+  </svg>
+  <div><h2 id="sp-h">The large sauna, piece by piece</h2><p class="cp__p">Tap a part to find it on the drawing.</p>
+    <ol class="sp__l">{parts.map(([k, t, p], i) => <li><button type="button" data-k={k} aria-pressed={i === 1 ? 'true' : 'false'}>{t}</button><p>{p}</p></li>)}</ol><p class="sp__s" aria-live="polite"></p>
+    <p class="cp__s">Tight on space? The smaller sauna is 220 × 220 cm.</p>
+    <div class="cp__add"><a data-add="Sauna: the large one" data-choice="large" data-q="sauna-size" data-words="Ask about the large one"></a> <a data-add="Sauna: the 220 × 220 cm one" data-choice="220" data-q="sauna-size" data-words="Ask about the 220 cm one"></a></div></div>
+</div></section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sp]').forEach((s) => { const b = [...s.querySelectorAll<HTMLButtonElement>('[data-k]')]; s.classList.add('js'); const go = (k: string) => { s.dataset.on = k; b.forEach((x) => { const on = x.dataset.k === k; x.setAttribute('aria-pressed', String(on)); if (on) s.querySelector('.sp__s')!.textContent = x.nextElementSibling!.textContent; }); s.querySelectorAll('[data-p]').forEach((g) => g.classList.toggle('on', (g as HTMLElement).dataset.p === k)); }; b.forEach((x) => x.addEventListener('click', () => go(x.dataset.k!))); go('glass'); });
+</script>
+<style>
+  svg { width: 100%; height: auto; } .js [data-p] { opacity: .5; transition: opacity .35s, filter .35s; } .js [data-p].on { opacity: 1; filter: drop-shadow(0 0 12px #ff7a1a); } .js [data-p='wall']:not(.on) { opacity: .78; } .js [data-p='glass']:not(.on) { opacity: .7; }
+  .sp__l { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .sp__l button { min-height: 48px; padding: 0 18px; font: 600 1.04rem var(--font-sans); color: #fff; background: none; border: 1.5px solid rgb(255 255 255 / .45); border-radius: 4px; cursor: pointer; transition: .2s; } .sp__l button:hover { border-color: #fff; } .sp__l [aria-pressed='true'] { background: var(--ember); border-color: var(--ember); color: #1a1208; } .js .sp__l p { display: none; } [data-sp]:not(.js) .sp__s { display: none; } .sp__s { font: 700 clamp(1.25rem, 1.1rem + .6vw, 1.6rem)/1.35 var(--serif); margin-top: 24px; min-height: 4em; }
+</style>

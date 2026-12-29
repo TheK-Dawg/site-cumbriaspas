@@ -18,10 +18,13 @@ import FaqList from '../../components/FaqList.astro';
 import RelatedHubs from '../../components/RelatedHubs.astro';
 import Gallery from '../../components/Gallery.astro';
 import AreasCovered from '../../components/AreasCovered.astro';
+import Slot from '../../components/town/Slot.astro';
+import '../../styles/town.css';
 import WoodFired from '../../components/soak/WoodFired.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
 import { hubs, business, hubHref } from '../../data/site';
 import { hubContent } from '../../data/hub-content';
+import { townPhotos } from '../../lib/townPhotos';
 import { picks } from '../../lib/media';
 import { publishedArticles, articleHref } from '../../lib/articles';
 
@@ -30,11 +33,26 @@ export function getStaticPaths() {
 }
 
 const { hub: slug } = Astro.params;
-const upgraded = slug === 'wood-fired-hot-tubs'; // the new design, one page first (28 Dec 2026)
+const upgraded = slug === 'wood-fired-hot-tubs'; // has a page design of its own
+/** The drawn parts on each of the other service pages, and where: under the trust strip, after the introduction, half way, after the rows, after the steps. */
+const PARTS: Record<string, Partial<Record<'top' | 'intro' | 'mid' | 'rows' | 'steps', string>>> = {
+  'hot-tub-repair-and-servicing': { top: 'wrong', rows: 'service', steps: 'boy' }, 'electric-hot-tubs': { intro: 'which', rows: 'light' },
+  'hot-tub-installation': { intro: 'crane', rows: 'patio' }, 'swimming-pools-and-swim-spas': { top: 'swim', mid: 'mosaic', steps: 'days' },
+  saunas: { intro: 'sauna', steps: 'trade' }, 'arctic-spas-dealer': { mid: 'boy', steps: 'which' },
+  'commercial-and-mosaic-tiled-spas': { top: 'mosaic', mid: 'filter', steps: 'days' }, 'trade-and-holiday-park-hot-tubs': { top: 'trade', rows: 'tour' },
+};
+const part = PARTS[slug!] ?? {};
 const hub = hubs.find((h) => h.slug === slug)!;
 const c = hubContent[slug!];
 const imgs = picks(slug!, 4);
 const at = (i: number) => imgs[i % imgs.length];
+// Down the page no photo shows twice, nor an old copy of one (saunas-IMG, arctic-artic, small-IMG): a second turn takes the next one from the service's own list.
+const spare = [townPhotos(slug!, 0)].flatMap((p) => [p.hero, ...p.body]), name = (s: string) => s.split('/').pop()!, seen = new Set<string>();
+const once = (i: number) => {
+  const im = [at(i), ...spare].find((p) => !seen.has(name(p.src)) && !/^(?:saunas-IMG|arctic-artic|small-IMG)/.test(name(p.src)) && !/integrated-stove-(?:bottle|door)/.test(p.src)) ?? at(i);
+  seen.add(name(im.src)); return im as { src: string; alt: string; full?: string };
+};
+const introPic = once(1), rowPics = c.rows.map((_, i) => once(i + 2)), stepPic = once(3), callPic = once(0);
 const articles = await publishedArticles(slug);
 const url = new URL(hubHref(slug!), Astro.site).href;
 
@@ -52,35 +70,44 @@ const schema = [
 ];
 ---
 
-<Base title={c.title} description={c.description} page={`hub-${slug}`} crumbs={crumbs} schema={schema} ogImage={at(0).full ?? at(0).src} soak={upgraded ? hub.name : undefined}>
+<Base title={c.title} description={c.description} page={`hub-${slug}`} crumbs={crumbs} schema={schema} ogImage={at(0).full ?? at(0).src} soak={hub.name}>
   {upgraded ? <WoodFired c={c} name={hub.name} crumbs={crumbs} articles={articles} /> : <>
   <Hero h1={c.h1} lead={c.lead} crumbs={crumbs} trust={c.trust} slides={imgs.slice(0, 3).map((im) => ({ src: im.src, alt: im.alt }))} />
 
   <TrustStrip />
 
-  <Feature id="intro" heading={c.intro.heading} body={c.intro.body} image={at(1).src} full={at(1).full} imageAlt={at(1).alt} cta="Quick Quote Online" />
+  {part.top && <Slot name={part.top} hub={slug} />}
 
-  {c.rows.map((r, i) => (
+  <Feature id="intro" heading={c.intro.heading} body={c.intro.body} image={introPic.src} full={introPic.full} imageAlt={introPic.alt} cta="Quick Quote Online" />
+
+  {part.intro && <Slot name={part.intro} hub={slug} />}
+
+  {c.rows.map((r, i) => (<>
+    {i === 1 && part.mid && <Slot name={part.mid} hub={slug} />}
     <Feature
       id={`detail-${i + 1}`}
       heading={r.heading}
       body={r.body}
       points={r.points}
       note={r.note}
-      image={at(i + 2).src}
-      full={at(i + 2).full}
-      imageAlt={at(i + 2).alt}
+      image={rowPics[i].src}
+      full={rowPics[i].full}
+      imageAlt={rowPics[i].alt}
       cta={r.cta}
       flip={i % 2 === 0}
       tone={i % 2 === 0 ? 'tint' : 'page'}
     />
-  ))}
+  </>))}
 
-  <CtaBand heading={c.cta.heading} line={c.cta.line} image={at(0).src} imageAlt={at(0).alt} />
+  {part.rows && <Slot name={part.rows} hub={slug} />}
 
-  <Process id="process" heading={c.process.heading} lead={c.process.lead} facts={c.process.facts} steps={c.process.steps} image={at(3).src} imageAlt={at(3).alt} cta="Quick Quote Online" />
+  <CtaBand heading={c.cta.heading} line={c.cta.line} image={callPic.src} imageAlt={callPic.alt} />
+
+  <Process id="process" heading={c.process.heading} lead={c.process.lead} facts={c.process.facts} steps={c.process.steps} image={stepPic.src} imageAlt={stepPic.alt} cta="Quick Quote Online" />
 
   {/* TODO(video): embed David's YouTube videos here once the operator supplies the channel (brief, 5 Nov 2026). Click-to-load facade, per the standard-pages law. */}
+
+  {part.steps && <Slot name={part.steps} hub={slug} />}
 
   <FaqList heading={`${hub.name}: your questions answered`} lead="Anything else, ask: contact by the quote form, call now, or by WhatsApp." items={c.faqs} />
 
