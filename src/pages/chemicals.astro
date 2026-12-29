@@ -5,7 +5,7 @@
  * '#' placeholder and was removed on 7 Dec 2026: no sheet URL exists yet, so the
  * card now sends visitors to the quote form for prices and availability. Add
  * the sheet link back only when David supplies the real URL. The body is
- * left blank; buying is by contact only, with the standard call to action.
+ * filled in on 29 Dec 2026 from the plan's own facts (approved SEO plan); buying is by contact only.
  * No shop, basket, checkout, card payment or prices on the page itself.
  * 8 Dec 2026 (Vince): the card shows "List coming soon." until David sends his list.
  */
@@ -15,13 +15,29 @@ import TrustStrip from '../components/TrustStrip.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import AreasCovered from '../components/AreasCovered.astro';
 import Gallery from '../components/Gallery.astro';
-import { ctaLine } from '../data/site';
+import Feature from '../components/Feature.astro';
+import FaqList from '../components/FaqList.astro';
+import { business, ctaLine } from '../data/site';
 import { picks } from '../lib/media';
 const imgs = picks('chemicals', 1);
+const imgs2 = { src: 'https://pub-8fc74d04f59d45b0bc844908de647a05.r2.dev/cumbriaspas/wood-fired/web/wood-fired-square-tub-clear-water-tree-reflection--rG8JD0uCgicAJCtqg7ES5A-hYX1AAIAsJs.webp', alt: 'Clear water in a square hot tub with trees reflected on the surface' };
+const faqs = [
+  { q: 'Can I buy just one tub of chemicals?', a: 'Yes. Chemicals are sold in small quantities, down to a single pack, and shipped to you.' },
+  { q: 'Which chemicals does my hot tub need?', a: 'It depends on the tub, how often it is used and how hard your water is. Most owners need something to keep the water clean, something to correct the pH and a way to test both. Tell us about your tub and your postcode and we can go from there.' },
+  { q: 'Is the water in Cumbria hard or soft?', a: 'Local water is soft, so most tubs here need few products. Hard-water areas usually need a wider range, including something to stop scale building up.' },
+  { q: 'Can I use chlorine and bromine together?', a: 'No. Pick one and stay with it, because the two must never be mixed. If you want to change from one to the other, ask first.' },
+  { q: 'The water has gone cloudy. Will chemicals fix it?', a: 'Sometimes. Test the water and check the filter first, because a dirty filter or old water is a common cause. If it stays cloudy, the tub may need draining, flushing and refilling.' },
+  { q: 'Can you balance the water for me?', a: 'Yes, as part of a full hot tub service. The tub is flushed, cleaned and refilled, and the chemicals are balanced at the end.' },
+];
+
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }, { name: 'Hot Tub Chemicals', href: '/chemicals/' }];
+const schema = [{
+  '@type': 'FAQPage', '@id': `${business.url}/chemicals/#faq`,
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
 ---
 
-<Base title="Hot Tub Chemicals | Cumbria Spas" description="Hot tub chemicals from Cumbria Spas, ordered by contact and shipped to you. Contact for prices and availability." page="chemicals" crumbs={crumbs}>
+<Base title="Hot Tub Chemicals | Cumbria Spas" description="Hot tub chemicals from Cumbria Spas, from a single pack, shipped to you. What each one does, and what soft Cumbrian water needs. Ask for prices." page="chemicals" crumbs={crumbs} schema={schema}>
   <Hero
     h1="Need hot tub chemicals? Order them from Cumbria Spas"
     lead="Chemicals are ordered by contacting Cumbria Spas and shipped to you. Every order is invoiced."
@@ -42,7 +58,40 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/service
     </div>
   </section>
 
+  <section class="kn on-light" id="what-they-do" data-section="what-they-do">
+    <div class="container">
+      <h2 class="kn__h2">What each hot tub chemical does</h2>
+      <p class="kn__p">Warm water with people in it needs looking after. There are four jobs to do, and a test kit tells you which one needs doing today.</p>
+      <ul class="kn__grid">
+        <li><h3>Keep it clean</h3><p>A sanitiser, usually chlorine or bromine, deals with the germs that like warm water. This is the one a hot tub cannot go without.</p></li>
+        <li><h3>Correct the pH</h3><p>If the pH drifts too high or too low, the sanitiser works less well and the water can irritate skin and eyes. pH plus raises it, pH minus lowers it.</p></li>
+        <li><h3>Steady the alkalinity</h3><p>Total alkalinity stops the pH jumping about. Get this right first and the pH is easier to hold.</p></li>
+        <li><h3>Deal with hardness</h3><p>Hard water can leave scale on the shell and heater. Local water is soft, so many Cumbrian tubs need little or nothing for this.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <Feature
+    id="balancing"
+    tone="tint"
+    heading="Balancing the water by hand, step by step"
+    body={['Standard domestic hot tubs need their chemicals balancing by hand. It is a small job when you do it often, and a big one when you leave it.']}
+    points={[
+      { h: '1. Test first', p: 'Use a test strip or kit before anyone gets in, and compare it with the range on the pack.' },
+      { h: '2. Change one thing at a time', p: 'Alkalinity, then pH, then sanitiser. Follow the dose on the label for the amount of water in your tub.' },
+      { h: '3. Let it circulate', p: 'Give it the time the label says, then test again before you use the tub.' },
+      { h: '4. Change the water', p: 'BISHTA, the UK hot tub trade association, says every one to three months at most for a home hot tub.' },
+    ]}
+    image={imgs2.src}
+    imageAlt={imgs2.alt}
+    note="Never mix chemicals with each other. Add them to the water one at a time, and keep them dry, closed and out of reach of children."
+    cta="Ask What Your Tub Needs"
+    service="Hot tub chemicals"
+  />
+
   <Gallery />
+
+  <FaqList heading="Hot tub chemicals: your questions" items={faqs} />
 
   <AreasCovered />
 
@@ -56,4 +105,11 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/service
   .sheet__link { font-size: var(--text-xl); font-weight: 800; color: var(--teal); letter-spacing: -0.015em; line-height: 1.25; }
   .sheet__link:hover { color: var(--sky-deep); }
   .sheet__p { color: var(--muted-light); }
+  .kn { background: var(--page); padding: var(--pad-med) 0; }
+  .kn__h2 { font-size: var(--text-xl); color: var(--teal-deep); margin-bottom: 12px; line-height: 1.2; }
+  .kn__p { color: var(--muted-light); max-width: 70ch; margin: 0 0 24px; }
+  .kn__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+  .kn__grid li { background: var(--card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 22px; }
+  .kn__grid h3 { font-size: var(--text-lg); color: var(--teal-deep); margin: 0 0 8px; line-height: 1.25; }
+  .kn__grid p { color: var(--muted-light); margin: 0; }
 </style>
