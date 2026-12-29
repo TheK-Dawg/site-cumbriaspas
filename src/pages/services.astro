@@ -11,7 +11,7 @@ import ServicesGrid from '../components/ServicesGrid.astro';
 import Gallery from '../components/Gallery.astro';
 import AreasCovered from '../components/AreasCovered.astro';
 import QuoteForm from '../components/QuoteForm.astro';
-import { hubs, hubHref, customersLine } from '../data/site';
+import { hubs, hubHref, customersLine, serviceCoverage } from '../data/site';
 import { picks } from '../lib/media';
 const imgs = picks('home', 3);
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }];
@@ -30,6 +30,21 @@ const schema = [{ '@type': 'ItemList', '@id': 'https://cumbriaspas.co.uk/service
   <TrustStrip />
 
   <ServicesGrid id="all-services" heading="Hot tubs, spas, saunas and pools" lead="Choose a service for the details, the questions buyers ask and a quick quote." />
+
+  <section class="kn on-light" id="which-service" data-section="which-service">
+    <div class="container">
+      <h2 class="kn__h2">Not sure which service you need?</h2>
+      <p class="kn__p">Start with what you want, or what has gone wrong. Every service named here is in the full list below.</p>
+      <ul class="kn__grid">
+        <li><h3>I want a hot tub in my garden</h3><p>Wood-fired is hot in about 2 to 4 hours and the stove does the heating. Electric takes 14 to 16 hours from cold but there is no fire to light. You can try before you buy at the showroom.</p></li>
+        <li><h3>My hot tub is leaking or has stopped working</h3><p>That is hot tub repair and servicing. Cumbria Spas covers {serviceCoverage}, for homes and businesses.</p></li>
+        <li><h3>I have a holiday let or a lodge site</h3><p>Look at trade and holiday park hot tubs. Trade orders start at three units, and hot tubs and saunas can be mixed.</p></li>
+        <li><h3>I want to swim, not just soak</h3><p>A swim spa fits swimming into a smaller footprint than a pool. Cumbria Spas supplies both, and pools can go anywhere in the country.</p></li>
+        <li><h3>I run a hotel, spa or leisure centre</h3><p>Commercial and mosaic-tiled spas are installed in-house, plant room included, then serviced afterwards.</p></li>
+        <li><h3>I only need chemicals or a part</h3><p>Both are ordered by getting in touch and shipped to you, so you do not have to be local.</p></li>
+      </ul>
+    </div>
+  </section>
 
   <section class="sl on-light" data-section="service-list">
     <div class="container">
@@ -56,4 +71,11 @@ const schema = [{ '@type': 'ItemList', '@id': 'https://cumbriaspas.co.uk/service
   .sl__list li { break-inside: avoid; padding: 7px 0; border-bottom: 1px solid var(--line-light); }
   .sl__list a { color: var(--teal); font-weight: 700; }
   .sl__list a:hover { color: var(--sky-deep); }
+  .kn { background: var(--page); padding: var(--pad-med) 0; }
+  .kn__h2 { font-size: var(--text-xl); color: var(--teal-deep); margin-bottom: 12px; line-height: 1.2; }
+  .kn__p { color: var(--muted-light); max-width: 70ch; margin: 0 0 24px; }
+  .kn__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .kn__grid li { background: var(--card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 22px; }
+  .kn__grid h3 { font-size: var(--text-lg); color: var(--teal-deep); margin: 0 0 8px; line-height: 1.25; }
+  .kn__grid p { color: var(--muted-light); margin: 0; }
 </style>
